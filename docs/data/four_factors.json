@@ -1,55 +1,55 @@
 {
   "season": "2026-27",
   "summary": {
-    "games_analyzed": 21,
-    "efg_pct": 0.535,
-    "ts_pct": 0.576,
-    "tov_pct": 0.109,
-    "oreb_pct": 0.28,
-    "ftr": 0.27,
-    "efg_delta_vs_league": -1.0,
-    "tov_delta_vs_league": -2.1,
-    "oreb_delta_vs_league": 3.5,
-    "ftr_delta_vs_league": 2.5,
-    "l10_efg_pct": 0.543,
-    "l10_tov_pct": 0.11,
-    "l10_oreb_pct": 0.275,
-    "l10_ftr": 0.236,
+    "games_analyzed": 22,
+    "efg_pct": 0.537,
+    "ts_pct": 0.577,
+    "tov_pct": 0.108,
+    "oreb_pct": 0.278,
+    "ftr": 0.269,
+    "efg_delta_vs_league": -0.8,
+    "tov_delta_vs_league": -2.2,
+    "oreb_delta_vs_league": 3.3,
+    "ftr_delta_vs_league": 2.4,
+    "l10_efg_pct": 0.544,
+    "l10_tov_pct": 0.114,
+    "l10_oreb_pct": 0.273,
+    "l10_ftr": 0.242,
     "home_efg_pct": 0.534,
-    "road_efg_pct": 0.539
+    "road_efg_pct": 0.543
   },
   "diagnostic_table": [
     {
       "factor": "Effective FG% (eFG%)",
       "weight": "40%",
-      "spurs_stat": "53.5%",
+      "spurs_stat": "53.7%",
       "league_avg": "54.5%",
-      "delta": "-1.0%",
+      "delta": "-0.8%",
       "grade": "B"
     },
     {
       "factor": "Turnover % (TOV%)",
       "weight": "25%",
-      "spurs_stat": "10.9%",
+      "spurs_stat": "10.8%",
       "league_avg": "13.0%",
-      "delta": "-2.1%",
+      "delta": "-2.2%",
       "grade": "A"
     },
     {
       "factor": "Offensive Rebound % (OREB%)",
       "weight": "20%",
-      "spurs_stat": "28.0%",
+      "spurs_stat": "27.8%",
       "league_avg": "24.5%",
-      "delta": "+3.5%",
+      "delta": "+3.3%",
       "grade": "A+"
     },
     {
       "factor": "Free Throw Rate (FTR)",
       "weight": "15%",
-      "spurs_stat": "0.270",
+      "spurs_stat": "0.269",
       "league_avg": "0.245",
-      "delta": "+2.5%",
-      "grade": "A+"
+      "delta": "+2.4%",
+      "grade": "A"
     }
   ]
 }

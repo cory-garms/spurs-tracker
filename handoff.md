@@ -1,7 +1,39 @@
 # La Tabla Spurs — Current Handoff
 
-Updated November 30, 2026. Read the active initiative and checkpoint before the
+Updated December 1, 2026. Read the active initiative and checkpoint before the
 historical material below.
+
+## Milwaukee postgame refresh and Toronto preview — December 1
+
+Synced through `4a62fe8`, then refreshed official NBA data after the November 30
+**125–132 road loss at Milwaukee** (`0022600317`). Spurs are **17–5, L1**,
+home **9–3**, road **8–2**. Rebuilt all current pages, player honors, analytical
+JSON, and latest/next share images. The NBA boxscores include advanced metrics;
+no provisional postgame override was needed.
+
+- El Valiente: **Devin Vassell**, 17 PTS, 9 AST, 6 STL; Game Score **24.8**.
+- El Compinche / Wingman: **Julian Champagnie**, 27 PTS, 5 REB, 4 AST;
+  Game Score **22.7**. He also qualifies as the breakout performance.
+- Wembanyama did not play in Milwaukee. His averages reflect **20 appearances
+  across 22 team games**, without a zero-point game for this absence.
+- Next: **Toronto at San Antonio, Wednesday December 2, 7:00 PM CT**, Frost
+  Bank Center. Schedule TV: CWSA/DAZN-SAS and TSN/TSN+. Refreshed Toronto player
+  stats, league ratings and schedule. Season baseline: Spurs by **7.6 / 74%**,
+  without injury or lineup adjustments.
+- Added Toronto-specific What to Watch notes on resetting the defense,
+  Vassell's creation and disruption, and containing Scottie Barnes. The official
+  **December 1, 9:15 AM ET** injury report lists **both teams not yet submitted**
+  for TOR@SAS. No Toronto availability snapshot or confirmed lineup is claimed;
+  Milwaukee absences are not carried into Wednesday's preview. Report source:
+  https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_09_15AM.pdf
+
+Validation: live refresh and full build passed with all **18 caches valid**;
+all **119 tests passed**. Checked all 22 player scoring totals against team
+scores, unique game/player keys, Milwaukee's final schedule entry and advanced
+stats, 17–5/L1, both honors, Toronto's date/time and game-scoped notes, and
+**433 local links/assets**. `git diff --check` passed. Browser visual review
+was unavailable. Publication uses the existing GitHub Pages workflow from
+`master`; this update does not change hosting or send social posts.
 
 ## Celtics postgame refresh — November 30
 
