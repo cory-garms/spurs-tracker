@@ -299,19 +299,6 @@
       "tier": "\ud83d\udd28 Decisive Beatdown"
     },
     {
-      "opponent": "DEN",
-      "name": "Denver Nuggets",
-      "conf": "West",
-      "proj_spurs": 116.8,
-      "proj_opp": 108.4,
-      "proj_margin": 8.4,
-      "win_prob": 76.7,
-      "double_digit_pct": 46.1,
-      "blowout_pct": 29.7,
-      "h2h_record": "0-0",
-      "tier": "\ud83d\udd28 Decisive Beatdown"
-    },
-    {
       "opponent": "DAL",
       "name": "Dallas Mavericks",
       "conf": "West",
@@ -322,6 +309,19 @@
       "double_digit_pct": 46.1,
       "blowout_pct": 29.7,
       "h2h_record": "2-0",
+      "tier": "\ud83d\udd28 Decisive Beatdown"
+    },
+    {
+      "opponent": "DEN",
+      "name": "Denver Nuggets",
+      "conf": "West",
+      "proj_spurs": 116.8,
+      "proj_opp": 108.4,
+      "proj_margin": 8.4,
+      "win_prob": 76.7,
+      "double_digit_pct": 46.1,
+      "blowout_pct": 29.7,
+      "h2h_record": "0-0",
       "tier": "\ud83d\udd28 Decisive Beatdown"
     },
     {
