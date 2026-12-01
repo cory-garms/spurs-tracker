@@ -1,7 +1,62 @@
 # La Tabla Spurs — Current Handoff
 
-Updated November 24, 2026. Read the active initiative and checkpoint before the
+Updated November 30, 2026. Read the active initiative and checkpoint before the
 historical material below.
+
+## Celtics postgame refresh — November 30
+
+Refreshed official NBA data through the November 29 **126–105 home win over
+Boston** (`0022600303`), including the November 27 **99–96 home win over the
+Lakers** (`0022600071`). Record **17–4, W2**. Boston El Valiente is
+**Victor Wembanyama: 40 PTS, 10 REB, 7 BLK**, Game Score **38.9**; this is his
+sixth 40-point game in the season cache. El Compinche is **Dylan Harper:
+21 PTS, 6 AST, 5 REB**, Game Score **20.2**.
+
+Official Portland boxscores now replace the provisional cached figures, including
+previously missing advanced metrics. `data/postgame_2026.json` remains an archived
+snapshot of the earlier provisional source, not the current statistical source.
+Rebuilt the homepage, dashboard, player pages, Wemby Lab, matchup and props pages,
+analytics JSON, and latest/next share images. Next is **at Milwaukee, Monday
+November 30, 7:00 PM CT**, Fiserv Forum; schedule TV: MY24 and DAZN-SAS.
+No new injury report snapshot or confirmed starting lineup is claimed.
+
+Validation: refresh/build passed, all **17 caches valid**, **119 tests passed**,
+all 21 player scoring totals reconcile to team scores, unique game/player keys,
+and homepage 17–4/W2/126–105/Wemby line checked. `git diff --check` passed.
+Browser visual review was not performed. Changes are local and uncommitted;
+no deployment. Existing source changes and social drafts are preserved.
+
+## Portland postgame refresh — November 26
+
+Rebuilt locally after the November 25 **111–116 loss at Portland**,
+game `0022600063`. Record **15–4, L1**, road **8–1**. Wembanyama is El Valiente:
+**44 PTS, 16 REB, 2 BLK**, Game Score **35.3**. Castle is El Compinche:
+**20 PTS, 9 AST, 6 REB**, Game Score **14.5**.
+
+NBA Stats was not ready: its game log had 109 points and no W/L, and both
+boxscore endpoints returned empty team statistics. The initial pipeline accepted
+that incomplete entry; it was corrected before completion. Final traditional
+stats are provisionally sourced from ESPN event `401909325`; source URL, final
+boxscore snapshot and limitations are in `data/postgame_2026.json`. Player IDs
+were matched by exact existing names. ESPN minutes are rounded. Pace, ratings
+and usage remain null, so advanced-metric averages do not yet include this game.
+Incremental fetching retries rows missing advanced ratings and replaces recovered
+rows. It now skips non-final game logs and missing traditional boxscores instead
+of manufacturing a final with zero opponent points. Regression tests cover these
+failure cases and preservation of a provisional final during a failed retry.
+
+The NBA schedule still marked Portland live; corrected that game's cached status
+and scores from the ESPN final. Next is **Lakers at Spurs, Friday November 27,
+8:30 PM CT**, Frost Bank Center, Prime Video. Refreshed Lakers player stats and
+rebuilt all current pages, honors, analytics JSON and latest/next share images.
+No new availability snapshot is claimed. NBA league context may lag the final.
+A future refresh should reconcile the NBA schedule and replace provisional stats.
+
+Validation: all **16 caches valid**, **119 tests passed**, all 19 player-game
+scoring totals reconcile to team scores, unique player keys, 15–4/8–1 records,
+and Lakers next-game content checked. `git diff --check` passed. Browser visual
+review was not performed. Changes remain local and uncommitted; no deployment.
+Earlier social drafts and calendar edits are preserved.
 
 ## Two-game catch-up and Portland preview — November 24
 

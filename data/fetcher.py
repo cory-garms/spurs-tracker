@@ -186,7 +186,8 @@ class Fetcher:
                 existing_games = pd.read_parquet(self._cache("games"))
                 existing_plogs = pd.read_parquet(self._cache("player_game_log"))
                 if not existing_games.empty and "game_id" in existing_games.columns:
-                    existing_ids = set(existing_games["game_id"].astype(str))
+                    complete = existing_games["result"].isin(["W", "L"]) & (existing_games["opp_pts"] > 0) & existing_games["nrtg"].notna()
+                    existing_ids = set(existing_games.loc[complete, "game_id"].astype(str))
             except Exception as e:
                 log.warning("Could not read existing cache for incremental check: %s", e)
 
@@ -213,6 +214,9 @@ class Fetcher:
             game_date = _parse_game_date(raw_date)
             matchup   = str(gl_row.get("matchup", ""))
             result    = str(gl_row.get("wl", "")).upper()
+            if result not in {"W", "L"}:
+                log.warning("Skipping unfinished game log %s; will retry on next refresh", game_id)
+                continue
             pts       = _safe_int(gl_row.get("pts"))
 
             is_home      = "vs." in matchup
@@ -221,7 +225,7 @@ class Fetcher:
             opp_id       = _ABBR_TO_ID.get(opp_abbr, 0)
 
             opp_pts = 0
-            pace = ortg = drtg = nrtg = 0.0
+            pace = ortg = drtg = nrtg = float("nan")
 
             # Fetch advanced boxscore for pace/ratings and player usg_pct
             adv_player_df = pd.DataFrame()
@@ -242,12 +246,16 @@ class Fetcher:
             # Traditional boxscore for player stats + opponent points
             try:
                 trad_player_df, trad_team_df = self.client.get_boxscore_traditional(game_id)
+                if trad_team_df.empty or trad_player_df.empty or set(trad_team_df["team_id"]) != {self.team_id, opp_id}:
+                    raise ValueError("Traditional boxscore is not ready")
 
                 # opp_pts from the opponent's team row in the traditional boxscore
                 if not trad_team_df.empty and "team_id" in trad_team_df.columns:
                     opp_team_row = trad_team_df[trad_team_df["team_id"] != self.team_id]
                     if not opp_team_row.empty:
                         opp_pts = _safe_int(opp_team_row.iloc[0].get("pts"))
+                if opp_pts <= 0:
+                    raise ValueError("Opponent score is not ready")
 
                 # Filter to our team's players
                 our_players = trad_player_df[
@@ -326,6 +334,8 @@ class Fetcher:
                     })
             except Exception as e:
                 log.warning("Traditional boxscore failed for %s: %s", game_id, e)
+                player_rows = [row for row in player_rows if row["game_id"] != game_id]
+                continue
 
             game_rows.append({
                 "game_id":       game_id,
@@ -353,13 +363,13 @@ class Fetcher:
 
         if not existing_games.empty and not new_games_df.empty:
             games_df = pd.concat([existing_games, new_games_df], ignore_index=True)
-            games_df = games_df.drop_duplicates(subset=["game_id"]).sort_values("game_date").reset_index(drop=True)
+            games_df = games_df.drop_duplicates(subset=["game_id"], keep="last").sort_values("game_date").reset_index(drop=True)
         else:
             games_df = new_games_df if not new_games_df.empty else existing_games
 
         if not existing_plogs.empty and not new_plog_df.empty:
             plog_df = pd.concat([existing_plogs, new_plog_df], ignore_index=True)
-            plog_df = plog_df.drop_duplicates(subset=["game_id", "player_id"]).sort_values("game_date").reset_index(drop=True)
+            plog_df = plog_df.drop_duplicates(subset=["game_id", "player_id"], keep="last").sort_values("game_date").reset_index(drop=True)
         else:
             plog_df = new_plog_df if not new_plog_df.empty else existing_plogs
 
