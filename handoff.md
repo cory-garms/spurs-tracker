@@ -1,7 +1,38 @@
 # La Tabla Spurs — Current Handoff
 
-Updated December 1, 2026. Read the active initiative and checkpoint before the
+Updated December 3, 2026. Read the active initiative and checkpoint before the
 historical material below.
+
+## Toronto postgame refresh and Dallas Cup preview — December 3
+
+Synced through `a617654`, then refreshed official NBA data after the December 2
+**120–109 home win over Toronto** (`0022600339`). Spurs are **18–5, W1**,
+home **10–3**, road **8–2**. Rebuilt all current pages, player honors, analytical
+JSON, and latest/next share images. Official boxscores include advanced metrics;
+no provisional postgame override was needed.
+
+- El Valiente: **Victor Wembanyama**, 34 PTS, 11 REB, 5 AST; Game Score **32.1**.
+- El Compinche / Wingman: **Dylan Harper**, 31 PTS, 4 REB, 4 AST;
+  Game Score **20.1**.
+- Wembanyama returned after missing Milwaukee; his averages reflect
+  **21 appearances across 23 team games**.
+- Next: **at Dallas, Friday December 4, 8:30 PM CT**, American Airlines Center,
+  **Prime Video**, game `0022601203`. This is an **NBA Cup West quarterfinal**.
+  Refreshed Dallas player stats, league ratings and schedule. Season baseline:
+  Spurs by **6.0 / 69%**, without injury or lineup adjustments.
+- Added Dallas-specific What to Watch notes on taking the Toronto response into
+  the Cup, Wembanyama and Harper sharing creation, and containing Cooper Flagg
+  (24.6 PPG, 6.9 APG). Archived Toronto notes stay scoped to their original game.
+  No new availability snapshot or confirmed starting lineup is claimed.
+
+Validation: live refresh and full build passed with all **18 caches valid**;
+all **119 tests passed**, then all **6 pregame tests passed** after the editorial
+update and rebuild. Checked all 23 player scoring totals against team scores,
+unique game/player keys, Toronto's final schedule entry and advanced stats,
+18–5/W1, both honors, Dallas's date/time/TV and game-scoped notes, and
+**402 local links/assets across 24 current pages**. `git diff --check` passed.
+Browser visual review was not performed. Publication uses the existing GitHub
+Pages deployment from `master`; hosting is unchanged and no social posts are sent.
 
 ## Milwaukee postgame refresh and Toronto preview — December 1
 
