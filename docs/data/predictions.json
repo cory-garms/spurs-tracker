@@ -260,19 +260,6 @@
       "tier": "\ud83d\udd28 Decisive Beatdown"
     },
     {
-      "opponent": "CHI",
-      "name": "Chicago Bulls",
-      "conf": "East",
-      "proj_spurs": 120.0,
-      "proj_opp": 109.2,
-      "proj_margin": 9.0,
-      "win_prob": 78.4,
-      "double_digit_pct": 48.3,
-      "blowout_pct": 31.7,
-      "h2h_record": "1-0",
-      "tier": "\ud83d\udd28 Decisive Beatdown"
-    },
-    {
       "opponent": "BOS",
       "name": "Boston Celtics",
       "conf": "East",
@@ -280,6 +267,19 @@
       "proj_opp": 107.1,
       "proj_margin": 9.0,
       "win_prob": 78.3,
+      "double_digit_pct": 48.3,
+      "blowout_pct": 31.7,
+      "h2h_record": "1-0",
+      "tier": "\ud83d\udd28 Decisive Beatdown"
+    },
+    {
+      "opponent": "CHI",
+      "name": "Chicago Bulls",
+      "conf": "East",
+      "proj_spurs": 120.0,
+      "proj_opp": 109.2,
+      "proj_margin": 9.0,
+      "win_prob": 78.4,
       "double_digit_pct": 48.3,
       "blowout_pct": 31.7,
       "h2h_record": "1-0",
