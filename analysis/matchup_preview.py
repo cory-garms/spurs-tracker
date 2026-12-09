@@ -69,14 +69,16 @@ def _shrunk_net(row: pd.Series) -> float:
     return float(row["nrtg"]) * gp / (gp + SHRINK_GAMES)
 
 
-def projection(standings: pd.DataFrame, team: str, opponent: str, is_home: bool) -> dict:
+def projection(standings: pd.DataFrame, team: str, opponent: str, is_home: bool,
+               *, is_neutral: bool = False) -> dict:
     """Projected margin (team's perspective) and win probability."""
     if standings.empty or not {team, opponent} <= set(standings["team_abbr"]):
         return {}
     s = standings.set_index("team_abbr")
     a, b = s.loc[team], s.loc[opponent]
     pace = (float(a["pace"]) + float(b["pace"])) / 2
-    margin = (_shrunk_net(a) - _shrunk_net(b)) * pace / 100 + (HOME_COURT_PTS if is_home else -HOME_COURT_PTS)
+    home_court = 0.0 if is_neutral else (HOME_COURT_PTS if is_home else -HOME_COURT_PTS)
+    margin = (_shrunk_net(a) - _shrunk_net(b)) * pace / 100 + home_court
     win_prob = 0.5 * (1 + erf(margin / (MARGIN_SD * sqrt(2))))
     return {
         "margin": round(margin, 1),

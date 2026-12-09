@@ -149,10 +149,10 @@ def render_next_game(player_logs: pd.DataFrame, season: int, team_abbr: str, out
     im, d = _canvas()
     x, max_w = 540, W - 540 - 40
     _emblem(im, hot.get("player_name"), (270, 330), 190)
-    _header(d, x, "NEXT GAME")
+    _header(d, x, "NBA CUP FINAL" if nxt.get("is_cup_final") else "NEXT GAME")
 
     away, home = (opp, team) if nxt["is_home"] else (team, opp)
-    matchup = f"{away} @ {home}"
+    matchup = f"{away} vs. {home}" if nxt.get("is_neutral") else f"{away} @ {home}"
     f = _fit(d, matchup, "BowlbyOne-Regular.ttf", 104, max_w)
     for dx, c in ((8, theme.FIESTA_TEAL), (4, theme.FIESTA_FUSCHIA), (0, theme.COURT_WHITE)):
         d.text((x + dx, 168 + dx), matchup, font=f, fill=c)
@@ -166,7 +166,7 @@ def render_next_game(player_logs: pd.DataFrame, season: int, team_abbr: str, out
     records = f"{away} {rec(away)}   {home} {rec(home)}"
     d.text((x, 352), records, font=_font("VT323-Regular.ttf", 52), fill=theme.FIESTA_ORANGE)
 
-    proj = projection(standings, team, opp, nxt["is_home"])
+    proj = projection(standings, team, opp, nxt["is_home"], is_neutral=nxt.get("is_neutral", False))
     if proj:
         us, them = TEAMS[team]["name"].split()[-1], TEAMS[opp]["name"].split()[-1]
         fav, pts = (us, proj["margin"]) if proj["margin"] >= 0 else (them, -proj["margin"])

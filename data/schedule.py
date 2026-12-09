@@ -2,7 +2,7 @@
 League Schedule — next game, recent results and head-to-head meetings.
 
 Pulls the NBA's public season schedule (cdn.nba.com), keeps regular-season games
-only, and caches a compact table at data/cache/league_schedule_{season}.parquet.
+and the NBA Cup championship, and caches data/cache/league_schedule_{season}.parquet.
 Completed games carry final scores, so the same table answers "recent form" for
 any team without extra box-score requests.
 """
@@ -44,7 +44,7 @@ def _tv(broadcasters: dict) -> str:
 
 
 def fetch_schedule(season: int = config.SEASON, force_refresh: bool = False) -> pd.DataFrame:
-    """Fetch and cache the regular-season schedule; keeps the last cache if the feed is down."""
+    """Cache the season schedule, including the Cup final; keep the last cache on failure."""
     path = _cache_path(season)
     if not force_refresh and path.exists():
         return pd.read_parquet(path)
@@ -61,7 +61,7 @@ def fetch_schedule(season: int = config.SEASON, force_refresh: bool = False) -> 
     rows = []
     for day in sched["gameDates"]:
         for g in day["games"]:
-            if not g["gameId"].startswith("002"):  # 001 preseason, 004 playoffs, 006 cup final...
+            if not g["gameId"].startswith(("002", "006")):
                 continue
             home, away = g["homeTeam"], g["awayTeam"]
             rows.append({
@@ -75,11 +75,14 @@ def fetch_schedule(season: int = config.SEASON, force_refresh: bool = False) -> 
                 "arena": g.get("arenaName", ""),
                 "city": g.get("arenaCity", ""),
                 "tv": _tv(g.get("broadcasters", {})),
+                "is_neutral": bool(g.get("isNeutral", False)),
+                "game_label": g.get("gameLabel", ""),
+                "game_sublabel": g.get("gameSubLabel", ""),
             })
     df = pd.DataFrame(rows).sort_values("tipoff_utc").reset_index(drop=True)
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(path, index=False)
-    log.info("Cached %d regular-season games → %s", len(df), path)
+    log.info("Cached %d scheduled games → %s", len(df), path)
     return df
 
 
@@ -104,11 +107,17 @@ def next_game(schedule: pd.DataFrame, team: str, now: datetime | None = None) ->
         return None
     g = upcoming.iloc[0]
     home = g["home_abbr"] == team
+    cup_final = str(g["game_id"]).startswith("006")
+    event_label = ("NBA Cup Final" if cup_final else
+                   ": ".join(str(g.get(key, "") or "") for key in ("game_label", "game_sublabel")).strip(": "))
     tip = pd.to_datetime(g["tipoff_utc"], utc=True).to_pydatetime().astimezone(LOCAL_TZ)
     return {
         "game_id": g["game_id"],
         "opponent": g["away_abbr"] if home else g["home_abbr"],
         "is_home": bool(home),
+        "is_neutral": bool(g.get("is_neutral", False)),
+        "is_cup_final": cup_final,
+        "event_label": event_label,
         "tipoff_local": tip,
         "when": f"{tip:%A}, {tip:%b} {tip.day} · {tip:%-I:%M %p} CT",
         "arena": g["arena"],

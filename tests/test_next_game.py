@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from types import SimpleNamespace
 
 import pandas as pd
 import pytest
 
 from analysis.matchup_preview import players_to_watch, projection, tale_of_the_tape
 from data.schedule import head_to_head, next_game, recent_results
+from data import schedule as schedule_module
 
 
 def _sched_row(gid, tip, status, home, away, hs=0, as_=0):
@@ -68,6 +70,43 @@ def test_projection_shrinks_early_ratings_and_adds_home_court(standings):
     assert home["margin"] == pytest.approx(8.0)
     assert away["margin"] == pytest.approx(4.0)
     assert 0.5 < away["win_prob"] < home["win_prob"] < 1
+
+
+def test_neutral_projection_has_no_designated_home_advantage(standings):
+    home = projection(standings, "SAS", "SAC", is_home=True, is_neutral=True)
+    away = projection(standings, "SAS", "SAC", is_home=False, is_neutral=True)
+    assert home == away
+    assert home["margin"] == pytest.approx(6.0)
+
+
+def test_schedule_includes_cup_final_and_preserves_its_venue(tmp_path, monkeypatch):
+    def game(gid, tip, home, away, status=1, neutral=False):
+        return {"gameId": gid, "gameDateTimeUTC": tip, "gameStatus": status,
+                "homeTeam": {"teamTricode": home}, "awayTeam": {"teamTricode": away},
+                "arenaName": "Hinkle Fieldhouse", "arenaCity": "Indianapolis",
+                "isNeutral": neutral, "gameLabel": "Emirates NBA Cup",
+                "gameSubLabel": "Championship" if neutral else "West Semifinal"}
+    games = [
+        game("0012600001", "2026-10-01T01:00:00Z", "SAS", "BOS", 3),
+        game("0022601230", "2026-12-09T02:30:00Z", "MEM", "SAS", 3),
+        game("0062600001", "2026-12-12T01:00:00Z", "BOS", "SAS", neutral=True),
+        game("0022600400", "2026-12-17T01:00:00Z", "TOR", "SAS"),
+        game("0042600001", "2027-04-20T01:00:00Z", "SAS", "BOS"),
+    ]
+    response = SimpleNamespace(raise_for_status=lambda: None,
+                               json=lambda: {"leagueSchedule": {"gameDates": [{"games": games}]}})
+    monkeypatch.setattr(schedule_module, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(schedule_module.requests, "get", lambda *args, **kwargs: response)
+    schedule = schedule_module.fetch_schedule(2026, force_refresh=True)
+    assert set(schedule.game_id) == {"0022601230", "0062600001", "0022600400"}
+    nxt = next_game(schedule, "SAS", datetime(2026, 12, 9, 12, tzinfo=timezone.utc))
+    assert nxt["game_id"] == "0062600001" and nxt["opponent"] == "BOS"
+    assert nxt["is_neutral"] is True and nxt["is_cup_final"] is True
+    assert nxt["event_label"] == "NBA Cup Final"
+    assert nxt["when"] == "Friday, Dec 11 · 7:00 PM CT"
+    assert nxt["arena"] == "Hinkle Fieldhouse"
+    schedule.loc[schedule.game_id == "0062600001", "status"] = 3
+    assert next_game(schedule, "SAS")["game_id"] == "0022600400"
 
 
 def test_players_to_watch_ranked_by_game_score():

@@ -118,13 +118,17 @@ def _tonight_section(nxt: dict, factors: dict, rows: list[dict], games: pd.DataF
                      schedule: pd.DataFrame, team: str, statuses: dict[str, str] | None = None) -> str:
     opp = nxt["opponent"]
     us, them = _short(team), _short(opp)
-    venue_word = "Home" if nxt["is_home"] else "Road"
-    at = "vs." if nxt["is_home"] else "@"
+    neutral = nxt.get("is_neutral", False)
+    venue_word = "Neutral" if neutral else ("Home" if nxt["is_home"] else "Road")
+    at = "vs." if neutral or nxt["is_home"] else "@"
 
     finals = games[games["status"] == "Final"] if not games.empty else games
     side = finals[finals["home_away"] == ("H" if nxt["is_home"] else "A")] if not finals.empty else finals
     side_w = int((side["result"] == "W").sum()) if not side.empty else 0
     side_rec = f"{side_w}-{len(side) - side_w}"
+    venue_note = ("Played at a neutral site. Home/road splits do not apply; the Neutral column is unavailable."
+                  if neutral else
+                  f"{us} are {side_rec} in {venue_word.lower()} games. The {venue_word} column counts only those.")
 
     chips = []
     if factors["available"]:
@@ -147,14 +151,14 @@ def _tonight_section(nxt: dict, factors: dict, rows: list[dict], games: pd.DataF
     chips.append(f"""
         <div class="pb-chip"><div class="lbl">Venue</div>
           <div class="val">{venue_word}</div>
-          <div class="sub">{us} are {side_rec} in {venue_word.lower()} games. The {venue_word} column counts only those.</div></div>""")
+          <div class="sub">{venue_note}</div></div>""")
 
     body_rows = ""
     for r in rows:
         status = (statuses or {}).get(r["player_name"], "")
         if status == "Out":
             continue
-        venue_cell = f'{r["venue_hits"]}/{r["venue_n"]}' if r["venue_n"] else "&mdash;"
+        venue_cell = f'{r["venue_hits"]}/{r["venue_n"]}' if r["venue_n"] and not neutral else "&mdash;"
         body_rows += f"""
           <tr>{_player_cell(r['player_name'], status)}
             {_stat_cell(r['stat'])}
@@ -169,8 +173,10 @@ def _tonight_section(nxt: dict, factors: dict, rows: list[dict], games: pd.DataF
         "Tonight est. is that median scaled by the pace change"
         + (" and, for points, by the opponent's defense" if factors["available"] else "")
         + f". Defense is pulled toward league average until about {SHRINK_GAMES} games are in, as in the "
-        f"Next Game projection. Last {RECENT_GAMES} and {venue_word} count games over the line. "
-        "Estimates assume the player plays and do not adjust for injuries or lineup changes."
+        f"Next Game projection. Last {RECENT_GAMES} counts games over the line. "
+        + ("Home/road splits are not applied at this neutral site. " if neutral else
+           f"{venue_word} counts venue games over the line. ")
+        + "Estimates assume the player plays and do not adjust for injuries or lineup changes."
     )
     if not factors["available"]:
         how += " League ratings aren't cached yet, so no matchup adjustment is applied."
@@ -280,7 +286,7 @@ def build_props_board_page(
     availability = load_availability(nxt["game_id"], season) if nxt else {}
     factors = (matchup_factors(load_league_standings(season), team, nxt["opponent"])
                if nxt else {"pace_factor": 1.0, "points_factor": 1.0, "available": False})
-    venue = ("H" if nxt["is_home"] else "A") if nxt else None
+    venue = ("H" if nxt["is_home"] else "A") if nxt and not nxt.get("is_neutral", False) else None
     rows = prop_rows(player_logs, prev_logs, games, factors, venue)
 
     wemby = get_wemby_logs(player_logs)

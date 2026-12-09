@@ -351,20 +351,26 @@ def build_index_page(
     game_strip = ""
     if nxt:
         opp_name = TEAMS[nxt["opponent"]]["name"].split()[-1]
-        duelo_stat = f'{"vs." if nxt["is_home"] else "@"} {nxt["opponent"]}'
+        neutral = nxt.get("is_neutral", False)
+        duelo_stat = f'{"vs." if neutral or nxt["is_home"] else "@"} {nxt["opponent"]}'
         duelo_caption = f'{nxt["tipoff_local"]:%a} {nxt["tipoff_local"]:%-I:%M %p}'
-        duelo_tag = f"Next up: {opp_name}"
+        duelo_tag = nxt.get("event_label") or f"Next up: {opp_name}"
         duelo_tip = f'{nxt["when"]}. Tale of the tape, form and players to watch.'
         home, away = ((team_abbr.upper(), nxt["opponent"]) if nxt["is_home"] else
                       (nxt["opponent"], team_abbr.upper()))
         game_label = ("In progress" if nxt["status"] == 2 else
                       "Tonight" if nxt["tipoff_local"].date() == current_time.astimezone(LOCAL_TZ).date() else "Next game")
+        if nxt.get("is_cup_final"):
+            game_label = "NBA Cup Final" + (" · In progress" if nxt["status"] == 2 else "")
         game_details = f'{nxt["tipoff_local"]:%-I:%M %p} CT'
-        if game_label == "Next game":
+        if game_label not in ("Tonight", "In progress"):
             game_details = f'{nxt["tipoff_local"]:%a, %b} {nxt["tipoff_local"].day} · {game_details}'
+        matchup_text = f'{away} vs. {home}' if neutral else f'{away} at {home}'
+        if neutral:
+            game_details += f' · {escape(nxt["arena"])}{", " + escape(nxt["city"]) if nxt["city"] else ""}'
         game_strip = f"""<a class="game-strip" href="{theme.PAGES['matchup'][0]}">
       <span class="game-label">{game_label}</span>
-      <span class="game-teams">{away} at {home}</span>
+      <span class="game-teams">{matchup_text}</span>
       <span class="game-details"><time datetime="{nxt['tipoff_local'].isoformat()}">{game_details}</time>{' &middot; ' + escape(nxt['tv']) if nxt['tv'] else ''}</span>
       <span class="game-link">Preview &rarr;</span>
     </a>"""

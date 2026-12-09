@@ -1,7 +1,55 @@
 # La Tabla Spurs — Current Handoff
 
-Updated December 3, 2026. Read the active initiative and checkpoint before the
+Updated December 9, 2026. Read the active initiative and checkpoint before the
 historical material below.
+
+## Memphis semifinal win, Boston final preview and Cup sprint — December 9
+
+Synced through `960c0d1`, then refreshed official NBA data for the December 4
+**129–122 quarterfinal win at Dallas** (`0022601203`) and December 8
+**109–91 semifinal win at Memphis** (`0022601230`). Spurs are **20–5, W3**,
+home **10–3**, road **10–2**. Rebuilt all current pages, player honors,
+analytical JSON and latest/next share images. Both games have official advanced
+boxscores; no provisional override was needed.
+
+- Memphis El Valiente: **Victor Wembanyama**, 35 PTS, 14 REB, 3 BLK;
+  Game Score **25.2**. El Compinche / Wingman: **Stephon Castle**, 20 PTS,
+  4 REB, 4 AST; Game Score **17.7**.
+- Dallas El Valiente: **Wembanyama**, 40 PTS, 6 REB, 2 BLK; **31.7**.
+  Wingman: **De'Aaron Fox**, 19 PTS, 13 AST, 10 REB; **24.6**.
+- Next: **NBA Cup Final vs. Boston, Friday December 11, 7 PM CT**,
+  **Hinkle Fieldhouse, Indianapolis**, **Prime Video**, game `0062600001`.
+  Refreshed Boston player stats, league ratings and schedule. Neutral-site
+  season baseline: Spurs by **1.4 / 55%**, without injury or lineup adjustments.
+- Fixed the schedule filter, which previously discarded `006` Cup finals.
+  It now retains championship events and official event/neutral-site metadata.
+  Homepage, matchup, props and next-game share image recognize Friday's final.
+  Neutral games use "vs." and no home-court projection adjustment; props do not
+  substitute a home/road sample for a neutral venue. Regular-season game/player
+  caches still contain only the 25 regular-season games.
+- Added final-specific What to Watch notes on the defense, Tatum and checking
+  availability. Harper and Johnson left the semifinal early per official NBA
+  coverage; this is not a confirmed final absence or lineup. No new availability
+  snapshot is claimed, and old reports/notes do not carry over.
+
+The dedicated Cup page is **planned, not implemented**. Start the next feature
+task with [NBA_CUP_SPRINT.md](NBA_CUP_SPRINT.md): C1 data/isolation, C2 Cup page,
+C3 navigation/build/export and C4 validation/publication, targeting a December 10
+MVP. C5 covers the final result and archive afterward. The plan includes verified
+Cup game IDs, the 3–1 group / 5–1 overall Cup records, estimated effort,
+acceptance checks and the separate championship-statistics contract. No future
+automation, social publishing or workflow scheduling change is part of this work.
+
+Validation: live refresh and cache-only rebuild passed, all **19 caches valid**;
+all **122 tests passed**, including three new regressions for championship
+selection/next-game advancement, neutral projections and rendering across the
+existing pages. Checked all 25 player scoring totals against team scores, unique
+game/player keys, both knockout finals and advanced stats, 20–5/W3, both honors,
+Boston's time/venue/TV, game-scoped notes, championship exclusion from season
+statistics and **410 local links/assets across 24 current pages**.
+`git diff --check` passed. Inspected the regenerated final share image; browser
+visual QA was unavailable. Publish through the existing GitHub Pages deployment
+from `master`, preserving hosting and audience.
 
 ## Toronto postgame refresh and Dallas Cup preview — December 3
 

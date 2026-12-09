@@ -152,36 +152,42 @@ def build_matchup_page(
     opp = nxt["opponent"]
     us, them = _short(team), _short(opp)
     home, away = (team, opp) if nxt["is_home"] else (opp, team)
+    neutral = nxt.get("is_neutral", False)
     availability = load_availability(nxt["game_id"], season)
     us_statuses = player_statuses(availability, team)
     them_statuses = player_statuses(availability, opp)
     briefing_html = _briefing_html(load_pregame_briefing(nxt["game_id"], season), team)
 
     # ---- Matchup header + projection ----
-    proj = projection(standings, team, opp, nxt["is_home"])
+    proj = projection(standings, team, opp, nxt["is_home"], is_neutral=neutral)
     if proj:
         fav, pts = (us, proj["margin"]) if proj["margin"] >= 0 else (them, -proj["margin"])
         win = proj["win_prob"] if proj["margin"] >= 0 else 1 - proj["win_prob"]
         early = (theme.small_sample_badge(f"Only {proj['games']} games of data per team, so treat this loosely")
                  if proj["games"] < theme.SMALL_SAMPLE_GAMES else "")
+        court_note = ("with no home-court adjustment at this neutral site." if neutral else
+                      f"plus {HOME_COURT_PTS:.0f} points for home court.")
         proj_html = f"""
         <div class="ng-proj">
           <div class="big">Season baseline: {fav} by {pts:.1f} &middot; {win:.0%} win chance</div>
           <p class="how">Season ratings without injury or lineup adjustments. Each team's net rating is weighted
             by games played / (games played + {SHRINK_GAMES}), converted to points at the two teams' pace,
-            plus {HOME_COURT_PTS:.0f} points for home court.</p>
+            {court_note}</p>
           {early}
         </div>"""
     else:
         proj_html = '<p class="ng-empty">Team ratings aren\'t available yet.</p>'
 
+    event_note = ('<p class="ng-empty">NBA Cup Final · Neutral site. The championship does not count '
+                  'toward regular-season records or statistics.</p>' if nxt.get("is_cup_final") else "")
     header = f"""
     <section class="card">
-      <h2>{_short(away)} at {_short(home)}</h2>
+      {event_note}
+      <h2>{_short(away)} {"vs." if neutral else "at"} {_short(home)}</h2>
       <div class="ng-teams">
         <div class="ng-team"><div class="abbr">{away}</div><div class="name">{_short(away)}</div>
           <div class="rec">{_record(standings, away)}</div></div>
-        <div class="ng-vs">@</div>
+        <div class="ng-vs">{"vs." if neutral else "@"}</div>
         <div class="ng-team"><div class="abbr">{home}</div><div class="name">{_short(home)}</div>
           <div class="rec">{_record(standings, home)}</div></div>
       </div>
@@ -261,11 +267,11 @@ def build_matchup_page(
 
     subtitle = f'{nxt["when"]} &middot; {nxt["arena"]}, {nxt["city"]}' + (f' &middot; TV: {nxt["tv"]}' if nxt["tv"] else "")
     html = theme.page_html(
-        title="Next Game",
+        title="NBA Cup Final" if nxt.get("is_cup_final") else "Next Game",
         subtitle=subtitle,
         body_content=_css() + header + availability_html(availability) + briefing_html + tape_html + form_html + watch_html + h2h_html,
         current_slug="matchup",
-        badge=f"vs. {opp}" if nxt["is_home"] else f"@ {opp}",
+        badge=f"vs. {opp}" if neutral or nxt["is_home"] else f"@ {opp}",
         games_played=games_played,
         og_image="site",
     )

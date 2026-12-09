@@ -2,6 +2,18 @@
 
 La Tabla Spurs is a San Antonio Spurs analytics site at [porvida.corygarms.com](https://porvida.corygarms.com). Python fetches NBA statistics, caches Parquet snapshots, computes analytics, and generates HTML, JSON, and social preview images without an application server.
 
+## NBA Cup final and page sprint
+
+The December 9 refresh includes the Dallas quarterfinal and Memphis semifinal
+wins, plus the neutral-site championship preview against Boston on December 11.
+The next-game schedule includes the Cup final; regular-season records and player
+averages still come from regular-season boxscores. Neutral previews apply no
+home-court adjustment or home/road prop split.
+
+The [December 9–11 NBA Cup sprint plan](NBA_CUP_SPRINT.md) proposes a dedicated
+Cup page with the Spurs' tournament path, knockout bracket, Cup-only player stats
+and final coverage. That page is planned; this refresh updates the existing site.
+
 ## Current initiative: audience growth and sponsorship
 
 The November 5–18, 2026 sprint combines systematic social distribution with

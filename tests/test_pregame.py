@@ -114,3 +114,38 @@ def test_props_use_latest_rest_and_skip_confirmed_absences(schedule):
     assert "Out Player" not in html and 'class="badge orange">Questionable' in html
     assert "Warriors: 1 day." in html
     assert "do not adjust for injuries or lineup changes" in html
+
+
+def test_cup_final_uses_neutral_venue_across_existing_pages(tmp_path, monkeypatch, logs):
+    now = datetime(2026, 12, 9, 12, tzinfo=timezone.utc)
+    schedule = pd.DataFrame([{
+        "game_id": "0062600001", "tipoff_utc": "2026-12-12T01:00:00Z", "status": 1,
+        "home_abbr": "BOS", "away_abbr": "SAS", "home_score": 0, "away_score": 0,
+        "arena": "Hinkle Fieldhouse", "city": "Indianapolis", "tv": "Prime Video",
+        "is_neutral": True, "game_label": "Emirates NBA Cup", "game_sublabel": "Championship",
+    }])
+    for module in (index_viz, matchup_viz):
+        monkeypatch.setattr(module, "now_utc", lambda: now)
+        monkeypatch.setattr(module, "load_schedule", lambda season: schedule)
+    monkeypatch.setattr(matchup_viz, "load_team_players", lambda *args: logs)
+    monkeypatch.setattr(matchup_viz, "load_availability", lambda *args: {})
+    monkeypatch.setattr(matchup_viz, "last_season_series", lambda *args: [])
+    monkeypatch.setattr(matchup_viz, "load_league_standings", lambda season: pd.DataFrame([
+        {"team_abbr": team, "wins": 20, "losses": 5, "nrtg": net, "pace": 100.}
+        for team, net in [("BOS", 5.), ("SAS", 10.)]
+    ]))
+    games = pd.DataFrame(columns=["status", "game_date", "result"])
+    index = index_viz.build_index_page(games, pd.DataFrame(), output_path=tmp_path / "index.html").read_text()
+    strip = index.split('class="game-strip"', 1)[1].split("</a>", 1)[0]
+    assert all(text in strip for text in ("NBA Cup Final", "SAS vs. BOS", "7:00 PM CT",
+                                         "Hinkle Fieldhouse", "Indianapolis", "Prime Video"))
+    preview = matchup_viz.build_matchup_page(games, logs, output_path=tmp_path / "matchup.html").read_text()
+    assert "Spurs vs. Celtics" in preview and "NBA Cup Final" in preview
+    assert "no home-court adjustment" in preview and "does not count" in preview
+    assert "Celtics at Spurs" not in preview and "Spurs at Celtics" not in preview
+    nxt = next_game(schedule, "SAS", now)
+    rows = [{"player_name": "Guard", "venue_hits": 1, "venue_n": 2, "stat": "Points",
+             "current_line": 20.5, "median": 20, "tonight": 20., "recent_hits": 2, "recent_n": 5}]
+    props = props_viz._tonight_section(nxt, {"available": False}, rows, games, schedule, "SAS")
+    assert "vs. BOS" in props and "Home/road splits do not apply" in props
+    assert '<th>Neutral</th>' in props and '<td class="num">&mdash;</td>' in props
