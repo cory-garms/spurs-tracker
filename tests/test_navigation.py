@@ -39,7 +39,7 @@ class TestNavBar:
     def test_links_every_other_featured_page(self):
         html = theme.nav_bar("dashboard", self.RODEO_SEASON)
         for slug, (filename, _) in theme.PAGES.items():
-            if slug != "dashboard":
+            if slug != "dashboard" and theme.is_featured(slug, self.RODEO_SEASON):
                 assert f'href="{filename}"' in html, slug
 
     def test_hides_out_of_season_pages(self):
@@ -64,6 +64,12 @@ class TestPagePath:
 
 
 class TestSeasonalPages:
+    def test_cup_is_featured_in_autumn_and_keeps_its_archive_link(self):
+        assert theme.is_featured("cup", date(2026, 10, 15))
+        assert theme.is_featured("cup", date(2026, 12, 20))
+        assert not theme.is_featured("cup", date(2026, 12, 21))
+        assert not theme.is_featured("cup", date(2027, 2, 10))
+        assert 'aria-current="page">NBA Cup<' in theme.nav_bar("cup", date(2027, 2, 10))
     def test_rodeo_hidden_in_october(self):
         from datetime import date
         assert not theme.is_featured("rodeo", date(2026, 10, 26))

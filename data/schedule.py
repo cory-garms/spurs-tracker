@@ -12,6 +12,7 @@ from __future__ import annotations
 import logging
 from datetime import datetime, timezone
 from pathlib import Path
+import json
 from zoneinfo import ZoneInfo
 
 import pandas as pd
@@ -78,10 +79,14 @@ def fetch_schedule(season: int = config.SEASON, force_refresh: bool = False) -> 
                 "is_neutral": bool(g.get("isNeutral", False)),
                 "game_label": g.get("gameLabel", ""),
                 "game_sublabel": g.get("gameSubLabel", ""),
+                "game_subtype": g.get("gameSubtype", ""),
             })
     df = pd.DataFrame(rows).sort_values("tipoff_utc").reset_index(drop=True)
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(path, index=False)
+    (path.parent / f"league_schedule_{season}_meta.json").write_text(json.dumps({
+        "checked_at": datetime.now(timezone.utc).isoformat(), "source_url": SCHEDULE_URL,
+    }, indent=2), encoding="utf-8")
     log.info("Cached %d scheduled games → %s", len(df), path)
     return df
 

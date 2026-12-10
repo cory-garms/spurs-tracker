@@ -164,6 +164,8 @@ class Fetcher:
         game_log = self.client.get_team_game_log(
             self.team_id, self.season_s, season_type=self.season_type
         )
+        if not game_log.empty and self.season_type == "Regular Season":
+            game_log = game_log[~game_log["game_id"].astype(str).str.startswith("006")]
 
         if game_log.empty:
             log.warning("No games found for team %d season %s (%s)", self.team_id, self.season_s, self.season_type)

@@ -54,6 +54,7 @@ def export_all_data(
     player_logs: pd.DataFrame,
     season: int = SEASON,
     output_dir: Path = DATA_DIR,
+    cup_data: dict | None = None,
 ) -> dict[str, Path]:
     """
     Export all analytical models into static JSON bundles in docs/data/.
@@ -128,5 +129,11 @@ def export_all_data(
     s_path = output_dir / "summary.json"
     s_path.write_text(json.dumps(summary_payload, indent=2, cls=_NumpyEncoder), encoding="utf-8")
     exported_files["summary"] = s_path
+
+    if cup_data is not None:
+        current = season == config.SEASON and cup_data["team"] == config.TEAM_ABBR
+        cup_path = output_dir / ("nba_cup.json" if current else f'nba_cup_{cup_data["team"]}_{season}.json')
+        cup_path.write_text(json.dumps(cup_data, indent=2, cls=_NumpyEncoder, allow_nan=False), encoding="utf-8")
+        exported_files["nba_cup"] = cup_path
 
     return exported_files

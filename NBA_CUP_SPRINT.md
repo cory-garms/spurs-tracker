@@ -1,10 +1,24 @@
 # NBA Cup page sprint — December 9–11, 2026
 
-Status: proposed implementation sprint. The December 9 refresh and neutral-site
-final preview are complete; the dedicated Cup page has not been implemented.
-Target: publish the MVP on Thursday, December 10, before Friday's championship.
-Estimates below are engineering time, not scheduled automations or guaranteed
-delivery dates. Implementation can proceed as the next task.
+Status: MVP implemented December 10, 2026, ready for the authorized production
+release. C1–C4 are complete: the page, full bracket, Cup leaders, La Copa art,
+homepage/nav integration, JSON export and social preview build through the
+existing pipeline. Championship ingestion and result rendering are implemented
+and tested; C5's actual postgame refresh follows the real final. Original effort
+estimates and acceptance criteria are retained below as the sprint record.
+
+## Supplied La Copa artwork
+
+The supplied master is `assets/incoming/la_copa.jpeg` (2048 × 2048), retained
+locally and ignored by Git. The prepared site asset is
+`docs/img/loteria/copa.webp` (960 × 960, WebP quality 82). It preserves the full
+square composition, cream frame and blank title area.
+
+Use this asset for the C2 hero and C3 homepage card, and as the source for a
+composed social preview. Preserve the trophy and frame with `object-fit: contain`;
+add the "La Copa" title as HTML text. The hero, homepage card and composed social
+preview now use this asset. The homepage card's blank label carries the Cup
+record; the card title remains in the surrounding HTML frame.
 
 ## Outcome and scope
 
@@ -68,9 +82,9 @@ cached schedule and boxscores, not a second handwritten list of results.
 
 ## Backlog and delivery order
 
-Owner for implementation and checks: Codex, when the sprint is started. Cory
-reviews the editorial copy and visible page before launch. No social publishing,
-outreach or future automation is authorized by this plan.
+Implementation and checks: Codex. Cory authorized building and pushing the page
+to production. No social posts, outreach or future automation are part of this
+release.
 
 | Priority / task | Concrete change | Estimate | Acceptance |
 | --- | --- | --- | --- |
@@ -124,8 +138,8 @@ and next-season cases. Match page registry order and seasonal visibility tests.
 
 Keep betting odds, live possession tracking, a new hosting platform, external
 analytics, account features and historical multi-year Cup comparisons out of the
-MVP. Use existing assets; custom trophy artwork is optional after the core page
-ships. Before C5 is completed, label the championship as scheduled/in progress
+MVP. Use the supplied La Copa artwork and existing player emblems. Before C5 is
+completed, label the championship as scheduled/in progress
 or result-only when its full boxscore is unavailable.
 
 ## Official references

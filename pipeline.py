@@ -89,7 +89,10 @@ def run_pipeline(
             fetcher.fetch_all(incremental=True)
             fetch_league_standings(season=season, force_refresh=True)
             # Schedule drives the Next Game preview; the opponent's player stats feed "players to watch"
-            nxt = next_game(fetch_schedule(season=season, force_refresh=True), team_abbr.upper(), now_utc())
+            schedule = fetch_schedule(season=season, force_refresh=True)
+            from data.nba_cup import refresh_final_boxscore
+            refresh_final_boxscore(schedule, team_abbr.upper(), season, fetcher.client)
+            nxt = next_game(schedule, team_abbr.upper(), now_utc())
             if nxt:
                 fetch_team_players(TEAMS[nxt["opponent"]]["id"], season=season, force_refresh=True)
             pipeline_results.append(("Stage 1: Ingestion", "PASS", "Cache refreshed from stats.nba.com"))
@@ -112,6 +115,13 @@ def run_pipeline(
         pipeline_results.append(("Stage 1: Ingestion", "FAIL", str(e)))
         return False
 
+    from analysis.nba_cup import build_cup_data
+    from data.nba_cup import load_final_boxscore, schedule_checked_at
+    from data.schedule import load_schedule
+    _, cup_final_logs = load_final_boxscore(team_abbr.upper(), season)
+    cup_data = build_cup_data(load_schedule(season), player_logs, season, team_abbr.upper(),
+                              cup_final_logs, schedule_checked_at(season))
+
     # -------------------------------------------------------------------------
     # Stage 2: Schema & Cache Validation
     # -------------------------------------------------------------------------
@@ -132,7 +142,7 @@ def run_pipeline(
     if not skip_export:
         console.print("[cyan]Stage 3: Exporting Analytical Static JSON APIs (docs/data/)…[/cyan]")
         try:
-            exported = export_all_data(games=games, player_logs=player_logs, season=season)
+            exported = export_all_data(games=games, player_logs=player_logs, season=season, cup_data=cup_data)
             pipeline_results.append(("Stage 3: JSON Export", "PASS", f"{len(exported)} JSON datasets exported"))
         except Exception as e:
             console.print(f"[red]Export failed: {e}[/red]")
@@ -154,10 +164,11 @@ def run_pipeline(
             from viz.matchup_viz import build_matchup_page
             from viz.index_viz import build_index_page
             from viz.share_images import build_share_images
+            from viz.nba_cup_viz import build_cup_page
 
             # Preview images first: every page's share tags point at them
             if team_abbr.upper() == config.TEAM_ABBR and season == config.SEASON:
-                build_share_images(games, player_logs, season, team_abbr)
+                build_share_images(games, player_logs, season, team_abbr, cup_data=cup_data)
             # Roster and player pages next, so other pages can link player names to them
             from viz.roster_viz import build_roster_pages
             build_roster_pages(games, player_logs, roster, season, team_abbr)
@@ -166,10 +177,11 @@ def run_pipeline(
             rodeo_path = build_rodeo_page(games, season, team_abbr)
             props_path = build_props_board_page(games, player_logs, season, team_abbr)
             matchup_path = build_matchup_page(games, player_logs, season, team_abbr)
+            build_cup_page(cup_data, season, team_abbr)
             if team_abbr.upper() == config.TEAM_ABBR and season == config.SEASON:
-                build_index_page(games, player_logs, season, team_abbr)
+                build_index_page(games, player_logs, season, team_abbr, cup_data=cup_data)
 
-            pipeline_results.append(("Stage 4: Visual Compilation", "PASS", "6 HTML portals + landing page generated"))
+            pipeline_results.append(("Stage 4: Visual Compilation", "PASS", "7 HTML portals + landing page generated"))
         except Exception as e:
             console.print(f"[red]Visual compilation failed: {e}[/red]")
             pipeline_results.append(("Stage 4: Visual Compilation", "FAIL", str(e)))

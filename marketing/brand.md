@@ -10,6 +10,8 @@ appears in the supplied art; do not rename the publication to Spurs Stats HQ.
 | Default link preview | `docs/img/la_tabla_gsg_logo_with_banner.png` itself, using a content-hashed URL |
 | Optional composed social asset | `docs/img/og/site.png`, rendered from the banner by `viz/share_images.py` |
 | Browser tab favicon | `docs/favicon.png`, enlarged from `assets/incoming/LTS_favicon.png`; linked by `FAVICON_LINK` in `viz/theme.py` |
+| NBA Cup hero and homepage illustration | `docs/img/loteria/copa.webp`, 960 × 960; original in ignored `assets/incoming/la_copa.jpeg` |
+| NBA Cup page link preview | `docs/img/og/cup.png`, a composed 1200 × 630 image using the full La Copa artwork and cached tournament context |
 | Page title type | Rye regular / `FONT_WESTERN` in `viz/theme.py` |
 | Colors and shared styling | `viz/theme.py` |
 

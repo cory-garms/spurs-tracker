@@ -23,6 +23,15 @@ python -m pytest
 
 This incrementally fetches game data and refreshes league ratings, the schedule, and next-opponent player statistics before rebuilding the site. Check fallback warnings and the latest cached game date: a successful build alone does not establish data freshness.
 
+The NBA Cup page builds at `nba_cup.html`, with data at `data/nba_cup.json` and
+its own `img/og/cup.png` social preview. Cup classification uses NBA event labels
+and subtype, not game dates. Championship (`006`) boxscores are fetched only
+after a verified final into separate `cup_final_games_*` and
+`cup_final_player_game_log_*` caches; they never enter regular-season tables.
+Run the same refresh command after the championship to update its result and
+Cup-only stats. Cache-only builds do not fetch new scores. Alternate team/season
+builds use suffixed Cup HTML and JSON filenames and preserve the current pages.
+
 Before publishing, confirm the expected game date, opponent and result, reconcile
 player points with the final team score, and check the landing-page record and
 next-game preview. Run the tests and `git diff --check`, then commit and push the

@@ -2,7 +2,7 @@
 
 La Tabla Spurs is a San Antonio Spurs analytics site at [porvida.corygarms.com](https://porvida.corygarms.com). Python fetches NBA statistics, caches Parquet snapshots, computes analytics, and generates HTML, JSON, and social preview images without an application server.
 
-## NBA Cup final and page sprint
+## NBA Cup — La Copa
 
 The December 9 refresh includes the Dallas quarterfinal and Memphis semifinal
 wins, plus the neutral-site championship preview against Boston on December 11.
@@ -10,9 +10,21 @@ The next-game schedule includes the Cup final; regular-season records and player
 averages still come from regular-season boxscores. Neutral previews apply no
 home-court adjustment or home/road prop split.
 
-The [December 9–11 NBA Cup sprint plan](NBA_CUP_SPRINT.md) proposes a dedicated
-Cup page with the Spurs' tournament path, knockout bracket, Cup-only player stats
-and final coverage. That page is planned; this refresh updates the existing site.
+[La Copa](https://porvida.corygarms.com/nba_cup.html) follows the Spurs' tournament
+path, full knockout bracket and Cup-only player leaders, with the supplied trophy
+art and its own social preview. It is featured on the homepage and navigation
+October 15–December 20; the page remains available as an archive afterward.
+The [Cup sprint document](NBA_CUP_SPRINT.md) records the implementation and final
+wrap requirements.
+
+`pipeline.py --refresh` retains official Cup stage metadata and, after a verified
+championship final, fetches a separate pair of `cup_final_*` Parquet caches.
+Failed or incomplete boxscores preserve the previous valid snapshot. The Cup
+page can show a verified team result before player stats are ready, with a
+missing-boxscore notice. Regular-season caches never ingest `006` championship
+games. The page, `docs/data/nba_cup.json` and its share image rebuild from caches
+with `--skip-fetch`; the displayed schedule-check timestamp reflects the last
+successful remote fetch, not the build time. No new update schedule is installed.
 
 ## Current initiative: audience growth and sponsorship
 

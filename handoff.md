@@ -1,7 +1,60 @@
 # La Tabla Spurs — Current Handoff
 
-Updated December 9, 2026. Read the active initiative and checkpoint before the
+Updated December 10, 2026. Read the active initiative and checkpoint before the
 historical material below.
+
+## La Copa page implementation and production release — December 10
+
+User explicitly authorized building the NBA Cup page and pushing it to
+production. Synced through `03717b2`, preserving the supplied La Copa artwork
+and preparation notes, then refreshed the official NBA schedule and statistics.
+Spurs remain **20–5, W3**; Friday's championship is **vs. Boston, December 11,
+7 PM CT, Hinkle Fieldhouse, Indianapolis, Prime Video** (`0062600001`).
+
+- Added `nba_cup.html` / **La Copa**, with the final hero, the seven-game Spurs
+  tournament route, all eight knockout teams and all seven bracket matchups,
+  Cup-only player averages, latest Cup honors, sources and schedule freshness.
+  Current Cup record **5–1**, group **3–1**, knockouts **2–0**, point difference
+  **+76**. All six completed Spurs Cup boxes reconcile.
+- The supplied master remains ignored at `assets/incoming/la_copa.jpeg`.
+  Published art is the full square `img/loteria/copa.webp`, with HTML title on
+  the hero and Cup record in the homepage card. Added a composed 1200 × 630
+  `img/og/cup.png` preview used by the Cup page. Other page previews retain
+  their configured branding.
+- Registered `cup` in the page registry and homepage deck, featured October
+  15–December 20, with an always-buildable archive route. Pipeline exports
+  `data/nba_cup.json` and builds the page/share image from cached inputs.
+  Historical/alternate builds use suffixed Cup HTML/JSON and site branding.
+- New `data/nba_cup.py` selects Cup events by official labels/subtype and
+  provides isolated `cup_final_games_*` / `cup_final_player_game_log_*` caches.
+  After a verified championship final, the normal `--refresh` pipeline fetches
+  its boxscores through `NBAClient`. Invalid/unfinished boxes preserve the
+  previous valid snapshot. Missing advanced metrics stay null. Player points
+  must reconcile before a snapshot is used. The regular-season fetcher rejects
+  `006` games even if an upstream regular-season API includes them.
+- New `analysis/nba_cup.py` separates group/knockout/overall records, removes
+  DNPs and duplicate player keys, excludes incomplete player boxes as a whole,
+  and shows a verified team result while disclosing pending player statistics.
+  Championship result/honors rendering is implemented and tested; the actual
+  postgame refresh waits for the real final. No future task or new schedule was
+  created, and no social post was sent.
+
+Validation: live refresh and cache-only rebuild passed; **19 caches valid**,
+**6 JSON datasets**, **7 portals plus the landing page**. All **136 tests
+passed**, including Cup classification, scheduled/live/final states, missing
+boxes, idempotent final ingestion, failed retries, season-stat isolation,
+neutral sites, archived seasons and seasonal navigation. Reconciled all
+**25 season games**, every published Cup player average and **471 local
+links/assets across 25 current pages**. `git diff --check` passed.
+
+Reviewed Chromium desktop/mobile page screenshots and the social image. Browser
+QA also confirmed the homepage Cup artwork loads at its correct proportions.
+Screenshots and audit files remain ignored in `marketing/private/site-review/`.
+Publication uses the existing GitHub Pages deployment from `master`.
+
+Next postgame task: run `pipeline.py --team SAS --season 2026 --refresh` after
+the verified championship final, review the Cup result and separate boxscore
+coverage, then publish. The existing daily master workflow remains cache-only.
 
 ## Memphis semifinal win, Boston final preview and Cup sprint — December 9
 

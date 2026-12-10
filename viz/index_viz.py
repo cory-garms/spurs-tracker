@@ -88,7 +88,10 @@ def _card(num: int, slug: str, name: str, href: str, color: str, ink: str,
     """
     src = _art_src(slug)
     size = _size(stat)
-    if src:
+    if src and slug == "copa":
+        art = (f'<div class="art cup-card-art"><figure><img src="{src}" width="960" height="960" '
+               f'alt="" decoding="async"><figcaption>{stat} CUP</figcaption></figure></div>')
+    elif src:
         # Illustrated card: stats become ink medallions stamped onto the art
         place = CARD_ART.get(slug, "right")
         if badges:
@@ -230,6 +233,11 @@ def _index_css() -> str:
       border: 3px solid {t.LOTERIA_CREAM}; outline: 2px solid {t.LOTERIA_INK};
       box-shadow: 4px 4px 0 {t.LOTERIA_INK}; margin-bottom: 10px;
     }}
+    .loteria .cup-card-art {{ background: {t.LOTERIA_CREAM}; gap: 0; min-height: 0; overflow: hidden; }}
+    .cup-card-art figure {{ position: relative; width: 100%; margin: 0; }}
+    .cup-card-art img {{ display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }}
+    .cup-card-art figcaption {{ position: absolute; top: 93%; transform: translateY(-50%); left: 25%; right: 25%; text-align: center;
+      color: {t.LOTERIA_INK}; font: clamp(.65rem, 1.6vw, 1.3rem)/1.1 {t.FONT_WESTERN}; }}
     .loteria:hover .art.has-img > img {{ transform: scale(1.04); }}
     .loteria .medallion {{
       position: absolute; top: 8px; width: 42%; aspect-ratio: 1;
@@ -327,6 +335,7 @@ def build_index_page(
     season: int = SEASON,
     team_abbr: str = TEAM_ABBR,
     output_path: Path | None = None,
+    cup_data: dict | None = None,
 ) -> Path:
     """Build and write the La Tabla Spurs landing page."""
     if output_path is None:
@@ -394,6 +403,9 @@ def build_index_page(
     last_d = f'{last["matchup"]} &middot; {last["date"]}' if last else "No games yet"
 
     pages = theme.PAGES
+    cup_record = cup_data["record"]["record"] if cup_data and cup_data["route"] else "—"
+    championship = cup_data.get("championship") if cup_data else None
+    cup_tag = "Cup champions" if championship and championship.get("winner") == team_abbr.upper() else "The Cup run"
     deck = [
         ("dashboard", _card(1, "tablero", "El Tablero", pages["dashboard"][0], theme.FIESTA_TEAL, theme.LOTERIA_CREAM,
               record, "Record", "The season so far", "Results, four factors, best duos and close games")),
@@ -410,6 +422,8 @@ def build_index_page(
               rodeo_stat, rodeo_caption, "The road trip", "The February Rodeo Road Trip vs. the title-era trips")),
         ("roster", _card(4, "baraja", "La Baraja", pages["roster"][0], theme.LOTERIA_INK, theme.LOTERIA_CREAM,
               str(n_players), "Players used", "The roster", "Every player, his emblem and his season")),
+        ("cup", _card(8, "copa", "La Copa", pages["cup"][0], theme.FIESTA_TEAL, theme.LOTERIA_INK,
+              cup_record, "Cup record", cup_tag, "The tournament path, knockout bracket and Cup-only player leaders")),
         ("matchup", _card(5, "duelo", "El Duelo", pages["matchup"][0], theme.MARIGOLD, theme.LOTERIA_INK,
               duelo_stat, duelo_caption, duelo_tag, duelo_tip)),
         ("board", _card(6, "mercado", "El Mercado", pages["board"][0], theme.SPURS_SILVER, theme.LOTERIA_INK,

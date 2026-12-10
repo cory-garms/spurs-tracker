@@ -59,10 +59,10 @@ def validate_table(file_path: Path) -> dict:
         return res
 
     # Schema checks depending on table prefix
-    if fname.startswith("games_"):
+    if fname.startswith(("games_", "cup_final_games_")):
         expected_schema = GAMES_SCHEMA
         critical_cols = ["game_id", "game_date", "pts", "opp_pts", "margin"]
-    elif fname.startswith("player_game_log_"):
+    elif fname.startswith(("player_game_log_", "cup_final_player_game_log_")):
         expected_schema = PLAYER_GAME_LOG_SCHEMA
         critical_cols = ["game_id", "player_id", "player_name", "pts"]
     elif fname.startswith("roster_"):
@@ -81,6 +81,15 @@ def validate_table(file_path: Path) -> dict:
         res["status"] = "FAIL"
         res["notes"] = f"Missing columns: {', '.join(missing_cols)}"
         return res
+
+    if fname.startswith("cup_final_"):
+        if not df["game_id"].astype(str).str.startswith("006").all():
+            res.update(status="FAIL", notes="Non-championship data in Cup final cache")
+            return res
+        keys = ["game_id", "player_id"] if "player_id" in df else ["game_id"]
+        if df.duplicated(keys).any():
+            res.update(status="FAIL", notes="Duplicate Cup final keys")
+            return res
 
     # Check for nulls in critical columns
     null_issues = []

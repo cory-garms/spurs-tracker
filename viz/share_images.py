@@ -183,15 +183,48 @@ def render_next_game(player_logs: pd.DataFrame, season: int, team_abbr: str, out
 
 
 def build_share_images(games: pd.DataFrame, player_logs: pd.DataFrame,
-                       season: int = config.SEASON, team_abbr: str = config.TEAM_ABBR) -> list[Path]:
+                       season: int = config.SEASON, team_abbr: str = config.TEAM_ABBR,
+                       cup_data: dict | None = None) -> list[Path]:
     """Render every preview image; returns the paths written."""
     base = config.OUTPUT_DIR / OG_DIR
     written = [
         render_site_preview(),
         render_latest_game(games, player_logs, base / "latest.png"),
         render_next_game(player_logs, season, team_abbr, base / "next.png"),
+        render_cup_preview(cup_data, base / "cup.png") if cup_data is not None else None,
     ]
     return [p for p in written if p]
+
+
+def render_cup_preview(data: dict, out: Path) -> Path | None:
+    """Compose the supplied square La Copa artwork beside current tournament context."""
+    source = config.OUTPUT_DIR / "img/loteria/copa.webp"
+    if not source.exists():
+        return None
+    im, d = _canvas()
+    with Image.open(source) as original:
+        art = original.convert("RGB").resize((500, 500), Image.Resampling.LANCZOS)
+    im.paste(art, (30, 55))
+    d.text((280, 512), "La Copa", font=_font("Rye-Regular.ttf", 30), fill=theme.LOTERIA_INK, anchor="mm")
+    x, width = 565, W - 605
+    _header(d, x, f'{data["cup_year"]} NBA CUP')
+    game = data["championship"]
+    matchup = f'{game["away"]} vs. {game["home"]}' if game else "THE CUP RUN"
+    d.text((x, 190), matchup, font=_fit(d, matchup, "BowlbyOne-Regular.ttf", 78, width), fill=theme.COURT_WHITE)
+    when = game["when"] if game else "Group play to the championship"
+    if game and game["status"] == "Final":
+        when = f'FINAL: {game["away_score"]}–{game["home_score"]} · {game["winner"]} wins'
+    d.text((x, 305), when, font=_fit(d, when, "Teko[wght].ttf", 38, width, 500), fill=theme.SPURS_SILVER)
+    venue = game["arena"] if game else "The Spurs' tournament path"
+    d.text((x, 365), venue, font=_fit(d, venue, "Teko[wght].ttf", 36, width, 500), fill=theme.SPURS_SILVER)
+    if game and game["tv"] and game["status"] != "Final":
+        d.text((x, 412), game["tv"], font=_font("Teko[wght].ttf", 32, 500), fill=theme.FIESTA_ORANGE)
+    label = f'{data["team"]} CUP RECORD: {data["record"]["record"]}'
+    d.text((x, 480), label, font=_fit(d, label, "VT323-Regular.ttf", 43, width), fill=theme.FIESTA_TEAL)
+    _url(d)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.save(out, "PNG", optimize=True)
+    return out
 
 
 def render_site_preview() -> Path:

@@ -24,6 +24,15 @@ def test_unfinished_game_does_not_enter_final_cache(tmp_path, monkeypatch):
     client.get_boxscore_traditional.assert_not_called()
 
 
+def test_championship_returned_by_regular_season_api_cannot_enter_season_cache(tmp_path, monkeypatch):
+    fetcher, client = setup_fetcher(tmp_path, monkeypatch, 'W')
+    client.get_team_game_log.return_value.loc[0, 'game_id'] = '0062600001'
+    games, players = fetcher._fetch_boxscore_data()
+    assert games.empty and players.empty
+    client.get_boxscore_traditional.assert_not_called()
+    client.get_boxscore_advanced.assert_not_called()
+
+
 def test_missing_boxscore_does_not_create_zero_opponent_score(tmp_path, monkeypatch):
     fetcher, client = setup_fetcher(tmp_path, monkeypatch, 'L')
     client.get_boxscore_advanced.return_value = (pd.DataFrame(), pd.DataFrame())

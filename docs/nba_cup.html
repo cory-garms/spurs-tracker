@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Copa — San Antonio Spurs Analytics</title>
+  <link rel="icon" type="image/png" href="favicon.png?v=gsg2">
+  <meta name="description" content="2026 NBA Cup · The Spurs&#x27; road through the tournament.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="La Tabla Spurs">
+  <meta property="og:title" content="La Copa · La Tabla Spurs">
+  <meta property="og:description" content="2026 NBA Cup · The Spurs&#x27; road through the tournament.">
+  <meta name="twitter:title" content="La Copa · La Tabla Spurs">
+  <meta name="twitter:description" content="2026 NBA Cup · The Spurs&#x27; road through the tournament.">
+  <meta property="og:image" content="https://porvida.corygarms.com/img/og/cup.png?v=ff01a8d8">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://porvida.corygarms.com/img/og/cup.png?v=ff01a8d8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@400;600;700;800&family=Bowlby+One&family=Courier+Prime:wght@400;700&family=Rye&family=Share+Tech+Mono&family=Teko:wght@500;600;700&family=VT323&display=swap" rel="stylesheet">
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background:
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.012) 0 2px, transparent 2px 12px),
+        #0B0E11;
+      color: #F6F8FA;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    .sarape-band {
+      height: 18px; background: linear-gradient(#00B2A9 0 33.3%, #EF426F 33.3% 66.6%, #FF8200 66.6%);
+      transform: skewY(-0.8deg); margin: 10px -20px 0;
+    }
+    .page { padding: clamp(12px, 3vw, 28px); max-width: 1440px; margin: 0 auto; }
+
+    /* ---- Navigation ---- */
+    .nav-bar { margin-bottom: 28px; }
+    .nav-pages { display: flex; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 640px) {
+      /* One swipeable row on phones instead of three wrapped rows */
+      .nav-pages {
+        flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+        padding: 2px 8px 8px 2px; margin: 0 -12px 0 0;
+      }
+      .nav-pages::-webkit-scrollbar { display: none; }
+      .nav-page { flex: 0 0 auto; }
+    }
+    .nav-page {
+      color: #F6F8FA; text-decoration: none;
+      font-family: 'Teko', sans-serif; font-size: 1.1rem; line-height: 1;
+      font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 9px 14px 7px;
+      background: #161A1F;
+      border: 2px solid #28313A;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    a.nav-page:hover {
+      border-color: #F6F8FA; transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 #00B2A9;
+    }
+    .nav-page.current {
+      background: #F6F8FA; border-color: #F6F8FA; color: #0B0E11;
+      box-shadow: 4px 4px 0 #EF426F;
+      cursor: default;
+    }
+    .nav-page.index-link { color: #F2C14E; background: transparent; border-color: transparent; }
+    .nav-page.index-link:hover { box-shadow: none; transform: none; color: #F6F8FA; }
+
+    /* ---- Alamo Heritage & Architecture ---- */
+    .alamo-header-wrap { margin-bottom: 36px; position: relative; }
+    .alamo-roofline-crown {
+      width: clamp(140px, 30vw, 240px); height: 18px;
+      margin: 0 auto -2px; display: block; position: relative; z-index: 2;
+    }
+    .alamo-roofline-crown svg { width: 100%; height: 100%; display: block; }
+    .alamo-meta-banner {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Teko', sans-serif; font-size: 1.05rem; font-weight: 600; line-height: 1;
+      letter-spacing: 0.22em; text-transform: uppercase; color: #FF8200;
+      margin-bottom: 12px;
+    }
+    .alamo-icon-svg {
+      width: 22px; height: 12px; display: inline-block; vertical-align: middle;
+      color: #FF8200; flex-shrink: 0;
+    }
+    .alamo-footer-seal {
+      display: flex; justify-content: center; align-items: center; margin-bottom: 14px;
+    }
+    .alamo-footer-seal .alamo-icon-svg { width: 44px; height: 22px; color: #C4CED4; }
+
+    /* ---- Header ---- */
+    header {
+      background: #161A1F;
+      border: 2px solid #F6F8FA;
+      box-shadow: 8px 8px 0 #EF426F, 16px 16px 0 #00B2A9;
+      padding: clamp(18px, 3.5vw, 30px);
+      position: relative;
+      margin-right: 16px;
+    }
+    header h1 {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px;
+      line-height: 1;
+    }
+    header h1 .title-text {
+      font-family: 'Bowlby One', sans-serif;
+      font-size: clamp(1.7rem, 5vw, 3.2rem);
+      font-weight: 400;
+      text-transform: uppercase;
+      color: #F6F8FA;
+      transform: skewX(-9deg);
+      text-shadow: 3px 3px 0 #EF426F, 6px 6px 0 #00B2A9;
+    }
+    header h1 .badge {
+      font-family: 'VT323', monospace; font-size: 1.35rem; line-height: 1;
+      color: #FF8200; border: 2px solid #FF8200; background: transparent;
+      padding: 3px 10px 1px; text-shadow: 0 0 10px rgba(255, 130, 0, 0.5);
+    }
+    header p {
+      color: #C4CED4; margin-top: 14px;
+      font-size: clamp(0.9rem, 2vw, 1.05rem); line-height: 1.5;
+    }
+
+    /* ---- Cards ---- */
+    .chart-section, .card {
+      --accent: #00B2A9;
+      background: #161A1F;
+      border: 2px solid rgba(246, 248, 250, 0.85);
+      padding: clamp(14px, 3vw, 22px);
+      margin: 0 8px 32px 0;
+      box-shadow: 8px 8px 0 var(--accent);
+    }
+    .chart-section:nth-of-type(3n+2), .card:nth-of-type(3n+2) { --accent: #EF426F; }
+    .chart-section:nth-of-type(3n), .card:nth-of-type(3n) { --accent: #FF8200; }
+    .chart-title, .card h2 {
+      font-family: 'Teko', sans-serif;
+      font-size: clamp(1.35rem, 3vw, 1.7rem);
+      font-weight: 600; line-height: 1;
+      color: #F6F8FA;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed #28313A;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .chart-title::before, .card h2::before {
+      content: ""; flex: 0 0 auto; width: 14px; height: 14px; margin-right: -2px;
+      background: linear-gradient(#00B2A9 0 33.3%, #EF426F 33.3% 66.6%, #FF8200 66.6%); order: -1;
+    }
+    .chart-title > :not(:first-child):last-child, .card h2 > :not(:first-child):last-child { margin-left: auto; }
+
+    /* ---- Badges ---- */
+    .badge {
+      display: inline-block;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      background: #1D232A;
+      border: 1px solid #8A9399;
+      color: #F6F8FA;
+      text-transform: uppercase;
+    }
+    .badge.teal { background: rgba(0, 178, 169, 0.15); border-color: #00B2A9; color: #00B2A9; }
+    .badge.fuschia { background: rgba(239, 66, 111, 0.15); border-color: #EF426F; color: #EF426F; }
+    .badge.small-sample {
+      font-family: 'Courier Prime', monospace; font-size: 0.72rem; text-transform: none; letter-spacing: 0;
+      color: #F2C14E; border: 1px dashed #F2C14E; background: rgba(242, 193, 78, 0.08);
+      white-space: normal; line-height: 1.35;
+    }
+    .early-season {
+      border: 2px dashed #F2C14E; background: rgba(242, 193, 78, 0.07); color: #F6F8FA;
+      padding: 12px 16px; margin: 0 8px 28px 0; font-size: 0.92rem; line-height: 1.5;
+    }
+    .early-season strong { color: #F2C14E; font-family: 'Teko', sans-serif; font-size: 1.15rem;
+      font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 4px; }
+    .badge.orange { background: rgba(255, 130, 0, 0.15); border-color: #FF8200; color: #FF8200; }
+    .availability-teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+    .availability-teams h3 { font-family: 'Teko', sans-serif; color: #C4CED4; font-size: 1.3rem; margin: 14px 0 8px; }
+    .availability-teams ul { list-style: none; padding: 0; }
+    .availability-teams li { padding: 10px 0; border-bottom: 1px solid #28313A; }
+    .availability-teams small { display: block; color: #9DA7B0; margin-top: 4px; }
+    .availability-source { color: #9DA7B0; font-size: 0.85rem; margin-top: 12px; line-height: 1.5; }
+    .availability-source a { color: #F2C14E; text-underline-offset: 3px; }
+
+    /* ---- Footer ---- */
+    footer {
+      text-align: center; color: #9DA7B0;
+      font-size: 0.85rem; margin-top: 56px; padding-top: 28px;
+      position: relative;
+    }
+    footer::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px;
+      background: repeating-linear-gradient(90deg, #00B2A9 0 60px, #EF426F 60px 120px, #FF8200 120px 180px);
+    }
+    footer .credit {
+      font-family: 'Teko', sans-serif; font-size: 1.35rem; font-weight: 600; line-height: 1.1;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #F6F8FA;
+    }
+    footer .links { margin-top: 8px; font-family: 'Courier Prime', monospace; font-size: 0.85rem; }
+    footer .links span { margin: 0 8px; color: #9DA7B0; }
+    footer a { color: #F2C14E; text-decoration: none; }
+    footer a:hover, footer a:focus-visible { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      header { box-shadow: 6px 6px 0 #EF426F, 12px 12px 0 #00B2A9; margin-right: 12px; }
+      .chart-section, .card { box-shadow: 6px 6px 0 var(--accent); margin-right: 6px; }
+    }
+    
+    .avatar {
+      display: inline-block; flex: 0 0 auto; border-radius: 50%; object-fit: cover; vertical-align: middle;
+      border: 2px solid #F4EAD5; outline: 2px solid #1B1712;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45); background: #1D232A;
+    }
+    .avatar-sm { width: 30px; height: 30px; border-width: 1.5px; outline-width: 1.5px; box-shadow: 2px 2px 0 rgba(0,0,0,0.45); }
+    .avatar-md { width: 48px; height: 48px; }
+    .avatar-lg { width: 76px; height: 76px; border-width: 3px; }
+    .avatar-xl { width: 160px; height: 160px; border-width: 4px; outline-width: 3px; box-shadow: 8px 8px 0 rgba(0,0,0,0.5); }
+    .avatar-xl.avatar-initials { font-size: 3.4rem; }
+    a.player-link { color: inherit; text-decoration: none; border-bottom: 1px dashed currentColor; }
+    a.player-link:hover, a.player-link:focus-visible { color: #F2C14E; border-bottom-style: solid; }
+    .avatar-initials {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #1B1712; color: var(--av); font-family: 'Alfa Slab One', serif; line-height: 1;
+    }
+    .avatar-sm.avatar-initials { font-size: 0.72rem; }
+    .avatar-md.avatar-initials { font-size: 1.05rem; }
+    .avatar-lg.avatar-initials { font-size: 1.6rem; }
+    .with-avatar { display: flex; align-items: center; gap: 10px; }
+    .duo { display: inline-flex; flex: 0 0 auto; }
+    .duo .avatar + .avatar { margin-left: -8px; }
+    
+    
+  </style>
+</head>
+<body>
+  <div class="sarape-band" aria-hidden="true"></div>
+  <div class="page">
+  <nav class="nav-bar"><div class="nav-pages"><a href="index.html" class="nav-page index-link">← La Tabla Spurs</a> <a href="dashboard.html" class="nav-page">Dashboard</a> <a href="roster.html" class="nav-page">Roster</a> <a href="wemby_lab.html" class="nav-page">Wemby Lab</a> <span class="nav-page current" aria-current="page">NBA Cup</span> <a href="matchup.html" class="nav-page">Next Game</a> <a href="props_board.html" class="nav-page">Props</a></div></nav>
+  <div class="alamo-header-wrap">
+    <div class="alamo-roofline-crown">
+      <svg class="alamo-roofline-svg" viewBox="0 0 120 18" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M 0 18 L 14 18 L 14 12 L 30 12 L 30 8 C 36 8 40 6 44 4 C 50 4 54 0 60 0 C 66 0 70 4 76 4 C 80 6 84 8 90 8 L 90 12 L 106 12 L 106 18 L 120 18 Z" fill="#161A1F"/><path d="M 0 18 L 14 18 L 14 12 L 30 12 L 30 8 C 36 8 40 6 44 4 C 50 4 54 0 60 0 C 66 0 70 4 76 4 C 80 6 84 8 90 8 L 90 12 L 106 12 L 106 18 L 120 18" stroke="#28313A" stroke-width="1" fill="none"/></svg>
+    </div>
+    <header>
+      <div class="alamo-meta-banner">
+        <svg class="alamo-icon-svg" viewBox="0 0 100 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="The Alamo Mission Icon"><path d="M 6 46 L 94 46 L 94 34 L 84 34 L 84 26 C 81 26 78 24 76 21 C 72 21 69 16 63 16 C 60 10 53 8 50 8 C 47 8 40 10 37 16 C 31 16 28 21 24 21 C 22 24 19 26 16 26 L 16 34 L 6 34 Z" fill="currentColor"/><path d="M 46 20 C 46 17 54 17 54 20 L 54 27 L 46 27 Z" fill="#0B0E11"/><path d="M 43 46 L 43 36 C 43 32 57 32 57 36 L 57 46 Z" fill="#0B0E11"/></svg>
+        <span>The Alamo City &bull; Mission San Antonio</span>
+      </div>
+      <h1><span class="title-text">La Copa</span> <span class="badge">NBA Cup</span></h1>
+      <p>2026 NBA Cup · The Spurs' road through the tournament.</p>
+    </header>
+  </div>
+  <main>
+    
+    <style>
+    .cup-page { font-size: 1rem; line-height: 1.6; }
+    .cup-page h2 { font-family: 'Teko', sans-serif; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.15; }
+    .cup-page h3 { font-family: 'Teko', sans-serif; font-size: 1.4rem; }
+    .cup-page p { margin-top: .65rem; }
+    .cup-page a { color: #F6F8FA; text-underline-offset: .2em; }
+    .cup-note { color: #9DA7B0; font-size: .95rem; }
+    .cup-kicker { color: #FF8200; text-transform: uppercase; letter-spacing: .14em; font: 700 .9rem/1.5 'Share Tech Mono', monospace; }
+    .cup-hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, 1fr); gap: 2rem;
+      align-items: center; padding: clamp(1.25rem, 4vw, 3rem); background: #161A1F;
+      border: 1px solid #28313A; border-top: 4px solid #00B2A9; border-radius: 8px; }
+    .cup-hero h2 { font-size: clamp(2.5rem, 6vw, 4.8rem); margin: .5rem 0 1rem; }
+    .cup-when { font-family: 'Teko', sans-serif; font-size: clamp(1.4rem, 3vw, 1.85rem); }
+    .cup-artwork { position: relative; width: 100%; max-width: 360px; margin: auto; transform: rotate(1.5deg); }
+    .cup-artwork img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain;
+      box-shadow: 10px 10px 0 #1B1712; }
+    .cup-artwork figcaption { position: absolute; left: 25%; right: 25%; top: 93%; transform: translateY(-50%); text-align: center;
+      color: #1B1712; font: clamp(1rem, 2.5vw, 1.65rem)/1.2 'Rye', serif; }
+    .cup-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+    .cup-actions a { border: 1px solid #00B2A9; border-radius: 4px; padding: .55rem 1rem; text-decoration: none; }
+    .cup-actions a:first-child { background: #00B2A9; color: #1B1712; font-weight: 700; }
+    .cup-section { margin-top: 2rem; padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid #28313A;
+      border-radius: 8px; background: #161A1F; }
+    .cup-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px;
+      margin-top: 1rem; border: 1px solid #28313A; background: #28313A; border-radius: 6px; overflow: hidden; }
+    .cup-metric { background: #161A1F; padding: 1rem; }
+    .cup-metric .value { display: block; color: #00B2A9; font: 700 clamp(2rem, 5vw, 3rem)/1.1 'Teko', sans-serif; }
+    .cup-metric .label { color: #C4CED4; font-size: .9rem; }
+    .cup-route { list-style: none; margin-top: 1.25rem; padding: 0; }
+    .cup-route li { display: grid; grid-template-columns: minmax(125px, 1fr) minmax(0, 2fr) auto; gap: 1rem;
+      align-items: center; padding: 1rem 0; border-top: 1px solid #28313A; }
+    .cup-route .stage { display: block; color: #9DA7B0; font-size: .9rem; }
+    .cup-route .opponent { font-family: 'Teko', sans-serif; font-size: 1.65rem; }
+    .cup-result { font: 700 1.25rem 'Share Tech Mono', monospace; white-space: nowrap; }
+    .cup-result.W { color: #00B2A9; }
+    .cup-result.L { color: #EF426F; }
+    .cup-route .scheduled { border-left: 3px solid #FF8200; padding-left: 1rem; }
+    .cup-route .details { text-align: right; }
+    .cup-route .details a { display: block; font-size: .9rem; margin-top: .3rem; }
+    .cup-bracket { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .cup-round { min-width: 0; }
+    .cup-round h3 { color: #FF8200; margin-bottom: .75rem; }
+    .cup-match { background: #0B0E11; border: 1px solid #28313A; border-radius: 5px;
+      padding: .85rem; margin-bottom: .75rem; }
+    .cup-match .round-label { color: #9DA7B0; font-size: .875rem; margin-bottom: .5rem; }
+    .cup-bracket-team { display: flex; justify-content: space-between; gap: .5rem; padding: .2rem .5rem;
+      border-left: 3px solid transparent; }
+    .cup-bracket-team.winner { color: #00B2A9; border-color: #00B2A9; font-weight: 700; }
+    .cup-match .match-status { font-size: .875rem; margin-top: .6rem; }
+    .cup-leaders { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .cup-leader { border-top: 2px solid #00B2A9; padding: 1rem 0; }
+    .cup-leader .stat { display: block; font: 700 2.25rem/1.2 'Teko', sans-serif; color: #F6F8FA; }
+    .cup-leader .person { display: flex; gap: .5rem; align-items: center; margin-top: .5rem; }
+    .cup-table-wrap { overflow-x: auto; margin-top: 1rem; }
+    .cup-table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 1rem; }
+    .cup-table th, .cup-table td { padding: .7rem .5rem; text-align: right; border-bottom: 1px solid #28313A; }
+    .cup-table th:first-child, .cup-table td:first-child { text-align: left; }
+    .cup-table th { color: #9DA7B0; font-size: .9rem; }
+    .cup-honors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .cup-honor { background: #0B0E11; padding: 1rem; border-radius: 5px; }
+    .cup-honor .person { display: flex; align-items: center; gap: .75rem; margin: .5rem 0; }
+    .cup-source-list { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; margin-top: 1rem; padding: 0; }
+    @media (max-width: 760px) {
+      .cup-hero { grid-template-columns: 1fr; }
+      .cup-artwork { max-width: 300px; }
+      .cup-artwork figcaption { font-size: 1.4rem; }
+      .cup-bracket { grid-template-columns: 1fr; }
+      .cup-metrics, .cup-leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cup-route li { grid-template-columns: minmax(0, 1fr) auto; gap: .4rem .75rem; }
+      .cup-route .opponent { grid-column: 1; }
+      .cup-route .details { grid-column: 2; grid-row: span 2; }
+      .cup-honors { grid-template-columns: 1fr; }
+    }
+    </style><div class="cup-page"><section class="cup-hero"><div><div class="cup-kicker">2026 Emirates NBA Cup</div><h2>Spurs vs. Celtics</h2><p class="cup-when">Friday, Dec 11 · 7:00 PM CT</p><p>Hinkle Fieldhouse · Indianapolis · Prime Video</p><p>One game for the trophy.</p><p class="cup-note">Neutral site. The championship sits outside regular-season records and player averages.</p><div class="cup-actions"><a href="matchup.html">Matchup preview</a><a href="https://www.nba.com/game/0062600001">Official game details</a></div></div><figure class="cup-artwork"><img src="img/loteria/copa.webp" width="960" height="960" alt="Silver basketball trophy with Fiesta ribbons on a teal lotería card" fetchpriority="high"><figcaption>La Copa</figcaption></figure></section><div class="cup-metrics" aria-label="Tournament record"><div class="cup-metric"><span class="value">5-1</span><span class="label">Cup record</span></div><div class="cup-metric"><span class="value">3-1</span><span class="label">Group play</span></div><div class="cup-metric"><span class="value">2-0</span><span class="label">Knockout rounds</span></div><div class="cup-metric"><span class="value">+76</span><span class="label">Point difference</span></div></div><p class="cup-note">Cup record covers verified completed tournament games, including the championship when final.</p><section class="cup-section" id="road"><h2>Road to the Cup</h2><p class="cup-note">Every Spurs tournament game. All dates and times are Central.</p><ol class="cup-route"><li data-game-id="0022600033" class="completed">
+          <div><time datetime="2026-11-06T21:00:00-06:00">Nov 6</time><span class="stage">West Group C</span></div>
+          <div class="opponent">at Kings</div>
+          <div class="details"><span class="cup-result W">W 124–109</span>
+          
+          <a href="https://www.nba.com/game/0022600033">Box score</a></div></li><li data-game-id="0022600040" class="completed">
+          <div><time datetime="2026-11-13T20:30:00-06:00">Nov 13</time><span class="stage">West Group C</span></div>
+          <div class="opponent">vs. Warriors</div>
+          <div class="details"><span class="cup-result W">W 123–85</span>
+          
+          <a href="https://www.nba.com/game/0022600040">Box score</a></div></li><li data-game-id="0022600063" class="completed">
+          <div><time datetime="2026-11-25T21:00:00-06:00">Nov 25</time><span class="stage">West Group C</span></div>
+          <div class="opponent">at Blazers</div>
+          <div class="details"><span class="cup-result L">L 111–116</span>
+          
+          <a href="https://www.nba.com/game/0022600063">Box score</a></div></li><li data-game-id="0022600071" class="completed">
+          <div><time datetime="2026-11-27T20:30:00-06:00">Nov 27</time><span class="stage">West Group C</span></div>
+          <div class="opponent">vs. Lakers</div>
+          <div class="details"><span class="cup-result W">W 99–96</span>
+          
+          <a href="https://www.nba.com/game/0022600071">Box score</a></div></li><li data-game-id="0022601203" class="completed">
+          <div><time datetime="2026-12-04T20:30:00-06:00">Dec 4</time><span class="stage">West Quarterfinal</span></div>
+          <div class="opponent">at Mavericks</div>
+          <div class="details"><span class="cup-result W">W 129–122</span>
+          
+          <a href="https://www.nba.com/game/0022601203">Box score</a></div></li><li data-game-id="0022601230" class="completed">
+          <div><time datetime="2026-12-08T20:30:00-06:00">Dec 8</time><span class="stage">West Semifinal</span></div>
+          <div class="opponent">at Grizzlies</div>
+          <div class="details"><span class="cup-result W">W 109–91</span>
+          
+          <a href="https://www.nba.com/game/0022601230">Box score</a></div></li><li data-game-id="0062600001" class="scheduled">
+          <div><time datetime="2026-12-11T19:00:00-06:00">Dec 11</time><span class="stage">Championship</span></div>
+          <div class="opponent">vs. Celtics</div>
+          <div class="details"><span class="cup-result ">Scheduled</span>
+          <span class="stage">Friday, Dec 11 · 7:00 PM CT</span>
+          <a href="https://www.nba.com/game/0062600001">Game details</a></div></li></ol></section><section class="cup-section" id="bracket"><h2>The knockout bracket</h2><p class="cup-note">Eight teams. Single elimination. Winners are marked only after a verified final.</p><div class="cup-bracket"><div class="cup-round"><h3>Quarterfinals</h3><article class="cup-match" data-game-id="0022601202"><div class="round-label">East Quarterfinal · Dec 4</div><div class="cup-bracket-team "><span>76ers <small>(PHI)</small></span><span>98</span></div><div class="cup-bracket-team winner"><span>Hawks <small>(ATL)</small></span><span>107</span></div><div class="match-status"><a href="https://www.nba.com/game/0022601202">Final</a> · ATL advances</div></article><article class="cup-match" data-game-id="0022601203"><div class="round-label">West Quarterfinal · Dec 4</div><div class="cup-bracket-team winner"><span>Spurs <small>(SAS)</small></span><span>129</span></div><div class="cup-bracket-team "><span>Mavericks <small>(DAL)</small></span><span>122</span></div><div class="match-status"><a href="https://www.nba.com/game/0022601203">Final</a> · SAS advances</div></article><article class="cup-match" data-game-id="0022601201"><div class="round-label">East Quarterfinal · Dec 5</div><div class="cup-bracket-team winner"><span>Celtics <small>(BOS)</small></span><span>117</span></div><div class="cup-bracket-team "><span>Pistons <small>(DET)</small></span><span>103</span></div><div class="match-status"><a href="https://www.nba.com/game/0022601201">Final</a> · BOS advances</div></article><article class="cup-match" data-game-id="0022601204"><div class="round-label">West Quarterfinal · Dec 5</div><div class="cup-bracket-team winner"><span>Grizzlies <small>(MEM)</small></span><span>102</span></div><div class="cup-bracket-team "><span>Blazers <small>(POR)</small></span><span>88</span></div><div class="match-status"><a href="https://www.nba.com/game/0022601204">Final</a> · MEM advances</div></article></div><div class="cup-round"><h3>Semifinals</h3><article class="cup-match" data-game-id="0022601229"><div class="round-label">East Semifinal · Dec 8</div><div class="cup-bracket-team winner"><span>Celtics <small>(BOS)</small></span><span>111</span></div><div class="cup-bracket-team "><span>Hawks <small>(ATL)</small></span><span>97</span></div><div class="match-status"><a href="https://www.nba.com/game/0022601229">Final</a> · BOS advances</div></article><article class="cup-match" data-game-id="0022601230"><div class="round-label">West Semifinal · Dec 8</div><div class="cup-bracket-team winner"><span>Spurs <small>(SAS)</small></span><span>109</span></div><div class="cup-bracket-team "><span>Grizzlies <small>(MEM)</small></span><span>91</span></div><div class="match-status"><a href="https://www.nba.com/game/0022601230">Final</a> · SAS advances</div></article></div><div class="cup-round"><h3>Championship</h3><article class="cup-match" data-game-id="0062600001"><div class="round-label">Championship · Dec 11</div><div class="cup-bracket-team "><span>Spurs <small>(SAS)</small></span><span>—</span></div><div class="cup-bracket-team "><span>Celtics <small>(BOS)</small></span><span>—</span></div><div class="match-status"><a href="https://www.nba.com/game/0062600001">Scheduled</a></div></article></div></div></section><section class="cup-section" id="performers"><h2>Cup performers</h2>
+      <p class="cup-note">Cup games only · 6 complete boxscores. Championship statistics are not included.
+      Small sample: these averages can move sharply in one game.</p>
+      <div class="cup-leaders"><div class="cup-leader"><span class="cup-note">Points / game</span><span class="stat">31.0</span><div class="person"><img class="avatar avatar-sm" src="img/players/wembanyama.webp" alt="El Alien emblem for Victor Wembanyama" title="El Alien" loading="lazy" decoding="async"><a class="player-link" href="player_wembanyama.html">Victor Wembanyama</a></div><span class="cup-note">6 appearances</span></div><div class="cup-leader"><span class="cup-note">Rebounds / game</span><span class="stat">13.0</span><div class="person"><img class="avatar avatar-sm" src="img/players/wembanyama.webp" alt="El Alien emblem for Victor Wembanyama" title="El Alien" loading="lazy" decoding="async"><a class="player-link" href="player_wembanyama.html">Victor Wembanyama</a></div><span class="cup-note">6 appearances</span></div><div class="cup-leader"><span class="cup-note">Assists / game</span><span class="stat">6.5</span><div class="person"><img class="avatar avatar-sm" src="img/players/castle.webp" alt="El Castillo emblem for Stephon Castle" title="El Castillo" loading="lazy" decoding="async"><a class="player-link" href="player_castle.html">Stephon Castle</a></div><span class="cup-note">6 appearances</span></div><div class="cup-leader"><span class="cup-note">Blocks / game</span><span class="stat">2.2</span><div class="person"><img class="avatar avatar-sm" src="img/players/wembanyama.webp" alt="El Alien emblem for Victor Wembanyama" title="El Alien" loading="lazy" decoding="async"><a class="player-link" href="player_wembanyama.html">Victor Wembanyama</a></div><span class="cup-note">6 appearances</span></div></div>
+      <p class="cup-note">Stat leaders require at least 3 Cup appearances. The table includes everyone who played,
+      ranked by average Game Score, a box-score measure of individual production.</p>
+      <div class="cup-table-wrap" role="region" aria-label="Cup player statistics" tabindex="0"><table class="cup-table">
+      <thead><tr><th scope="col">Player</th><th scope="col">GP</th><th scope="col">PTS</th><th scope="col">REB</th>
+      <th scope="col">AST</th><th scope="col">STL</th><th scope="col">BLK</th><th scope="col">Game Score</th></tr></thead>
+      <tbody><tr><td><a class="player-link" href="player_wembanyama.html">Victor Wembanyama</a></td><td>6</td><td>31.0</td><td>13.0</td><td>2.7</td><td>1.2</td><td>2.2</td><td>25.6</td></tr><tr><td><a class="player-link" href="player_castle.html">Stephon Castle</a></td><td>6</td><td>21.8</td><td>5.2</td><td>6.5</td><td>0.8</td><td>0.7</td><td>18.9</td></tr><tr><td><a class="player-link" href="player_harper.html">Dylan Harper</a></td><td>5</td><td>15.6</td><td>2.6</td><td>2.8</td><td>0.4</td><td>0.0</td><td>12.0</td></tr><tr><td><a class="player-link" href="player_fox.html">De&#x27;Aaron Fox</a></td><td>5</td><td>12.0</td><td>5.2</td><td>5.4</td><td>0.4</td><td>0.2</td><td>10.8</td></tr><tr><td><a class="player-link" href="player_vassell.html">Devin Vassell</a></td><td>6</td><td>12.0</td><td>2.8</td><td>2.5</td><td>1.5</td><td>0.8</td><td>9.8</td></tr><tr><td><a class="player-link" href="player_champagnie.html">Julian Champagnie</a></td><td>6</td><td>7.5</td><td>5.3</td><td>2.2</td><td>1.0</td><td>0.8</td><td>6.9</td></tr><tr><td><a class="player-link" href="player_kornet.html">Luke Kornet</a></td><td>5</td><td>4.0</td><td>4.4</td><td>1.4</td><td>0.2</td><td>0.4</td><td>5.8</td></tr><tr><td><a class="player-link" href="player_jordan-mclaughlin.html">Jordan McLaughlin</a></td><td>4</td><td>4.5</td><td>2.8</td><td>0.8</td><td>1.0</td><td>0.2</td><td>5.8</td></tr><tr><td><a class="player-link" href="player_johnson.html">Keldon Johnson</a></td><td>6</td><td>6.8</td><td>5.5</td><td>2.3</td><td>0.5</td><td>0.2</td><td>5.6</td></tr><tr><td><a class="player-link" href="player_barnes.html">Harrison Barnes</a></td><td>5</td><td>5.8</td><td>0.8</td><td>1.0</td><td>0.2</td><td>0.0</td><td>4.1</td></tr><tr><td><a class="player-link" href="player_bryant.html">Carter Bryant</a></td><td>6</td><td>2.2</td><td>2.3</td><td>0.7</td><td>0.2</td><td>0.5</td><td>1.5</td></tr><tr><td><a class="player-link" href="player_tarris-reed-jr.html">Tarris Reed Jr.</a></td><td>3</td><td>0.7</td><td>3.7</td><td>0.3</td><td>0.7</td><td>0.0</td><td>0.4</td></tr><tr><td><a class="player-link" href="player_ja-kobi-gillespie.html">Ja&#x27;Kobi Gillespie</a></td><td>1</td><td>0.0</td><td>1.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>-0.7</td></tr><tr><td><a class="player-link" href="player_david-jones-garcia.html">David Jones Garcia</a></td><td>2</td><td>0.0</td><td>1.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>-1.2</td></tr></tbody></table></div></section><section class="cup-section"><h2>Latest Cup game honors</h2><p class="cup-note">West Semifinal · Dec 8 · vs. MEM</p><div class="cup-honors"><div class="cup-honor"><h3>El Valiente · Player of the Game</h3><div class="person"><img class="avatar avatar-md" src="img/players/wembanyama.webp" alt="El Alien emblem for Victor Wembanyama" title="El Alien" loading="lazy" decoding="async"><a class="player-link" href="player_wembanyama.html">Victor Wembanyama</a></div><div>35 PTS · 14 REB · 3 BLK</div><span class="cup-note">Game Score 25.2</span></div><div class="cup-honor"><h3>El Compinche · Wingman</h3><div class="person"><img class="avatar avatar-md" src="img/players/castle.webp" alt="El Castillo emblem for Stephon Castle" title="El Castillo" loading="lazy" decoding="async"><a class="player-link" href="player_castle.html">Stephon Castle</a></div><div>20 PTS · 4 REB · 4 AST</div><span class="cup-note">Game Score 17.7</span></div></div></section><section class="cup-section"><h2>How the Cup works</h2>
+      <p>Group play sets the field. Eight teams reach the knockout rounds, and each knockout game is single elimination.
+      Group games, quarterfinals and semifinals also count toward the regular season. The championship is a separate game.</p>
+      <p class="cup-note">Cup records and player averages on this page describe the tournament. Season totals elsewhere keep the championship separate.</p>
+      <ul class="cup-source-list"><li><a href="https://www.nba.com/news/emirates-nba-cup-key-dates-schedule">Official Cup schedule</a></li>
+      <li><a href="https://www.nba.com/news/nba-cup-frequently-asked-questions">Format and rules</a></li>
+      <li><a href="data/nba_cup.json">Cup data</a></li></ul></section><p class="cup-note">NBA schedule checked: Dec 10, 2026 at 10:40 AM CT. Updates happen when the site is rebuilt; this is not a live feed.</p></div>
+  </main>
+  
+    <footer>
+      <div class="alamo-footer-seal" aria-hidden="true">
+        <svg class="alamo-icon-svg" viewBox="0 0 100 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="The Alamo Mission Icon"><path d="M 6 46 L 94 46 L 94 34 L 84 34 L 84 26 C 81 26 78 24 76 21 C 72 21 69 16 63 16 C 60 10 53 8 50 8 C 47 8 40 10 37 16 C 31 16 28 21 24 21 C 22 24 19 26 16 26 L 16 34 L 6 34 Z" fill="currentColor"/><path d="M 46 20 C 46 17 54 17 54 20 L 54 27 L 46 27 Z" fill="#0B0E11"/><path d="M 43 46 L 43 36 C 43 32 57 32 57 36 L 57 46 Z" fill="#0B0E11"/></svg>
+      </div>
+      <p class="credit">Created and Maintained by <a href="https://www.corygarms.com" target="_blank" rel="noopener">Cory Garms</a></p>
+      <p class="links">
+        <a href="https://x.com/cory_garms" target="_blank" rel="noopener">X / Twitter @cory_garms</a>
+        <span aria-hidden="true">&bull;</span>
+        <a href="https://github.com/cory-garms" target="_blank" rel="noopener">GitHub cory-garms</a>
+      </p>
+    </footer>
+    
+  </div>
+  <script>
+  window.addEventListener("load", function () {
+    if (!window.Plotly) return;
+    document.querySelectorAll(".plotly-graph-div").forEach(function (el) { window.Plotly.Plots.resize(el); });
+  });
+</script>
+</body>
+</html>

@@ -188,6 +188,7 @@ PAGES: dict[str, tuple[str, str]] = {
     "roster":    ("roster.html",          "Roster"),
     "wemby":     ("wemby_lab.html",       "Wemby Lab"),
     "rodeo":     ("rodeo_road_trip.html", "Rodeo Road Trip"),
+    "cup":       ("nba_cup.html",         "NBA Cup"),
     "matchup":   ("matchup.html",         "Next Game"),
     "board":     ("props_board.html",     "Props"),
 }
@@ -225,6 +226,7 @@ def early_season_note(games_played: int) -> str:
 SEASONAL_PAGES: dict[str, tuple[tuple[int, int], tuple[int, int]]] = {
     # Rodeo Road Trip: lead-up from mid-January, through the post-trip splits in April
     "rodeo": ((1, 15), (4, 30)),
+    "cup": ((10, 15), (12, 20)),
 }
 
 
