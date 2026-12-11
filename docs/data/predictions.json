@@ -338,19 +338,6 @@
       "tier": "\ud83d\udd28 Decisive Beatdown"
     },
     {
-      "opponent": "TOR",
-      "name": "Toronto Raptors",
-      "conf": "East",
-      "proj_spurs": 115.3,
-      "proj_opp": 108.0,
-      "proj_margin": 8.4,
-      "win_prob": 76.8,
-      "double_digit_pct": 46.2,
-      "blowout_pct": 29.8,
-      "h2h_record": "1-0",
-      "tier": "\ud83d\udd28 Decisive Beatdown"
-    },
-    {
       "opponent": "DAL",
       "name": "Dallas Mavericks",
       "conf": "West",
@@ -361,6 +348,19 @@
       "double_digit_pct": 46.3,
       "blowout_pct": 29.9,
       "h2h_record": "3-0",
+      "tier": "\ud83d\udd28 Decisive Beatdown"
+    },
+    {
+      "opponent": "TOR",
+      "name": "Toronto Raptors",
+      "conf": "East",
+      "proj_spurs": 115.3,
+      "proj_opp": 108.0,
+      "proj_margin": 8.4,
+      "win_prob": 76.8,
+      "double_digit_pct": 46.2,
+      "blowout_pct": 29.8,
+      "h2h_record": "1-0",
       "tier": "\ud83d\udd28 Decisive Beatdown"
     },
     {
