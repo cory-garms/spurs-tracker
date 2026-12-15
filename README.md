@@ -4,8 +4,11 @@ La Tabla Spurs is a San Antonio Spurs analytics site at [porvida.corygarms.com](
 
 ## NBA Cup — La Copa
 
-The December 9 refresh includes the Dallas quarterfinal and Memphis semifinal
-wins, plus the neutral-site championship preview against Boston on December 11.
+The December 15 refresh includes the **84–94 championship loss to Boston** and
+the **111–106 overtime win over the Clippers**. The Spurs are **21–5**, with the
+NBA's best record; their finished Cup run is **5–2**. The homepage standing label
+uses a complete league snapshot whose Spurs record matches the season cache,
+and explicitly labels tied records instead of assuming a tiebreaker result.
 The next-game schedule includes the Cup final; regular-season records and player
 averages still come from regular-season boxscores. Neutral previews apply no
 home-court adjustment or home/road prop split.

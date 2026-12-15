@@ -336,6 +336,7 @@ def build_index_page(
     team_abbr: str = TEAM_ABBR,
     output_path: Path | None = None,
     cup_data: dict | None = None,
+    standing: dict | None = None,
 ) -> Path:
     """Build and write the La Tabla Spurs landing page."""
     if output_path is None:
@@ -399,6 +400,7 @@ def build_index_page(
 
     splits = (f"Home {rec.get('home_w', 0)}-{rec.get('home_l', 0)} &middot; Road {rec.get('away_w', 0)}-{rec.get('away_l', 0)}"
               if rec else "No games yet")
+    standing_detail = f'<div class="d">{escape(standing["label"])}</div>' if standing else ""
     last_v = f'{last["result"]} {last["score"]}' if last else "—"
     last_d = f'{last["matchup"]} &middot; {last["date"]}' if last else "No games yet"
 
@@ -406,6 +408,10 @@ def build_index_page(
     cup_record = cup_data["record"]["record"] if cup_data and cup_data["route"] else "—"
     championship = cup_data.get("championship") if cup_data else None
     cup_tag = "Cup champions" if championship and championship.get("winner") == team_abbr.upper() else "The Cup run"
+    if (championship and championship.get("status") == "Final"
+            and team_abbr.upper() in (championship["away"], championship["home"])
+            and championship.get("winner") != team_abbr.upper()):
+        cup_tag = "NBA Cup runners-up"
     deck = [
         ("dashboard", _card(1, "tablero", "El Tablero", pages["dashboard"][0], theme.FIESTA_TEAL, theme.LOTERIA_CREAM,
               record, "Record", "The season so far", "Results, four factors, best duos and close games")),
@@ -464,7 +470,7 @@ def build_index_page(
     </section>
 
     <section class="scoreboard" aria-label="Season at a glance">
-      <div><div class="k">Record</div><div class="v">{record}</div><div class="d">{splits}</div></div>
+      <div><div class="k">Record</div><div class="v">{record}</div>{standing_detail}<div class="d">{splits}</div></div>
       <div><div class="k">Last game</div><div class="v {last.get('result', '')}">{last_v}</div><div class="d">{last_d}</div></div>
       <div><div class="k">Streak</div><div class="v {streak[:1]}">{streak}</div><div class="d">current run</div></div>
       <div><div class="k">El Valiente</div><div class="v top">{(avatar_html(potg["player_name"], "md") + player_link(potg["player_name"], potg["last_name"])) if potg else "—"}</div><div class="d">{potg["line"].replace(" · ", " &middot; ") if potg else "last game"}</div></div>

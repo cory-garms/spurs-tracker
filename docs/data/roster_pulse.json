@@ -32,19 +32,19 @@
       "player_1": "Stephon Castle",
       "player_2": "Victor Wembanyama",
       "pairing": "Castle + Wembanyama",
-      "games_together": 22,
-      "est_shared_min_pg": 29.7,
-      "net_pm_pg": 12.18,
-      "combined_pts_pg": 48.1
+      "games_together": 23,
+      "est_shared_min_pg": 30.1,
+      "net_pm_pg": 11.93,
+      "combined_pts_pg": 48.8
     },
     {
       "player_1": "Devin Vassell",
       "player_2": "Victor Wembanyama",
       "pairing": "Vassell + Wembanyama",
-      "games_together": 21,
-      "est_shared_min_pg": 29.9,
-      "net_pm_pg": 11.67,
-      "combined_pts_pg": 42.6
+      "games_together": 22,
+      "est_shared_min_pg": 30.3,
+      "net_pm_pg": 11.68,
+      "combined_pts_pg": 43.3
     },
     {
       "player_1": "Dylan Harper",
@@ -65,15 +65,6 @@
       "combined_pts_pg": 30.0
     },
     {
-      "player_1": "Julian Champagnie",
-      "player_2": "Victor Wembanyama",
-      "pairing": "Champagnie + Wembanyama",
-      "games_together": 23,
-      "est_shared_min_pg": 26.9,
-      "net_pm_pg": 10.35,
-      "combined_pts_pg": 41.2
-    },
-    {
       "player_1": "De'Aaron Fox",
       "player_2": "Stephon Castle",
       "pairing": "Fox + Castle",
@@ -83,13 +74,13 @@
       "combined_pts_pg": 29.3
     },
     {
-      "player_1": "Jordan McLaughlin",
+      "player_1": "Julian Champagnie",
       "player_2": "Victor Wembanyama",
-      "pairing": "McLaughlin + Wembanyama",
-      "games_together": 15,
-      "est_shared_min_pg": 10.5,
-      "net_pm_pg": 9.87,
-      "combined_pts_pg": 34.1
+      "pairing": "Champagnie + Wembanyama",
+      "games_together": 24,
+      "est_shared_min_pg": 27.0,
+      "net_pm_pg": 9.88,
+      "combined_pts_pg": 41.5
     },
     {
       "player_1": "Keldon Johnson",
@@ -108,6 +99,24 @@
       "est_shared_min_pg": 29.0,
       "net_pm_pg": 9.72,
       "combined_pts_pg": 24.1
+    },
+    {
+      "player_1": "Tarris Reed Jr.",
+      "player_2": "Victor Wembanyama",
+      "pairing": "Jr. + Wembanyama",
+      "games_together": 13,
+      "est_shared_min_pg": 6.2,
+      "net_pm_pg": 9.54,
+      "combined_pts_pg": 31.4
+    },
+    {
+      "player_1": "Jordan McLaughlin",
+      "player_2": "Victor Wembanyama",
+      "pairing": "McLaughlin + Wembanyama",
+      "games_together": 16,
+      "est_shared_min_pg": 10.8,
+      "net_pm_pg": 9.53,
+      "combined_pts_pg": 34.9
     },
     {
       "player_1": "Dylan Harper",
@@ -131,19 +140,19 @@
       "player_1": "Devin Vassell",
       "player_2": "Stephon Castle",
       "pairing": "Vassell + Castle",
-      "games_together": 22,
-      "est_shared_min_pg": 29.6,
-      "net_pm_pg": 8.64,
+      "games_together": 23,
+      "est_shared_min_pg": 30.0,
+      "net_pm_pg": 8.63,
       "combined_pts_pg": 30.1
     },
     {
       "player_1": "Harrison Barnes",
       "player_2": "Victor Wembanyama",
       "pairing": "Barnes + Wembanyama",
-      "games_together": 20,
-      "est_shared_min_pg": 13.3,
-      "net_pm_pg": 8.4,
-      "combined_pts_pg": 35.0
+      "games_together": 21,
+      "est_shared_min_pg": 13.6,
+      "net_pm_pg": 8.19,
+      "combined_pts_pg": 35.7
     },
     {
       "player_1": "Dylan Harper",
@@ -173,24 +182,6 @@
       "combined_pts_pg": 21.0
     },
     {
-      "player_1": "Julian Champagnie",
-      "player_2": "Stephon Castle",
-      "pairing": "Champagnie + Castle",
-      "games_together": 24,
-      "est_shared_min_pg": 27.1,
-      "net_pm_pg": 7.23,
-      "combined_pts_pg": 28.8
-    },
-    {
-      "player_1": "Devin Vassell",
-      "player_2": "Julian Champagnie",
-      "pairing": "Vassell + Champagnie",
-      "games_together": 23,
-      "est_shared_min_pg": 27.1,
-      "net_pm_pg": 7.11,
-      "combined_pts_pg": 22.6
-    },
-    {
       "player_1": "Dylan Harper",
       "player_2": "Harrison Barnes",
       "pairing": "Harper + Barnes",
@@ -203,10 +194,28 @@
       "player_1": "Carter Bryant",
       "player_2": "Victor Wembanyama",
       "pairing": "Bryant + Wembanyama",
-      "games_together": 22,
-      "est_shared_min_pg": 13.0,
-      "net_pm_pg": 6.91,
-      "combined_pts_pg": 34.2
+      "games_together": 23,
+      "est_shared_min_pg": 13.8,
+      "net_pm_pg": 6.96,
+      "combined_pts_pg": 35.0
+    },
+    {
+      "player_1": "Devin Vassell",
+      "player_2": "Julian Champagnie",
+      "pairing": "Vassell + Champagnie",
+      "games_together": 24,
+      "est_shared_min_pg": 27.2,
+      "net_pm_pg": 6.85,
+      "combined_pts_pg": 22.2
+    },
+    {
+      "player_1": "Julian Champagnie",
+      "player_2": "Stephon Castle",
+      "pairing": "Champagnie + Castle",
+      "games_together": 25,
+      "est_shared_min_pg": 27.2,
+      "net_pm_pg": 6.76,
+      "combined_pts_pg": 28.4
     },
     {
       "player_1": "De'Aaron Fox",
@@ -218,22 +227,22 @@
       "combined_pts_pg": 12.8
     },
     {
-      "player_1": "Stephon Castle",
+      "player_1": "Devin Vassell",
       "player_2": "Tarris Reed Jr.",
-      "pairing": "Castle + Jr.",
-      "games_together": 14,
-      "est_shared_min_pg": 7.2,
-      "net_pm_pg": 6.25,
-      "combined_pts_pg": 20.7
+      "pairing": "Vassell + Jr.",
+      "games_together": 13,
+      "est_shared_min_pg": 7.1,
+      "net_pm_pg": 6.35,
+      "combined_pts_pg": 14.2
     },
     {
       "player_1": "Luke Kornet",
       "player_2": "Victor Wembanyama",
       "pairing": "Kornet + Wembanyama",
-      "games_together": 22,
-      "est_shared_min_pg": 14.1,
-      "net_pm_pg": 6.16,
-      "combined_pts_pg": 34.6
+      "games_together": 23,
+      "est_shared_min_pg": 13.9,
+      "net_pm_pg": 6.17,
+      "combined_pts_pg": 35.1
     },
     {
       "player_1": "Keldon Johnson",
@@ -248,19 +257,10 @@
       "player_1": "Devin Vassell",
       "player_2": "Jordan McLaughlin",
       "pairing": "Vassell + McLaughlin",
-      "games_together": 15,
-      "est_shared_min_pg": 11.1,
-      "net_pm_pg": 6.03,
-      "combined_pts_pg": 16.1
-    },
-    {
-      "player_1": "Jordan McLaughlin",
-      "player_2": "Stephon Castle",
-      "pairing": "McLaughlin + Castle",
       "games_together": 16,
-      "est_shared_min_pg": 10.5,
-      "net_pm_pg": 5.78,
-      "combined_pts_pg": 21.7
+      "est_shared_min_pg": 11.3,
+      "net_pm_pg": 6.06,
+      "combined_pts_pg": 15.9
     },
     {
       "player_1": "Carter Bryant",
@@ -281,6 +281,15 @@
       "combined_pts_pg": 20.3
     },
     {
+      "player_1": "Stephon Castle",
+      "player_2": "Tarris Reed Jr.",
+      "pairing": "Castle + Jr.",
+      "games_together": 15,
+      "est_shared_min_pg": 6.9,
+      "net_pm_pg": 5.67,
+      "combined_pts_pg": 20.5
+    },
+    {
       "player_1": "De'Aaron Fox",
       "player_2": "Harrison Barnes",
       "pairing": "Fox + Barnes",
@@ -288,6 +297,15 @@
       "est_shared_min_pg": 12.9,
       "net_pm_pg": 5.53,
       "combined_pts_pg": 16.7
+    },
+    {
+      "player_1": "Jordan McLaughlin",
+      "player_2": "Stephon Castle",
+      "pairing": "McLaughlin + Castle",
+      "games_together": 17,
+      "est_shared_min_pg": 10.7,
+      "net_pm_pg": 5.5,
+      "combined_pts_pg": 21.5
     },
     {
       "player_1": "Dylan Harper",
@@ -299,24 +317,6 @@
       "combined_pts_pg": 22.9
     },
     {
-      "player_1": "Harrison Barnes",
-      "player_2": "Stephon Castle",
-      "pairing": "Barnes + Castle",
-      "games_together": 21,
-      "est_shared_min_pg": 13.9,
-      "net_pm_pg": 4.83,
-      "combined_pts_pg": 23.6
-    },
-    {
-      "player_1": "Julian Champagnie",
-      "player_2": "Tarris Reed Jr.",
-      "pairing": "Champagnie + Jr.",
-      "games_together": 14,
-      "est_shared_min_pg": 7.2,
-      "net_pm_pg": 4.82,
-      "combined_pts_pg": 14.9
-    },
-    {
       "player_1": "Carter Bryant",
       "player_2": "De'Aaron Fox",
       "pairing": "Bryant + Fox",
@@ -326,12 +326,30 @@
       "combined_pts_pg": 17.1
     },
     {
+      "player_1": "Harrison Barnes",
+      "player_2": "Stephon Castle",
+      "pairing": "Barnes + Castle",
+      "games_together": 22,
+      "est_shared_min_pg": 14.2,
+      "net_pm_pg": 4.64,
+      "combined_pts_pg": 23.5
+    },
+    {
+      "player_1": "Carter Bryant",
+      "player_2": "Devin Vassell",
+      "pairing": "Bryant + Vassell",
+      "games_together": 23,
+      "est_shared_min_pg": 14.0,
+      "net_pm_pg": 4.48,
+      "combined_pts_pg": 15.7
+    },
+    {
       "player_1": "Devin Vassell",
       "player_2": "Harrison Barnes",
       "pairing": "Vassell + Barnes",
-      "games_together": 20,
-      "est_shared_min_pg": 13.5,
-      "net_pm_pg": 4.4,
+      "games_together": 21,
+      "est_shared_min_pg": 13.8,
+      "net_pm_pg": 4.48,
       "combined_pts_pg": 16.4
     },
     {
@@ -344,22 +362,22 @@
       "combined_pts_pg": 19.1
     },
     {
+      "player_1": "Julian Champagnie",
+      "player_2": "Tarris Reed Jr.",
+      "pairing": "Champagnie + Jr.",
+      "games_together": 15,
+      "est_shared_min_pg": 6.9,
+      "net_pm_pg": 3.83,
+      "combined_pts_pg": 14.1
+    },
+    {
       "player_1": "Jordan McLaughlin",
       "player_2": "Julian Champagnie",
       "pairing": "McLaughlin + Champagnie",
-      "games_together": 17,
-      "est_shared_min_pg": 10.6,
-      "net_pm_pg": 4.32,
-      "combined_pts_pg": 15.3
-    },
-    {
-      "player_1": "Carter Bryant",
-      "player_2": "Devin Vassell",
-      "pairing": "Bryant + Vassell",
-      "games_together": 22,
-      "est_shared_min_pg": 13.2,
-      "net_pm_pg": 4.23,
-      "combined_pts_pg": 15.6
+      "games_together": 18,
+      "est_shared_min_pg": 10.8,
+      "net_pm_pg": 3.72,
+      "combined_pts_pg": 14.6
     },
     {
       "player_1": "De'Aaron Fox",
@@ -380,31 +398,22 @@
       "combined_pts_pg": 12.3
     },
     {
-      "player_1": "Carter Bryant",
-      "player_2": "Stephon Castle",
-      "pairing": "Bryant + Castle",
-      "games_together": 23,
-      "est_shared_min_pg": 12.8,
-      "net_pm_pg": 3.07,
-      "combined_pts_pg": 21.3
-    },
-    {
       "player_1": "Devin Vassell",
       "player_2": "Luke Kornet",
       "pairing": "Vassell + Kornet",
-      "games_together": 22,
-      "est_shared_min_pg": 15.2,
-      "net_pm_pg": 3.02,
-      "combined_pts_pg": 15.5
+      "games_together": 23,
+      "est_shared_min_pg": 15.0,
+      "net_pm_pg": 3.26,
+      "combined_pts_pg": 15.4
     },
     {
-      "player_1": "Harrison Barnes",
-      "player_2": "Julian Champagnie",
-      "pairing": "Barnes + Champagnie",
-      "games_together": 22,
-      "est_shared_min_pg": 13.8,
-      "net_pm_pg": 2.75,
-      "combined_pts_pg": 16.0
+      "player_1": "Carter Bryant",
+      "player_2": "Stephon Castle",
+      "pairing": "Bryant + Castle",
+      "games_together": 24,
+      "est_shared_min_pg": 13.6,
+      "net_pm_pg": 3.12,
+      "combined_pts_pg": 21.4
     },
     {
       "player_1": "Keldon Johnson",
@@ -416,22 +425,31 @@
       "combined_pts_pg": 12.1
     },
     {
+      "player_1": "Harrison Barnes",
+      "player_2": "Julian Champagnie",
+      "pairing": "Barnes + Champagnie",
+      "games_together": 23,
+      "est_shared_min_pg": 14.1,
+      "net_pm_pg": 2.33,
+      "combined_pts_pg": 15.6
+    },
+    {
       "player_1": "Luke Kornet",
       "player_2": "Stephon Castle",
       "pairing": "Kornet + Castle",
-      "games_together": 23,
-      "est_shared_min_pg": 15.1,
-      "net_pm_pg": 2.24,
-      "combined_pts_pg": 21.4
+      "games_together": 24,
+      "est_shared_min_pg": 15.0,
+      "net_pm_pg": 2.27,
+      "combined_pts_pg": 21.2
     },
     {
       "player_1": "Carter Bryant",
       "player_2": "Julian Champagnie",
       "pairing": "Bryant + Champagnie",
-      "games_together": 24,
-      "est_shared_min_pg": 13.4,
-      "net_pm_pg": 2.19,
-      "combined_pts_pg": 15.0
+      "games_together": 25,
+      "est_shared_min_pg": 14.0,
+      "net_pm_pg": 1.98,
+      "combined_pts_pg": 14.8
     },
     {
       "player_1": "Harrison Barnes",
@@ -455,19 +473,10 @@
       "player_1": "Julian Champagnie",
       "player_2": "Luke Kornet",
       "pairing": "Champagnie + Kornet",
-      "games_together": 24,
-      "est_shared_min_pg": 15.1,
-      "net_pm_pg": 1.1,
-      "combined_pts_pg": 14.9
-    },
-    {
-      "player_1": "Harrison Barnes",
-      "player_2": "Jordan McLaughlin",
-      "pairing": "Barnes + McLaughlin",
-      "games_together": 17,
-      "est_shared_min_pg": 10.2,
-      "net_pm_pg": 0.26,
-      "combined_pts_pg": 8.7
+      "games_together": 25,
+      "est_shared_min_pg": 14.9,
+      "net_pm_pg": 0.88,
+      "combined_pts_pg": 14.4
     },
     {
       "player_1": "Keldon Johnson",
@@ -479,84 +488,93 @@
       "combined_pts_pg": 12.3
     },
     {
+      "player_1": "Harrison Barnes",
+      "player_2": "Jordan McLaughlin",
+      "pairing": "Barnes + McLaughlin",
+      "games_together": 18,
+      "est_shared_min_pg": 10.5,
+      "net_pm_pg": 0.17,
+      "combined_pts_pg": 8.5
+    },
+    {
       "player_1": "Jordan McLaughlin",
       "player_2": "Luke Kornet",
       "pairing": "McLaughlin + Kornet",
-      "games_together": 16,
-      "est_shared_min_pg": 9.6,
-      "net_pm_pg": -0.19,
-      "combined_pts_pg": 6.8
-    },
-    {
-      "player_1": "Harrison Barnes",
-      "player_2": "Tarris Reed Jr.",
-      "pairing": "Barnes + Jr.",
-      "games_together": 14,
-      "est_shared_min_pg": 7.0,
-      "net_pm_pg": -0.64,
-      "combined_pts_pg": 7.8
+      "games_together": 17,
+      "est_shared_min_pg": 9.7,
+      "net_pm_pg": -0.12,
+      "combined_pts_pg": 6.5
     },
     {
       "player_1": "Carter Bryant",
       "player_2": "Jordan McLaughlin",
       "pairing": "Bryant + McLaughlin",
-      "games_together": 17,
-      "est_shared_min_pg": 9.2,
-      "net_pm_pg": -0.65,
+      "games_together": 18,
+      "est_shared_min_pg": 9.5,
+      "net_pm_pg": -0.47,
       "combined_pts_pg": 7.5
     },
     {
       "player_1": "Carter Bryant",
       "player_2": "Harrison Barnes",
       "pairing": "Bryant + Barnes",
-      "games_together": 21,
-      "est_shared_min_pg": 10.5,
-      "net_pm_pg": -0.81,
+      "games_together": 22,
+      "est_shared_min_pg": 10.9,
+      "net_pm_pg": -0.68,
       "combined_pts_pg": 8.8
+    },
+    {
+      "player_1": "Harrison Barnes",
+      "player_2": "Tarris Reed Jr.",
+      "pairing": "Barnes + Jr.",
+      "games_together": 15,
+      "est_shared_min_pg": 6.7,
+      "net_pm_pg": -0.93,
+      "combined_pts_pg": 7.5
     },
     {
       "player_1": "Harrison Barnes",
       "player_2": "Luke Kornet",
       "pairing": "Barnes + Kornet",
-      "games_together": 21,
+      "games_together": 22,
       "est_shared_min_pg": 12.3,
-      "net_pm_pg": -1.36,
-      "combined_pts_pg": 9.2
+      "net_pm_pg": -1.27,
+      "combined_pts_pg": 9.0
     },
     {
       "player_1": "Carter Bryant",
       "player_2": "Luke Kornet",
       "pairing": "Bryant + Kornet",
-      "games_together": 23,
+      "games_together": 24,
       "est_shared_min_pg": 11.2,
-      "net_pm_pg": -1.59,
-      "combined_pts_pg": 8.0
+      "net_pm_pg": -1.33,
+      "combined_pts_pg": 7.9
     },
     {
       "player_1": "Luke Kornet",
       "player_2": "Tarris Reed Jr.",
       "pairing": "Kornet + Jr.",
-      "games_together": 13,
-      "est_shared_min_pg": 6.9,
-      "net_pm_pg": -1.85,
-      "combined_pts_pg": 6.4
+      "games_together": 14,
+      "est_shared_min_pg": 6.6,
+      "net_pm_pg": -1.89,
+      "combined_pts_pg": 5.9
     },
     {
       "player_1": "Jordan McLaughlin",
       "player_2": "Tarris Reed Jr.",
       "pairing": "McLaughlin + Jr.",
-      "games_together": 13,
-      "est_shared_min_pg": 7.2,
-      "net_pm_pg": -2.23,
-      "combined_pts_pg": 4.3
+      "games_together": 14,
+      "est_shared_min_pg": 6.9,
+      "net_pm_pg": -2.39,
+      "combined_pts_pg": 4.1
     },
     {
       "player_1": "Carter Bryant",
       "player_2": "Tarris Reed Jr.",
       "pairing": "Bryant + Jr.",
-      "games_together": 14,
-      "est_shared_min_pg": 7.0,
-      "net_pm_pg": -2.71,
+      "games_together": 15,
+      "est_shared_min_pg": 6.7,
+      "net_pm_pg": -2.6,
       "combined_pts_pg": 6.7
     }
   ],
@@ -569,6 +587,7 @@
       "Dylan Harper"
     ],
     "bench_names": [
+      "Tobias Harris",
       "Harrison Barnes",
       "Luke Kornet",
       "Jordan McLaughlin",
@@ -580,13 +599,13 @@
       "Ja'Kobi Gillespie",
       "Maliq Brown"
     ],
-    "starter_avg_pts": 86.6,
+    "starter_avg_pts": 86.2,
     "bench_avg_pts": 34.3,
-    "starter_avg_pm": 11.55,
+    "starter_avg_pm": 11.5,
     "bench_avg_pm": -0.15,
-    "starter_ts_pct": 0.582,
-    "bench_ts_pct": 0.394,
-    "starter_scoring_share_pct": 70.8,
-    "bench_scoring_share_pct": 29.2
+    "starter_ts_pct": 0.581,
+    "bench_ts_pct": 0.41,
+    "starter_scoring_share_pct": 70.7,
+    "bench_scoring_share_pct": 29.3
   }
 }

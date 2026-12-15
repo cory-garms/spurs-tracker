@@ -110,6 +110,10 @@ def _hero(data: dict, season: int, team: str) -> str:
         involved = team in (game["away"], game["home"])
         matchup = f'{_name(game["away"])} vs. {_name(game["home"])}'
         content = f'<h2>{escape(matchup)}</h2><p class="cup-when">{escape(game["when"])}</p>'
+        if game["status"] == "Final" and involved:
+            finish = "Cup champions" if game["winner"] == team else "NBA Cup runners-up"
+            content = (f'<h2>{finish}</h2><p class="cup-when">{escape(matchup)}</p>'
+                       f'<p>{escape(game["when"])}</p>')
         content += f'<p>{escape(game["arena"])} · {escape(game["city"])}'
         if game["tv"]:
             content += f' · {escape(game["tv"])}'
@@ -144,8 +148,7 @@ def _route(data: dict) -> str:
         rows.append(f'''<li data-game-id="{game['game_id']}" class="{'completed' if final else 'scheduled'}">
           <div><time datetime="{game['tipoff_local']}">{game['date']}</time><span class="stage">{escape(game['stage_label'])}</span></div>
           <div class="opponent">{venue} {escape(_name(game['opponent']))}</div>
-          <div class="details"><span class="cup-result {game['result'] or ''}">{escape(score)}</span>
-          {f'<span class="stage">{escape(game["when"])}</span>' if not final else ''}
+          <div class="details"><span class="cup-result {game['result'] or ''}">{escape(score)}</span>{f'<span class="stage">{escape(game["when"])}</span>' if not final else ''}
           <a href="{game['source_url']}">{'Box score' if final else 'Game details'}</a></div></li>''')
     return ('<section class="cup-section" id="road"><h2>Road to the Cup</h2>'
             '<p class="cup-note">Every Spurs tournament game. All dates and times are Central.</p>'

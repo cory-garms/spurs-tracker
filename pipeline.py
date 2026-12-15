@@ -121,6 +121,10 @@ def run_pipeline(
     _, cup_final_logs = load_final_boxscore(team_abbr.upper(), season)
     cup_data = build_cup_data(load_schedule(season), player_logs, season, team_abbr.upper(),
                               cup_final_logs, schedule_checked_at(season))
+    from analysis.standings import season_record, standings_context
+    league_path = config.CACHE_DIR / f"league_standings_{season}.parquet"
+    league_rows = pd.read_parquet(league_path) if league_path.exists() else pd.DataFrame()
+    standing = standings_context(league_rows, team_abbr.upper(), season_record(games))
 
     # -------------------------------------------------------------------------
     # Stage 2: Schema & Cache Validation
@@ -142,7 +146,8 @@ def run_pipeline(
     if not skip_export:
         console.print("[cyan]Stage 3: Exporting Analytical Static JSON APIs (docs/data/)…[/cyan]")
         try:
-            exported = export_all_data(games=games, player_logs=player_logs, season=season, cup_data=cup_data)
+            exported = export_all_data(games=games, player_logs=player_logs, season=season,
+                                       cup_data=cup_data, standing=standing)
             pipeline_results.append(("Stage 3: JSON Export", "PASS", f"{len(exported)} JSON datasets exported"))
         except Exception as e:
             console.print(f"[red]Export failed: {e}[/red]")
@@ -179,7 +184,7 @@ def run_pipeline(
             matchup_path = build_matchup_page(games, player_logs, season, team_abbr)
             build_cup_page(cup_data, season, team_abbr)
             if team_abbr.upper() == config.TEAM_ABBR and season == config.SEASON:
-                build_index_page(games, player_logs, season, team_abbr, cup_data=cup_data)
+                build_index_page(games, player_logs, season, team_abbr, cup_data=cup_data, standing=standing)
 
             pipeline_results.append(("Stage 4: Visual Compilation", "PASS", "7 HTML portals + landing page generated"))
         except Exception as e:

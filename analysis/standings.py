@@ -142,6 +142,41 @@ def rolling_win_pct(games: pd.DataFrame, window: int = 10) -> pd.Series:
 # Live standings
 # ---------------------------------------------------------------------------
 
+def standings_context(standings: pd.DataFrame, team_abbr: str, record: dict) -> dict:
+    """Describe position by win percentage only for a complete, matching league snapshot."""
+    required = {"team_abbr", "conference", "wins", "losses"}
+    if standings.empty or not required.issubset(standings.columns) or not record:
+        return {}
+    if set(standings.team_abbr) != set(TEAMS) or standings.team_abbr.duplicated().any():
+        return {}
+    if standings[list(required)].isna().any().any():
+        return {}
+    rows = standings.copy()
+    played = rows.wins + rows.losses
+    if (played <= 0).any():
+        return {}
+    rows["rate"] = rows.wins / played
+    selected = rows[rows.team_abbr == team_abbr.upper()]
+    if selected.empty:
+        return {}
+    me = selected.iloc[0]
+    if (int(me.wins), int(me.losses)) != (record.get("wins"), record.get("losses")):
+        return {}
+    conference = rows[rows.conference == me.conference]
+    rank = 1 + int((conference.rate > me.rate + 1e-12).sum())
+    tied = int((abs(conference.rate - me.rate) < 1e-12).sum()) > 1
+    league_rank = 1 + int((rows.rate > me.rate + 1e-12).sum())
+    league_tied = int((abs(rows.rate - me.rate) < 1e-12).sum()) > 1
+    label = ((f"Tied for best record in {me.conference}" if tied else f"#1 in {me.conference}")
+             if rank == 1 else f"#{rank} in {me.conference} by win %")
+    if league_rank == 1:
+        label += " · " + ("Tied for NBA-best record" if league_tied else "NBA-best record")
+    return {"conference": str(me.conference), "conference_rank_by_win_pct": rank,
+            "conference_tied": tied, "league_rank_by_win_pct": league_rank,
+            "league_tied": league_tied, "label": label,
+            "basis": "Winning percentage; tied records do not imply a tiebreaker result."}
+
+
 def conference_standings(team_id: int, season: int) -> list[dict]:
     """
     Pull live standings for the conference containing team_id.

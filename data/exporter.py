@@ -55,6 +55,7 @@ def export_all_data(
     season: int = SEASON,
     output_dir: Path = DATA_DIR,
     cup_data: dict | None = None,
+    standing: dict | None = None,
 ) -> dict[str, Path]:
     """
     Export all analytical models into static JSON bundles in docs/data/.
@@ -124,6 +125,7 @@ def export_all_data(
         "heritage": "Mission San Antonio & The Alamo",
         "season": season_str(season),
         "record": rec,
+        "standing": standing or {},
         "beautiful_game": bg,
     }
     s_path = output_dir / "summary.json"

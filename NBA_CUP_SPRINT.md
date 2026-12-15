@@ -1,10 +1,12 @@
 # NBA Cup page sprint — December 9–11, 2026
 
-Status: MVP implemented December 10, 2026, ready for the authorized production
-release. C1–C4 are complete: the page, full bracket, Cup leaders, La Copa art,
+Status: MVP published December 10, 2026. Championship wrap completed December 15.
+C1–C4 are complete: the page, full bracket, Cup leaders, La Copa art,
 homepage/nav integration, JSON export and social preview build through the
 existing pipeline. Championship ingestion and result rendering are implemented
-and tested; C5's actual postgame refresh follows the real final. Original effort
+and tested; C5 now includes the actual 84–94 loss to Boston, a 5–2 Cup finish and
+all seven reconciled Cup boxscores. The regular-season record is 21–5 after the
+Clippers win; the championship remains isolated from those totals. Original effort
 estimates and acceptance criteria are retained below as the sprint record.
 
 ## Supplied La Copa artwork

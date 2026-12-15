@@ -2,13 +2,13 @@
   "team": "SAS",
   "season": "2026-27",
   "cup_year": 2026,
-  "checked_at": "2026-12-10T16:40:32.683248+00:00",
-  "is_stale": true,
+  "checked_at": "2026-12-15T16:50:19.757228+00:00",
+  "is_stale": false,
   "record": {
     "wins": 5,
-    "losses": 1,
-    "games": 6,
-    "record": "5-1"
+    "losses": 2,
+    "games": 7,
+    "record": "5-2"
   },
   "group_record": {
     "wins": 3,
@@ -18,13 +18,13 @@
   },
   "knockout_record": {
     "wins": 2,
-    "losses": 0,
-    "games": 2,
-    "record": "2-0"
+    "losses": 1,
+    "games": 3,
+    "record": "2-1"
   },
-  "point_diff": 76,
-  "points_per_game": 115.8,
-  "opp_points_per_game": 103.2,
+  "point_diff": 66,
+  "points_per_game": 111.3,
+  "opp_points_per_game": 101.9,
   "route": [
     {
       "game_id": "0022600033",
@@ -302,14 +302,14 @@
       "stage_label": "Championship",
       "home": "BOS",
       "away": "SAS",
-      "home_score": null,
-      "away_score": null,
-      "status": "Scheduled",
-      "winner": null,
+      "home_score": 94,
+      "away_score": 84,
+      "status": "Final",
+      "winner": "BOS",
       "opponent": "BOS",
-      "result": null,
-      "pts": null,
-      "opp_pts": null,
+      "result": "L",
+      "pts": 84,
+      "opp_pts": 94,
       "is_neutral": true,
       "is_home": false,
       "counts_toward_season": false,
@@ -322,7 +322,24 @@
       "city": "Indianapolis",
       "tv": "Prime Video",
       "source_url": "https://www.nba.com/game/0062600001",
-      "honors": {}
+      "honors": {
+        "player_of_the_game": {
+          "player_name": "Victor Wembanyama",
+          "last_name": "Wembanyama",
+          "game_score": 23.1,
+          "line": "30 PTS \u00b7 14 REB \u00b7 1 STL",
+          "game_id": "0062600001",
+          "game_date": "2026-12-11"
+        },
+        "compinche": {
+          "player_name": "Devin Vassell",
+          "last_name": "Vassell",
+          "game_score": 10.0,
+          "line": "13 PTS \u00b7 6 REB \u00b7 3 AST",
+          "game_id": "0062600001",
+          "game_date": "2026-12-11"
+        }
+      }
     }
   ],
   "championship": {
@@ -331,14 +348,14 @@
     "stage_label": "Championship",
     "home": "BOS",
     "away": "SAS",
-    "home_score": null,
-    "away_score": null,
-    "status": "Scheduled",
-    "winner": null,
+    "home_score": 94,
+    "away_score": 84,
+    "status": "Final",
+    "winner": "BOS",
     "opponent": "BOS",
-    "result": null,
-    "pts": null,
-    "opp_pts": null,
+    "result": "L",
+    "pts": 84,
+    "opp_pts": 94,
     "is_neutral": true,
     "is_home": false,
     "counts_toward_season": false,
@@ -351,7 +368,24 @@
     "city": "Indianapolis",
     "tv": "Prime Video",
     "source_url": "https://www.nba.com/game/0062600001",
-    "honors": {}
+    "honors": {
+      "player_of_the_game": {
+        "player_name": "Victor Wembanyama",
+        "last_name": "Wembanyama",
+        "game_score": 23.1,
+        "line": "30 PTS \u00b7 14 REB \u00b7 1 STL",
+        "game_id": "0062600001",
+        "game_date": "2026-12-11"
+      },
+      "compinche": {
+        "player_name": "Devin Vassell",
+        "last_name": "Vassell",
+        "game_score": 10.0,
+        "line": "13 PTS \u00b7 6 REB \u00b7 3 AST",
+        "game_id": "0062600001",
+        "game_date": "2026-12-11"
+      }
+    }
   },
   "bracket": {
     "quarterfinal": [
@@ -563,14 +597,14 @@
         "stage_label": "Championship",
         "home": "BOS",
         "away": "SAS",
-        "home_score": null,
-        "away_score": null,
-        "status": "Scheduled",
-        "winner": null,
+        "home_score": 94,
+        "away_score": 84,
+        "status": "Final",
+        "winner": "BOS",
         "opponent": "BOS",
-        "result": null,
-        "pts": null,
-        "opp_pts": null,
+        "result": "L",
+        "pts": 84,
+        "opp_pts": 94,
         "is_neutral": true,
         "is_home": false,
         "counts_toward_season": false,
@@ -583,7 +617,24 @@
         "city": "Indianapolis",
         "tv": "Prime Video",
         "source_url": "https://www.nba.com/game/0062600001",
-        "honors": {}
+        "honors": {
+          "player_of_the_game": {
+            "player_name": "Victor Wembanyama",
+            "last_name": "Wembanyama",
+            "game_score": 23.1,
+            "line": "30 PTS \u00b7 14 REB \u00b7 1 STL",
+            "game_id": "0062600001",
+            "game_date": "2026-12-11"
+          },
+          "compinche": {
+            "player_name": "Devin Vassell",
+            "last_name": "Vassell",
+            "game_score": 10.0,
+            "line": "13 PTS \u00b7 6 REB \u00b7 3 AST",
+            "game_id": "0062600001",
+            "game_date": "2026-12-11"
+          }
+        }
       }
     ]
   },
@@ -591,74 +642,74 @@
     {
       "player_id": 1641705,
       "player_name": "Victor Wembanyama",
-      "games": 6,
-      "minutes": 31.2,
-      "pts": 31.0,
-      "reb": 13.0,
-      "ast": 2.7,
-      "stl": 1.2,
-      "blk": 2.2,
-      "game_score": 25.6
+      "games": 7,
+      "minutes": 32.4,
+      "pts": 30.9,
+      "reb": 13.1,
+      "ast": 2.4,
+      "stl": 1.1,
+      "blk": 1.9,
+      "game_score": 25.2
     },
     {
       "player_id": 1642264,
       "player_name": "Stephon Castle",
-      "games": 6,
-      "minutes": 31.7,
-      "pts": 21.8,
-      "reb": 5.2,
-      "ast": 6.5,
-      "stl": 0.8,
-      "blk": 0.7,
-      "game_score": 18.9
+      "games": 7,
+      "minutes": 32.2,
+      "pts": 20.9,
+      "reb": 5.1,
+      "ast": 6.3,
+      "stl": 0.7,
+      "blk": 0.6,
+      "game_score": 17.6
     },
     {
       "player_id": 1642844,
       "player_name": "Dylan Harper",
-      "games": 5,
-      "minutes": 24.3,
-      "pts": 15.6,
-      "reb": 2.6,
-      "ast": 2.8,
-      "stl": 0.4,
+      "games": 6,
+      "minutes": 25.6,
+      "pts": 14.8,
+      "reb": 2.8,
+      "ast": 3.5,
+      "stl": 0.3,
       "blk": 0.0,
-      "game_score": 12.0
-    },
-    {
-      "player_id": 1628368,
-      "player_name": "De'Aaron Fox",
-      "games": 5,
-      "minutes": 27.8,
-      "pts": 12.0,
-      "reb": 5.2,
-      "ast": 5.4,
-      "stl": 0.4,
-      "blk": 0.2,
-      "game_score": 10.8
+      "game_score": 11.1
     },
     {
       "player_id": 1630170,
       "player_name": "Devin Vassell",
-      "games": 6,
-      "minutes": 31.4,
-      "pts": 12.0,
-      "reb": 2.8,
-      "ast": 2.5,
-      "stl": 1.5,
-      "blk": 0.8,
+      "games": 7,
+      "minutes": 31.5,
+      "pts": 12.1,
+      "reb": 3.3,
+      "ast": 2.6,
+      "stl": 1.3,
+      "blk": 0.7,
       "game_score": 9.8
+    },
+    {
+      "player_id": 1628368,
+      "player_name": "De'Aaron Fox",
+      "games": 6,
+      "minutes": 26.5,
+      "pts": 10.5,
+      "reb": 5.2,
+      "ast": 5.3,
+      "stl": 0.3,
+      "blk": 0.2,
+      "game_score": 9.1
     },
     {
       "player_id": 1630577,
       "player_name": "Julian Champagnie",
-      "games": 6,
-      "minutes": 27.6,
-      "pts": 7.5,
+      "games": 7,
+      "minutes": 27.9,
+      "pts": 7.1,
       "reb": 5.3,
-      "ast": 2.2,
-      "stl": 1.0,
-      "blk": 0.8,
-      "game_score": 6.9
+      "ast": 2.3,
+      "stl": 0.9,
+      "blk": 0.9,
+      "game_score": 6.4
     },
     {
       "player_id": 1628436,
@@ -670,18 +721,6 @@
       "ast": 1.4,
       "stl": 0.2,
       "blk": 0.4,
-      "game_score": 5.8
-    },
-    {
-      "player_id": 1629162,
-      "player_name": "Jordan McLaughlin",
-      "games": 4,
-      "minutes": 11.9,
-      "pts": 4.5,
-      "reb": 2.8,
-      "ast": 0.8,
-      "stl": 1.0,
-      "blk": 0.2,
       "game_score": 5.8
     },
     {
@@ -697,48 +736,72 @@
       "game_score": 5.6
     },
     {
+      "player_id": 1629162,
+      "player_name": "Jordan McLaughlin",
+      "games": 5,
+      "minutes": 10.7,
+      "pts": 3.6,
+      "reb": 2.4,
+      "ast": 0.6,
+      "stl": 0.8,
+      "blk": 0.4,
+      "game_score": 4.7
+    },
+    {
       "player_id": 203084,
       "player_name": "Harrison Barnes",
-      "games": 5,
+      "games": 6,
       "minutes": 13.9,
-      "pts": 5.8,
-      "reb": 0.8,
-      "ast": 1.0,
+      "pts": 4.8,
+      "reb": 1.0,
+      "ast": 0.8,
       "stl": 0.2,
       "blk": 0.0,
-      "game_score": 4.1
+      "game_score": 3.5
     },
     {
       "player_id": 1642868,
       "player_name": "Carter Bryant",
-      "games": 6,
-      "minutes": 13.3,
-      "pts": 2.2,
-      "reb": 2.3,
-      "ast": 0.7,
-      "stl": 0.2,
-      "blk": 0.5,
-      "game_score": 1.5
+      "games": 7,
+      "minutes": 14.5,
+      "pts": 2.9,
+      "reb": 2.4,
+      "ast": 0.6,
+      "stl": 0.1,
+      "blk": 0.7,
+      "game_score": 2.4
+    },
+    {
+      "player_id": 1643576,
+      "player_name": "Maliq Brown",
+      "games": 1,
+      "minutes": 0.5,
+      "pts": 0.0,
+      "reb": 0.0,
+      "ast": 0.0,
+      "stl": 0.0,
+      "blk": 0.0,
+      "game_score": 0.0
     },
     {
       "player_id": 1643542,
       "player_name": "Tarris Reed Jr.",
-      "games": 3,
+      "games": 4,
       "minutes": 8.5,
-      "pts": 0.7,
-      "reb": 3.7,
-      "ast": 0.3,
-      "stl": 0.7,
+      "pts": 0.5,
+      "reb": 3.2,
+      "ast": 0.2,
+      "stl": 0.5,
       "blk": 0.0,
-      "game_score": 0.4
+      "game_score": -0.3
     },
     {
       "player_id": 1643551,
       "player_name": "Ja'Kobi Gillespie",
-      "games": 1,
-      "minutes": 7.0,
+      "games": 2,
+      "minutes": 3.8,
       "pts": 0.0,
-      "reb": 1.0,
+      "reb": 0.5,
       "ast": 0.0,
       "stl": 0.0,
       "blk": 0.0,
@@ -747,68 +810,68 @@
     {
       "player_id": 1642357,
       "player_name": "David Jones Garcia",
-      "games": 2,
-      "minutes": 2.4,
+      "games": 3,
+      "minutes": 1.7,
       "pts": 0.0,
-      "reb": 1.0,
+      "reb": 0.7,
       "ast": 0.0,
       "stl": 0.0,
       "blk": 0.0,
-      "game_score": -1.2
+      "game_score": -0.8
     }
   ],
   "stat_leaders": {
     "pts": {
       "player_id": 1641705,
       "player_name": "Victor Wembanyama",
-      "games": 6,
-      "minutes": 31.2,
-      "pts": 31.0,
-      "reb": 13.0,
-      "ast": 2.7,
-      "stl": 1.2,
-      "blk": 2.2,
-      "game_score": 25.6
+      "games": 7,
+      "minutes": 32.4,
+      "pts": 30.9,
+      "reb": 13.1,
+      "ast": 2.4,
+      "stl": 1.1,
+      "blk": 1.9,
+      "game_score": 25.2
     },
     "reb": {
       "player_id": 1641705,
       "player_name": "Victor Wembanyama",
-      "games": 6,
-      "minutes": 31.2,
-      "pts": 31.0,
-      "reb": 13.0,
-      "ast": 2.7,
-      "stl": 1.2,
-      "blk": 2.2,
-      "game_score": 25.6
+      "games": 7,
+      "minutes": 32.4,
+      "pts": 30.9,
+      "reb": 13.1,
+      "ast": 2.4,
+      "stl": 1.1,
+      "blk": 1.9,
+      "game_score": 25.2
     },
     "ast": {
       "player_id": 1642264,
       "player_name": "Stephon Castle",
-      "games": 6,
-      "minutes": 31.7,
-      "pts": 21.8,
-      "reb": 5.2,
-      "ast": 6.5,
-      "stl": 0.8,
-      "blk": 0.7,
-      "game_score": 18.9
+      "games": 7,
+      "minutes": 32.2,
+      "pts": 20.9,
+      "reb": 5.1,
+      "ast": 6.3,
+      "stl": 0.7,
+      "blk": 0.6,
+      "game_score": 17.6
     },
     "blk": {
       "player_id": 1641705,
       "player_name": "Victor Wembanyama",
-      "games": 6,
-      "minutes": 31.2,
-      "pts": 31.0,
-      "reb": 13.0,
-      "ast": 2.7,
-      "stl": 1.2,
-      "blk": 2.2,
-      "game_score": 25.6
+      "games": 7,
+      "minutes": 32.4,
+      "pts": 30.9,
+      "reb": 13.1,
+      "ast": 2.4,
+      "stl": 1.1,
+      "blk": 1.9,
+      "game_score": 25.2
     }
   },
   "leader_min_games": 3,
-  "boxscore_games": 6,
+  "boxscore_games": 7,
   "missing_boxscores": [],
-  "includes_championship_stats": false
+  "includes_championship_stats": true
 }

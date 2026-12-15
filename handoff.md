@@ -1,7 +1,52 @@
 # La Tabla Spurs — Current Handoff
 
-Updated December 10, 2026. Read the active initiative and checkpoint before the
+Updated December 15, 2026. Read the active initiative and checkpoint before the
 historical material below.
+
+## Cup final wrap, Clippers win and first place — December 15
+
+Synced through `4c6723b`, then refreshed official NBA data. The December 13
+**111–106 overtime home win over the Clippers** (`0022600353`) moves the Spurs
+to **21–5, W4**, home **11–3**, road **10–2**. The complete league snapshot
+confirms the **best record in the NBA and first in the West** by win percentage.
+The December 11 **84–94 NBA Cup final loss to Boston** (`0062600001`) is now
+fully cached, with its advanced metrics, in the separate championship tables.
+
+- Clippers El Valiente: **Victor Wembanyama**, 46 PTS, 15 REB, 8 AST;
+  Game Score **41.5**. El Compinche / Wingman and breakout: **Ja'Kobi Gillespie**,
+  17 PTS, 5 STL, 2 AST; Game Score **19.8**.
+- Cup final El Valiente: **Wembanyama**, 30 PTS, 14 REB, 1 STL;
+  **23.1**. Wingman: **Devin Vassell**, 13 PTS, 6 REB, 3 AST; **10.0**.
+  These honors and the final's boxscore contribute only to the Cup view.
+- La Copa now explicitly says **NBA Cup runners-up**, with Boston's victory,
+  a **5–2** overall Cup record, **3–1** group record, **2–1** knockouts and
+  **+66** point difference. All **seven** Cup player boxes are complete and
+  reconciled. The homepage card also says runners-up. Refreshed latest/next/Cup
+  share images, player pages, season honors and all analytical JSON.
+- Added a data-driven homepage label, **#1 in West · NBA-best record**, and
+  standing context in `summary.json`. It uses exact W/(W+L), requires all 30
+  teams and a Spurs W/L matching the season cache, and labels ties explicitly.
+  Missing, incomplete or mismatched snapshots suppress the standing claim.
+- Next: **at Cleveland, Tuesday December 15, 7 PM CT**, Rocket Arena,
+  **NBC / Peacock**, game `0022600366`. Refreshed Cleveland player stats and
+  added game-specific What to Watch notes on Wembanyama, Gillespie's disruption
+  and containing Mitchell/Harden. No new injury snapshot or starting lineup is
+  claimed. Archived Cup notes and injury reports do not carry into this game.
+- Wembanyama's regular-season averages cover **24 played appearances across
+  26 team games**. The Cup loss adds neither a regular-season loss nor a fifth
+  game to the current four-game regular-season winning streak.
+
+Validation: live refresh and cache-only builds passed; **22 caches valid**,
+all **140 tests passed**. New standings tests cover sole leaders, ties,
+nonleaders and incomplete/mismatched snapshots. Reconciled all 26 regular-season
+player scoring totals and the isolated championship, unique game/player keys,
+26 season-honors entries, actual Cup final result/honors/coverage, first place,
+tonight's Cleveland preview and **471 local links/assets across 25 pages**.
+`git diff --check` passed. Reviewed updated Chromium desktop/mobile homepage
+captures and the Cup final page; files remain ignored under
+`marketing/private/site-review/`. Publish through existing GitHub Pages from
+`master`. The salary/payout comparison remains a discussed idea, not an
+implemented or authorized part of this refresh.
 
 ## La Copa page implementation and production release — December 10
 
