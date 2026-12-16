@@ -335,15 +335,6 @@
       "combined_pts_pg": 23.5
     },
     {
-      "player_1": "Carter Bryant",
-      "player_2": "Devin Vassell",
-      "pairing": "Bryant + Vassell",
-      "games_together": 23,
-      "est_shared_min_pg": 14.0,
-      "net_pm_pg": 4.48,
-      "combined_pts_pg": 15.7
-    },
-    {
       "player_1": "Devin Vassell",
       "player_2": "Harrison Barnes",
       "pairing": "Vassell + Barnes",
@@ -351,6 +342,15 @@
       "est_shared_min_pg": 13.8,
       "net_pm_pg": 4.48,
       "combined_pts_pg": 16.4
+    },
+    {
+      "player_1": "Carter Bryant",
+      "player_2": "Devin Vassell",
+      "pairing": "Bryant + Vassell",
+      "games_together": 23,
+      "est_shared_min_pg": 14.0,
+      "net_pm_pg": 4.48,
+      "combined_pts_pg": 15.7
     },
     {
       "player_1": "Julian Champagnie",

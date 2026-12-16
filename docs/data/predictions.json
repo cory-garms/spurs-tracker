@@ -312,19 +312,6 @@
       "tier": "\ud83d\udd28 Decisive Beatdown"
     },
     {
-      "opponent": "MEM",
-      "name": "Memphis Grizzlies",
-      "conf": "West",
-      "proj_spurs": 114.0,
-      "proj_opp": 109.5,
-      "proj_margin": 8.5,
-      "win_prob": 77.1,
-      "double_digit_pct": 46.7,
-      "blowout_pct": 30.2,
-      "h2h_record": "1-0",
-      "tier": "\ud83d\udd28 Decisive Beatdown"
-    },
-    {
       "opponent": "BOS",
       "name": "Boston Celtics",
       "conf": "East",
@@ -334,6 +321,19 @@
       "win_prob": 76.9,
       "double_digit_pct": 46.4,
       "blowout_pct": 30.0,
+      "h2h_record": "1-0",
+      "tier": "\ud83d\udd28 Decisive Beatdown"
+    },
+    {
+      "opponent": "MEM",
+      "name": "Memphis Grizzlies",
+      "conf": "West",
+      "proj_spurs": 114.0,
+      "proj_opp": 109.5,
+      "proj_margin": 8.5,
+      "win_prob": 77.1,
+      "double_digit_pct": 46.7,
+      "blowout_pct": 30.2,
       "h2h_record": "1-0",
       "tier": "\ud83d\udd28 Decisive Beatdown"
     },
@@ -364,19 +364,6 @@
       "tier": "\ud83d\udd28 Decisive Beatdown"
     },
     {
-      "opponent": "MIL",
-      "name": "Milwaukee Bucks",
-      "conf": "East",
-      "proj_spurs": 119.9,
-      "proj_opp": 106.5,
-      "proj_margin": 7.3,
-      "win_prob": 73.7,
-      "double_digit_pct": 42.3,
-      "blowout_pct": 26.5,
-      "h2h_record": "0-1",
-      "tier": "\ud83d\udd28 Decisive Beatdown"
-    },
-    {
       "opponent": "ORL",
       "name": "Orlando Magic",
       "conf": "East",
@@ -387,6 +374,19 @@
       "double_digit_pct": 42.5,
       "blowout_pct": 26.7,
       "h2h_record": "0-0",
+      "tier": "\ud83d\udd28 Decisive Beatdown"
+    },
+    {
+      "opponent": "MIL",
+      "name": "Milwaukee Bucks",
+      "conf": "East",
+      "proj_spurs": 119.9,
+      "proj_opp": 106.5,
+      "proj_margin": 7.3,
+      "win_prob": 73.7,
+      "double_digit_pct": 42.3,
+      "blowout_pct": 26.5,
+      "h2h_record": "0-1",
       "tier": "\ud83d\udd28 Decisive Beatdown"
     },
     {
