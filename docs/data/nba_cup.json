@@ -3,7 +3,7 @@
   "season": "2026-27",
   "cup_year": 2026,
   "checked_at": "2026-12-15T16:50:19.757228+00:00",
-  "is_stale": false,
+  "is_stale": true,
   "record": {
     "wins": 5,
     "losses": 2,
