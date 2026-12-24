@@ -185,6 +185,9 @@ def apply(fig, **extra):
 # the current season (config.SEASON) always publishes to these names.
 PAGES: dict[str, tuple[str, str]] = {
     "dashboard": ("dashboard.html",       "Dashboard"),
+    "calendar":  ("calendario.html",     "El Calendario"),
+    "trio":      ("los_tres.html",       "Los Tres"),
+    "race":      ("carrera.html",        "La Carrera"),
     "roster":    ("roster.html",          "Roster"),
     "wemby":     ("wemby_lab.html",       "Wemby Lab"),
     "rodeo":     ("rodeo_road_trip.html", "Rodeo Road Trip"),
@@ -289,6 +292,8 @@ def page_css() -> str:
     .page {{ padding: clamp(12px, 3vw, 28px); max-width: 1440px; margin: 0 auto; }}
 
     /* ---- Navigation ---- */
+    a.recap-link {{color:{MARIGOLD};text-underline-offset:.2em}}
+    a.recap-link:hover {{color:{COURT_WHITE}}}
     .nav-bar {{ margin-bottom: 28px; }}
     .nav-pages {{ display: flex; flex-wrap: wrap; gap: 10px; }}
     @media (max-width: 640px) {{
@@ -527,16 +532,22 @@ def page_html(
     badge: str = f"{config.season_str(config.SEASON)} Season",
     games_played: int | None = None,
     og_image: str = "site",
+    canonical: str = "",
+    base: str = "",
 ) -> str:
     """Wrap content in the official Spurs HTML shell."""
     note = early_season_note(games_played) if games_played is not None else ""
-    share = share_meta(f"{title} · La Tabla Spurs", subtitle, og_image)
+    page_title = f"{title} · {badge}" if canonical else title
+    share = share_meta(f"{page_title} · La Tabla Spurs", subtitle, og_image)
+    if canonical:
+        share += f'\n  <link rel="canonical" href="{canonical}">\n  <meta property="og:url" content="{canonical}">'
+    base_tag = f'<base href="{base}">' if base else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{title} — San Antonio Spurs Analytics</title>
+  {base_tag}<title>{page_title} — San Antonio Spurs Analytics</title>
   {FAVICON_LINK}
   {share}
   {FONTS_LINK}

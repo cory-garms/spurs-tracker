@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Calendario — San Antonio Spurs Analytics</title>
+  <link rel="icon" type="image/png" href="favicon.png?v=gsg2">
+  <meta name="description" content="Pick a date for the broadcast, venue or game recap. All tip times are in San Antonio time.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="La Tabla Spurs">
+  <meta property="og:title" content="El Calendario · La Tabla Spurs">
+  <meta property="og:description" content="Pick a date for the broadcast, venue or game recap. All tip times are in San Antonio time.">
+  <meta name="twitter:title" content="El Calendario · La Tabla Spurs">
+  <meta name="twitter:description" content="Pick a date for the broadcast, venue or game recap. All tip times are in San Antonio time.">
+  <meta property="og:image" content="https://porvida.corygarms.com/img/la_tabla_gsg_logo_with_banner.png?v=c6112c38">
+  <meta property="og:image:width" content="669">
+  <meta property="og:image:height" content="373">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://porvida.corygarms.com/img/la_tabla_gsg_logo_with_banner.png?v=c6112c38">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@400;600;700;800&family=Bowlby+One&family=Courier+Prime:wght@400;700&family=Rye&family=Share+Tech+Mono&family=Teko:wght@500;600;700&family=VT323&display=swap" rel="stylesheet">
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background:
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.012) 0 2px, transparent 2px 12px),
+        #0B0E11;
+      color: #F6F8FA;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    .sarape-band {
+      height: 18px; background: linear-gradient(#00B2A9 0 33.3%, #EF426F 33.3% 66.6%, #FF8200 66.6%);
+      transform: skewY(-0.8deg); margin: 10px -20px 0;
+    }
+    .page { padding: clamp(12px, 3vw, 28px); max-width: 1440px; margin: 0 auto; }
+
+    /* ---- Navigation ---- */
+    a.recap-link {color:#F2C14E;text-underline-offset:.2em}
+    a.recap-link:hover {color:#F6F8FA}
+    .nav-bar { margin-bottom: 28px; }
+    .nav-pages { display: flex; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 640px) {
+      /* One swipeable row on phones instead of three wrapped rows */
+      .nav-pages {
+        flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+        padding: 2px 8px 8px 2px; margin: 0 -12px 0 0;
+      }
+      .nav-pages::-webkit-scrollbar { display: none; }
+      .nav-page { flex: 0 0 auto; }
+    }
+    .nav-page {
+      color: #F6F8FA; text-decoration: none;
+      font-family: 'Teko', sans-serif; font-size: 1.1rem; line-height: 1;
+      font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 9px 14px 7px;
+      background: #161A1F;
+      border: 2px solid #28313A;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    a.nav-page:hover {
+      border-color: #F6F8FA; transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 #00B2A9;
+    }
+    .nav-page.current {
+      background: #F6F8FA; border-color: #F6F8FA; color: #0B0E11;
+      box-shadow: 4px 4px 0 #EF426F;
+      cursor: default;
+    }
+    .nav-page.index-link { color: #F2C14E; background: transparent; border-color: transparent; }
+    .nav-page.index-link:hover { box-shadow: none; transform: none; color: #F6F8FA; }
+
+    /* ---- Alamo Heritage & Architecture ---- */
+    .alamo-header-wrap { margin-bottom: 36px; position: relative; }
+    .alamo-roofline-crown {
+      width: clamp(140px, 30vw, 240px); height: 18px;
+      margin: 0 auto -2px; display: block; position: relative; z-index: 2;
+    }
+    .alamo-roofline-crown svg { width: 100%; height: 100%; display: block; }
+    .alamo-meta-banner {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Teko', sans-serif; font-size: 1.05rem; font-weight: 600; line-height: 1;
+      letter-spacing: 0.22em; text-transform: uppercase; color: #FF8200;
+      margin-bottom: 12px;
+    }
+    .alamo-icon-svg {
+      width: 22px; height: 12px; display: inline-block; vertical-align: middle;
+      color: #FF8200; flex-shrink: 0;
+    }
+    .alamo-footer-seal {
+      display: flex; justify-content: center; align-items: center; margin-bottom: 14px;
+    }
+    .alamo-footer-seal .alamo-icon-svg { width: 44px; height: 22px; color: #C4CED4; }
+
+    /* ---- Header ---- */
+    header {
+      background: #161A1F;
+      border: 2px solid #F6F8FA;
+      box-shadow: 8px 8px 0 #EF426F, 16px 16px 0 #00B2A9;
+      padding: clamp(18px, 3.5vw, 30px);
+      position: relative;
+      margin-right: 16px;
+    }
+    header h1 {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px;
+      line-height: 1;
+    }
+    header h1 .title-text {
+      font-family: 'Bowlby One', sans-serif;
+      font-size: clamp(1.7rem, 5vw, 3.2rem);
+      font-weight: 400;
+      text-transform: uppercase;
+      color: #F6F8FA;
+      transform: skewX(-9deg);
+      text-shadow: 3px 3px 0 #EF426F, 6px 6px 0 #00B2A9;
+    }
+    header h1 .badge {
+      font-family: 'VT323', monospace; font-size: 1.35rem; line-height: 1;
+      color: #FF8200; border: 2px solid #FF8200; background: transparent;
+      padding: 3px 10px 1px; text-shadow: 0 0 10px rgba(255, 130, 0, 0.5);
+    }
+    header p {
+      color: #C4CED4; margin-top: 14px;
+      font-size: clamp(0.9rem, 2vw, 1.05rem); line-height: 1.5;
+    }
+
+    /* ---- Cards ---- */
+    .chart-section, .card {
+      --accent: #00B2A9;
+      background: #161A1F;
+      border: 2px solid rgba(246, 248, 250, 0.85);
+      padding: clamp(14px, 3vw, 22px);
+      margin: 0 8px 32px 0;
+      box-shadow: 8px 8px 0 var(--accent);
+    }
+    .chart-section:nth-of-type(3n+2), .card:nth-of-type(3n+2) { --accent: #EF426F; }
+    .chart-section:nth-of-type(3n), .card:nth-of-type(3n) { --accent: #FF8200; }
+    .chart-title, .card h2 {
+      font-family: 'Teko', sans-serif;
+      font-size: clamp(1.35rem, 3vw, 1.7rem);
+      font-weight: 600; line-height: 1;
+      color: #F6F8FA;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed #28313A;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .chart-title::before, .card h2::before {
+      content: ""; flex: 0 0 auto; width: 14px; height: 14px; margin-right: -2px;
+      background: linear-gradient(#00B2A9 0 33.3%, #EF426F 33.3% 66.6%, #FF8200 66.6%); order: -1;
+    }
+    .chart-title > :not(:first-child):last-child, .card h2 > :not(:first-child):last-child { margin-left: auto; }
+
+    /* ---- Badges ---- */
+    .badge {
+      display: inline-block;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      background: #1D232A;
+      border: 1px solid #8A9399;
+      color: #F6F8FA;
+      text-transform: uppercase;
+    }
+    .badge.teal { background: rgba(0, 178, 169, 0.15); border-color: #00B2A9; color: #00B2A9; }
+    .badge.fuschia { background: rgba(239, 66, 111, 0.15); border-color: #EF426F; color: #EF426F; }
+    .badge.small-sample {
+      font-family: 'Courier Prime', monospace; font-size: 0.72rem; text-transform: none; letter-spacing: 0;
+      color: #F2C14E; border: 1px dashed #F2C14E; background: rgba(242, 193, 78, 0.08);
+      white-space: normal; line-height: 1.35;
+    }
+    .early-season {
+      border: 2px dashed #F2C14E; background: rgba(242, 193, 78, 0.07); color: #F6F8FA;
+      padding: 12px 16px; margin: 0 8px 28px 0; font-size: 0.92rem; line-height: 1.5;
+    }
+    .early-season strong { color: #F2C14E; font-family: 'Teko', sans-serif; font-size: 1.15rem;
+      font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 4px; }
+    .badge.orange { background: rgba(255, 130, 0, 0.15); border-color: #FF8200; color: #FF8200; }
+    .availability-teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+    .availability-teams h3 { font-family: 'Teko', sans-serif; color: #C4CED4; font-size: 1.3rem; margin: 14px 0 8px; }
+    .availability-teams ul { list-style: none; padding: 0; }
+    .availability-teams li { padding: 10px 0; border-bottom: 1px solid #28313A; }
+    .availability-teams small { display: block; color: #9DA7B0; margin-top: 4px; }
+    .availability-source { color: #9DA7B0; font-size: 0.85rem; margin-top: 12px; line-height: 1.5; }
+    .availability-source a { color: #F2C14E; text-underline-offset: 3px; }
+
+    /* ---- Footer ---- */
+    footer {
+      text-align: center; color: #9DA7B0;
+      font-size: 0.85rem; margin-top: 56px; padding-top: 28px;
+      position: relative;
+    }
+    footer::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px;
+      background: repeating-linear-gradient(90deg, #00B2A9 0 60px, #EF426F 60px 120px, #FF8200 120px 180px);
+    }
+    footer .credit {
+      font-family: 'Teko', sans-serif; font-size: 1.35rem; font-weight: 600; line-height: 1.1;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #F6F8FA;
+    }
+    footer .links { margin-top: 8px; font-family: 'Courier Prime', monospace; font-size: 0.85rem; }
+    footer .links span { margin: 0 8px; color: #9DA7B0; }
+    footer a { color: #F2C14E; text-decoration: none; }
+    footer a:hover, footer a:focus-visible { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      header { box-shadow: 6px 6px 0 #EF426F, 12px 12px 0 #00B2A9; margin-right: 12px; }
+      .chart-section, .card { box-shadow: 6px 6px 0 var(--accent); margin-right: 6px; }
+    }
+
+    .avatar {
+      display: inline-block; flex: 0 0 auto; border-radius: 50%; object-fit: cover; vertical-align: middle;
+      border: 2px solid #F4EAD5; outline: 2px solid #1B1712;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45); background: #1D232A;
+    }
+    .avatar-sm { width: 30px; height: 30px; border-width: 1.5px; outline-width: 1.5px; box-shadow: 2px 2px 0 rgba(0,0,0,0.45); }
+    .avatar-md { width: 48px; height: 48px; }
+    .avatar-lg { width: 76px; height: 76px; border-width: 3px; }
+    .avatar-xl { width: 160px; height: 160px; border-width: 4px; outline-width: 3px; box-shadow: 8px 8px 0 rgba(0,0,0,0.5); }
+    .avatar-xl.avatar-initials { font-size: 3.4rem; }
+    a.player-link { color: inherit; text-decoration: none; border-bottom: 1px dashed currentColor; }
+    a.player-link:hover, a.player-link:focus-visible { color: #F2C14E; border-bottom-style: solid; }
+    .avatar-initials {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #1B1712; color: var(--av); font-family: 'Alfa Slab One', serif; line-height: 1;
+    }
+    .avatar-sm.avatar-initials { font-size: 0.72rem; }
+    .avatar-md.avatar-initials { font-size: 1.05rem; }
+    .avatar-lg.avatar-initials { font-size: 1.6rem; }
+    .with-avatar { display: flex; align-items: center; gap: 10px; }
+    .duo { display: inline-flex; flex: 0 0 auto; }
+    .duo .avatar + .avatar { margin-left: -8px; }
+
+
+  </style>
+</head>
+<body>
+  <div class="sarape-band" aria-hidden="true"></div>
+  <div class="page">
+  <nav class="nav-bar"><div class="nav-pages"><a href="index.html" class="nav-page index-link">← La Tabla Spurs</a> <a href="dashboard.html" class="nav-page">Dashboard</a> <span class="nav-page current" aria-current="page">El Calendario</span> <a href="los_tres.html" class="nav-page">Los Tres</a> <a href="carrera.html" class="nav-page">La Carrera</a> <a href="roster.html" class="nav-page">Roster</a> <a href="wemby_lab.html" class="nav-page">Wemby Lab</a> <a href="matchup.html" class="nav-page">Next Game</a> <a href="props_board.html" class="nav-page">Props</a></div></nav>
+  <div class="alamo-header-wrap">
+    <div class="alamo-roofline-crown">
+      <svg class="alamo-roofline-svg" viewBox="0 0 120 18" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M 0 18 L 14 18 L 14 12 L 30 12 L 30 8 C 36 8 40 6 44 4 C 50 4 54 0 60 0 C 66 0 70 4 76 4 C 80 6 84 8 90 8 L 90 12 L 106 12 L 106 18 L 120 18 Z" fill="#161A1F"/><path d="M 0 18 L 14 18 L 14 12 L 30 12 L 30 8 C 36 8 40 6 44 4 C 50 4 54 0 60 0 C 66 0 70 4 76 4 C 80 6 84 8 90 8 L 90 12 L 106 12 L 106 18 L 120 18" stroke="#28313A" stroke-width="1" fill="none"/></svg>
+    </div>
+    <header>
+      <div class="alamo-meta-banner">
+        <svg class="alamo-icon-svg" viewBox="0 0 100 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="The Alamo Mission Icon"><path d="M 6 46 L 94 46 L 94 34 L 84 34 L 84 26 C 81 26 78 24 76 21 C 72 21 69 16 63 16 C 60 10 53 8 50 8 C 47 8 40 10 37 16 C 31 16 28 21 24 21 C 22 24 19 26 16 26 L 16 34 L 6 34 Z" fill="currentColor"/><path d="M 46 20 C 46 17 54 17 54 20 L 54 27 L 46 27 Z" fill="#0B0E11"/><path d="M 43 46 L 43 36 C 43 32 57 32 57 36 L 57 46 Z" fill="#0B0E11"/></svg>
+        <span>The Alamo City &bull; Mission San Antonio</span>
+      </div>
+      <h1><span class="title-text">El Calendario</span> <span class="badge">2026-27 Season</span></h1>
+      <p>Pick a date for the broadcast, venue or game recap. All tip times are in San Antonio time.</p>
+    </header>
+  </div>
+  <main>
+
+    <style>
+    .page {max-width:1160px}
+    main a {color:#F2C14E; text-underline-offset:.2em}
+    main a:hover {color:#F6F8FA}
+    main p {line-height:1.6;max-width:78ch;text-wrap:pretty}
+    .eyebrow, .numbers span {font:600 1rem/1.2 'Barlow Condensed', sans-serif;color:#C4CED4;text-transform:uppercase;letter-spacing:.06em}
+    .aside {color:#C4CED4;font-size:.9rem;margin-top:12px}
+    .controls {display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:0 0 16px}
+    main button,main select,.controls a {cursor:pointer;max-width:100%;padding:9px 14px;min-height:44px;
+      font:600 1.08rem/1.2 'Barlow Condensed', sans-serif;color:#F6F8FA;background:#1D232A;border:2px solid #28313A;text-decoration:none}
+    main button:hover,main select:hover,.controls a:hover {border-color:#F2C14E}
+    main :focus-visible {outline:3px solid #F2C14E;outline-offset:2px}
+    .numbers {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 0;margin:12px 0 18px;
+      background:#0B0E11;text-align:center}
+    .numbers strong {display:block;color:#00B2A9;font:clamp(1.65rem,4vw,2.8rem)/1.1 'VT323', monospace}
+    .numbers>div+div {border-left:2px dashed #28313A}
+    .scroll {max-width:100%;overflow:auto}
+    main table {border-collapse:collapse;font:1rem/1.3 'Share Tech Mono', monospace;text-align:right;width:100%;white-space:nowrap}
+    main th,main td {padding:10px 8px;border-bottom:1px solid #28313A}
+    main th {font:600 1rem/1.2 'Barlow Condensed', sans-serif;color:#C4CED4}
+    main thead {text-transform:uppercase;background:#0B0E11}
+    main th:first-child,main td:first-child {text-align:left}
+    main tbody tr:hover {background:#1D232A}
+    .win {color:#00B2A9} .loss {color:#EF426F}
+    @media(max-width:560px){
+      .numbers span {font-size:.82rem;letter-spacing:0}
+      .numbers strong {font-size:clamp(1.15rem,5.6vw,1.7rem)}
+      main th,main td {padding:9px 6px}
+      .controls a,main button,main select {padding:9px}
+    }
+    </style><style>
+    .days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:4px;margin-top:18px}
+    .days>span {padding-top:8px;color:#9DA7B0;font:1rem 'Share Tech Mono', monospace}
+    .days .weekday {padding:0 0 9px;text-transform:uppercase;color:#C4CED4}
+    .day {display:flex;flex-direction:column;justify-content:center;gap:4px;text-decoration:none;min-height:88px;
+        background:#1D232A;border-bottom:3px solid currentColor;font:1rem 'Share Tech Mono', monospace}
+    .day.win {background:color-mix(in srgb,#00B2A9 10%,#1D232A)}
+    .day.loss {background:color-mix(in srgb,#EF426F 10%,#1D232A)}
+    .day span {color:#C4CED4}
+    .day b {font:700 1.32rem/1 'Barlow Condensed', sans-serif}
+    .day i {display:none}
+    .day.next,.day:hover,.day:focus {background:#F2C14E;color:#0B0E11}
+    .day.next span,.day:hover span,.day:focus span {color:inherit}
+    .day.dim {opacity:.35}
+    .month h2 {flex-wrap:wrap} .month h2 span {font-size:.95rem}
+    .fixtures {margin-top:15px}
+    .fixtures article:not([hidden]) {display:grid;grid-template-columns:90px 1fr 125px 100px;align-items:center;gap:10px;
+      border-top:1px solid #28313A;padding:15px 6px;scroll-margin-top:12px}
+    .fixtures article:target {background:#1D232A;box-shadow:-4px 0 #F2C14E}
+    .fixtures time {font:1rem 'Share Tech Mono', monospace;color:#C4CED4}
+    .fixtures strong,.fixtures article>a {font:600 1.2rem 'Barlow Condensed', sans-serif;text-align:right}
+    .fixtures article>a {padding:10px 0}
+    .fixtures h3 {font:700 1.32rem 'Barlow Condensed', sans-serif}
+    .fixtures p {margin:3px 0 0;line-height:1.35}
+    @media(max-width:720px){
+      .days {gap:2px;margin-inline:-8px}
+      .day {min-height:62px;gap:2px}
+      .day small {display:none} .day i {display:block;font:clamp(.53rem,2.5vw,.8rem) 'Share Tech Mono', monospace}
+      .days>span,.day span {font-size:.8rem} .day b {font-size:clamp(.68rem,3vw,1rem)}
+      .fixtures article:not([hidden]) {grid-template-columns:1fr auto;gap:4px}
+      .fixtures time br {display:none} .fixtures time b {margin-left:6px}
+      .fixtures article>div {grid-row:2} .fixtures article>a {grid-area:2/2}
+      .fixtures strong,.fixtures article>a {font-size:1rem}
+      .fixtures h3 {font-size:1.15rem}
+    }
+    </style>
+    <div class="controls">
+      <select id="month" aria-label="Schedule month"><option value="m2026-10" >October 2026</option><option value="m2026-11" >November 2026</option><option value="m2026-12" selected>December 2026</option><option value="m2027-01" >January 2027</option><option value="m2027-02" >February 2027</option><option value="m2027-03" >March 2027</option><option value="m2027-04" >April 2027</option></select>
+      <select id="filter" aria-label="Filter games">
+        <option value="">All games</option><option value="final">Finals</option><option value="upcoming">Upcoming</option>
+        <option value="home">Home</option><option value="road">Road</option><option value="neutral">Neutral</option>
+        <option value="b2b">Back-to-backs</option>
+      </select><a href="#g0022600010">Next game ↓</a>
+    </div>
+    <section class="card month" id="m2026-10">
+      <h2>October 2026 <span class="eyebrow">4–2 regular season</span></h2>
+      <div class="days"><span class="weekday">Sun</span><span class="weekday">Mon</span><span class="weekday">Tue</span><span class="weekday">Wed</span><span class="weekday">Thu</span><span class="weekday">Fri</span><span class="weekday">Sat</span><span></span><span></span><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><a href="#g0022600003" class="day loss"
+                aria-label="October 20 OKC L 104–116">
+                <span>20</span><b>OKC</b><small>L 104–116</small><i>L</i></a><span>21</span><span>22</span><a href="#g0022600009" class="day loss"
+                aria-label="October 23 HOU L 110–114">
+                <span>23</span><b>HOU</b><small>L 110–114</small><i>L</i></a><a href="#g0022600109" class="day win"
+                aria-label="October 24 @DAL W 122–106 · B2B">
+                <span>24</span><b>@DAL</b><small>W 122–106 · B2B</small><i>W</i></a><span>25</span><span>26</span><a href="#g0022600130" class="day win"
+                aria-label="October 27 SAC W 130–103">
+                <span>27</span><b>SAC</b><small>W 130–103</small><i>W</i></a><a href="#g0022600141" class="day win"
+                aria-label="October 28 @UTA W 117–111 · B2B">
+                <span>28</span><b>@UTA</b><small>W 117–111 · B2B</small><i>W</i></a><span>29</span><span>30</span><a href="#g0022600152" class="day win"
+                aria-label="October 31 MIN W 121–111">
+                <span>31</span><b>MIN</b><small>W 121–111</small><i>W</i></a></div>
+      <p class="aside">@ Road · * Neutral · B2B marks the second night of a back-to-back. All times Central.</p>
+      <div class="fixtures"><article id="g0022600003" data-filter="home  final">
+            <time datetime="2026-10-20T20:30:00-05:00">Tue<br><b>Oct 20</b></time>
+            <div><h3>vs. Oklahoma City Thunder</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio</p></div>
+            <strong class="loss">L 104–116</strong><a href="games/2026-10-20-oklahoma-city/">Recap →</a></article><article id="g0022600009" data-filter="home  final">
+            <time datetime="2026-10-23T20:30:00-05:00">Fri<br><b>Oct 23</b></time>
+            <div><h3>vs. Houston Rockets</h3>
+            <p class="aside">Home · Moody Center · Austin</p></div>
+            <strong class="loss">L 110–114</strong><a href="games/2026-10-23-houston/">Recap →</a></article><article id="g0022600109" data-filter="road b2b final">
+            <time datetime="2026-10-24T19:00:00-05:00">Sat<br><b>Oct 24</b></time>
+            <div><h3>@ Dallas Mavericks</h3>
+            <p class="aside">Road · American Airlines Center · Dallas · Second night of a back-to-back</p></div>
+            <strong class="win">W 122–106</strong><a href="games/2026-10-24-dallas/">Recap →</a></article><article id="g0022600130" data-filter="home  final">
+            <time datetime="2026-10-27T19:00:00-05:00">Tue<br><b>Oct 27</b></time>
+            <div><h3>vs. Sacramento Kings</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio</p></div>
+            <strong class="win">W 130–103</strong><a href="games/2026-10-27-sacramento/">Recap →</a></article><article id="g0022600141" data-filter="road b2b final">
+            <time datetime="2026-10-28T20:00:00-05:00">Wed<br><b>Oct 28</b></time>
+            <div><h3>@ Utah Jazz</h3>
+            <p class="aside">Road · Delta Center · Salt Lake City · Second night of a back-to-back</p></div>
+            <strong class="win">W 117–111</strong><a href="games/2026-10-28-utah/">Recap →</a></article><article id="g0022600152" data-filter="home  final">
+            <time datetime="2026-10-31T19:00:00-05:00">Sat<br><b>Oct 31</b></time>
+            <div><h3>vs. Minnesota Timberwolves</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio</p></div>
+            <strong class="win">W 121–111</strong><a href="games/2026-10-31-minnesota/">Recap →</a></article></div><p class="empty" hidden>No games match this filter in October.</p>
+    </section><section class="card month" id="m2026-11">
+      <h2>November 2026 <span class="eyebrow">13–3 regular season</span></h2>
+      <div class="days"><span class="weekday">Sun</span><span class="weekday">Mon</span><span class="weekday">Tue</span><span class="weekday">Wed</span><span class="weekday">Thu</span><span class="weekday">Fri</span><span class="weekday">Sat</span><span>1</span><a href="#g0022600168" class="day win"
+                aria-label="November 2 UTA W 119–97">
+                <span>2</span><b>UTA</b><small>W 119–97</small><i>W</i></a><span>3</span><a href="#g0022600184" class="day win"
+                aria-label="November 4 DAL W 112–111">
+                <span>4</span><b>DAL</b><small>W 112–111</small><i>W</i></a><span>5</span><a href="#g0022600033" class="day win"
+                aria-label="November 6 @SAC W 124–109">
+                <span>6</span><b>@SAC</b><small>W 124–109</small><i>W</i></a><a href="#g0022600195" class="day win"
+                aria-label="November 7 @POR W 125–103 · B2B">
+                <span>7</span><b>@POR</b><small>W 125–103 · B2B</small><i>W</i></a><span>8</span><a href="#g0022600209" class="day win"
+                aria-label="November 9 @PHX W 122–96">
+                <span>9</span><b>@PHX</b><small>W 122–96</small><i>W</i></a><span>10</span><a href="#g0022600220" class="day win"
+                aria-label="November 11 @CHI W 124–119">
+                <span>11</span><b>@CHI</b><small>W 124–119</small><i>W</i></a><span>12</span><a href="#g0022600040" class="day win"
+                aria-label="November 13 GSW W 123–85">
+                <span>13</span><b>GSW</b><small>W 123–85</small><i>W</i></a><span>14</span><a href="#g0022600239" class="day win"
+                aria-label="November 15 @UTA W 110–102">
+                <span>15</span><b>@UTA</b><small>W 110–102</small><i>W</i></a><span>16</span><a href="#g0022600255" class="day loss"
+                aria-label="November 17 DET L 93–105">
+                <span>17</span><b>DET</b><small>L 93–105</small><i>L</i></a><span>18</span><a href="#g0022600273" class="day win"
+                aria-label="November 19 LAC W 124–112">
+                <span>19</span><b>LAC</b><small>W 124–112</small><i>W</i></a><span>20</span><a href="#g0022600278" class="day win"
+                aria-label="November 21 NOP W 114–91">
+                <span>21</span><b>NOP</b><small>W 114–91</small><i>W</i></a><span>22</span><a href="#g0022600296" class="day win"
+                aria-label="November 23 @SAC W 123–107">
+                <span>23</span><b>@SAC</b><small>W 123–107</small><i>W</i></a><span>24</span><a href="#g0022600063" class="day loss"
+                aria-label="November 25 @POR L 111–116">
+                <span>25</span><b>@POR</b><small>L 111–116</small><i>L</i></a><span>26</span><a href="#g0022600071" class="day win"
+                aria-label="November 27 LAL W 99–96">
+                <span>27</span><b>LAL</b><small>W 99–96</small><i>W</i></a><span>28</span><a href="#g0022600303" class="day win"
+                aria-label="November 29 BOS W 126–105">
+                <span>29</span><b>BOS</b><small>W 126–105</small><i>W</i></a><a href="#g0022600317" class="day loss"
+                aria-label="November 30 @MIL L 125–132 · B2B">
+                <span>30</span><b>@MIL</b><small>L 125–132 · B2B</small><i>L</i></a><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="aside">@ Road · * Neutral · B2B marks the second night of a back-to-back. All times Central.</p>
+      <div class="fixtures"><article id="g0022600168" data-filter="home  final">
+            <time datetime="2026-11-02T19:30:00-06:00">Mon<br><b>Nov 2</b></time>
+            <div><h3>vs. Utah Jazz</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio</p></div>
+            <strong class="win">W 119–97</strong><a href="games/2026-11-02-utah/">Recap →</a></article><article id="g0022600184" data-filter="home  final">
+            <time datetime="2026-11-04T20:30:00-06:00">Wed<br><b>Nov 4</b></time>
+            <div><h3>vs. Dallas Mavericks</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio</p></div>
+            <strong class="win">W 112–111</strong><a href="games/2026-11-04-dallas/">Recap →</a></article><article id="g0022600033" data-filter="road  final">
+            <time datetime="2026-11-06T21:00:00-06:00">Fri<br><b>Nov 6</b></time>
+            <div><h3>@ Sacramento Kings</h3>
+            <p class="aside">Road · Golden 1 Center · Sacramento · Emirates NBA Cup · West Group C</p></div>
+            <strong class="win">W 124–109</strong><a href="games/2026-11-06-sacramento/">Recap →</a></article><article id="g0022600195" data-filter="road b2b final">
+            <time datetime="2026-11-07T21:00:00-06:00">Sat<br><b>Nov 7</b></time>
+            <div><h3>@ Portland Trail Blazers</h3>
+            <p class="aside">Road · Moda Center · Portland · Second night of a back-to-back</p></div>
+            <strong class="win">W 125–103</strong><a href="games/2026-11-07-portland/">Recap →</a></article><article id="g0022600209" data-filter="road  final">
+            <time datetime="2026-11-09T20:00:00-06:00">Mon<br><b>Nov 9</b></time>
+            <div><h3>@ Phoenix Suns</h3>
+            <p class="aside">Road · Mortgage Matchup Center · Phoenix</p></div>
+            <strong class="win">W 122–96</strong><a href="games/2026-11-09-phoenix/">Recap →</a></article><article id="g0022600220" data-filter="road  final">
+            <time datetime="2026-11-11T19:00:00-06:00">Wed<br><b>Nov 11</b></time>
+            <div><h3>@ Chicago Bulls</h3>
+            <p class="aside">Road · United Center · Chicago</p></div>
+            <strong class="win">W 124–119</strong><a href="games/2026-11-11-chicago/">Recap →</a></article><article id="g0022600040" data-filter="home  final">
+            <time datetime="2026-11-13T20:30:00-06:00">Fri<br><b>Nov 13</b></time>
+            <div><h3>vs. Golden State Warriors</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · Emirates NBA Cup · West Group C</p></div>
+            <strong class="win">W 123–85</strong><a href="games/2026-11-13-golden-state/">Recap →</a></article><article id="g0022600239" data-filter="road  final">
+            <time datetime="2026-11-15T16:00:00-06:00">Sun<br><b>Nov 15</b></time>
+            <div><h3>@ Utah Jazz</h3>
+            <p class="aside">Road · Delta Center · Salt Lake City</p></div>
+            <strong class="win">W 110–102</strong><a href="games/2026-11-15-utah/">Recap →</a></article><article id="g0022600255" data-filter="home  final">
+            <time datetime="2026-11-17T19:00:00-06:00">Tue<br><b>Nov 17</b></time>
+            <div><h3>vs. Detroit Pistons</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio</p></div>
+            <strong class="loss">L 93–105</strong><a href="games/2026-11-17-detroit/">Recap →</a></article><article id="g0022600273" data-filter="home  final">
+            <time datetime="2026-11-19T19:00:00-06:00">Thu<br><b>Nov 19</b></time>
+            <div><h3>vs. LA Clippers</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio</p></div>
+            <strong class="win">W 124–112</strong><a href="games/2026-11-19-la-clippers/">Recap →</a></article><article id="g0022600278" data-filter="home  final">
+            <time datetime="2026-11-21T19:00:00-06:00">Sat<br><b>Nov 21</b></time>
+            <div><h3>vs. New Orleans Pelicans</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio</p></div>
+            <strong class="win">W 114–91</strong><a href="games/2026-11-21-new-orleans/">Recap →</a></article><article id="g0022600296" data-filter="road  final">
+            <time datetime="2026-11-23T21:00:00-06:00">Mon<br><b>Nov 23</b></time>
+            <div><h3>@ Sacramento Kings</h3>
+            <p class="aside">Road · Golden 1 Center · Sacramento</p></div>
+            <strong class="win">W 123–107</strong><a href="games/2026-11-23-sacramento/">Recap →</a></article><article id="g0022600063" data-filter="road  final">
+            <time datetime="2026-11-25T21:00:00-06:00">Wed<br><b>Nov 25</b></time>
+            <div><h3>@ Portland Trail Blazers</h3>
+            <p class="aside">Road · Moda Center · Portland · Emirates NBA Cup · West Group C</p></div>
+            <strong class="loss">L 111–116</strong><a href="games/2026-11-25-portland/">Recap →</a></article><article id="g0022600071" data-filter="home  final">
+            <time datetime="2026-11-27T20:30:00-06:00">Fri<br><b>Nov 27</b></time>
+            <div><h3>vs. Los Angeles Lakers</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · Emirates NBA Cup · West Group C</p></div>
+            <strong class="win">W 99–96</strong><a href="games/2026-11-27-la-lakers/">Recap →</a></article><article id="g0022600303" data-filter="home  final">
+            <time datetime="2026-11-29T15:00:00-06:00">Sun<br><b>Nov 29</b></time>
+            <div><h3>vs. Boston Celtics</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio</p></div>
+            <strong class="win">W 126–105</strong><a href="games/2026-11-29-boston/">Recap →</a></article><article id="g0022600317" data-filter="road b2b final">
+            <time datetime="2026-11-30T19:00:00-06:00">Mon<br><b>Nov 30</b></time>
+            <div><h3>@ Milwaukee Bucks</h3>
+            <p class="aside">Road · Fiserv Forum · Milwaukee · Second night of a back-to-back</p></div>
+            <strong class="loss">L 125–132</strong><a href="games/2026-11-30-milwaukee/">Recap →</a></article></div><p class="empty" hidden>No games match this filter in November.</p>
+    </section><section class="card month" id="m2026-12">
+      <h2>December 2026 <span class="eyebrow">9–1 regular season</span></h2>
+      <div class="days"><span class="weekday">Sun</span><span class="weekday">Mon</span><span class="weekday">Tue</span><span class="weekday">Wed</span><span class="weekday">Thu</span><span class="weekday">Fri</span><span class="weekday">Sat</span><span></span><span></span><span>1</span><a href="#g0022600339" class="day win"
+                aria-label="December 2 TOR W 120–109">
+                <span>2</span><b>TOR</b><small>W 120–109</small><i>W</i></a><span>3</span><a href="#g0022601203" class="day win"
+                aria-label="December 4 @DAL W 129–122">
+                <span>4</span><b>@DAL</b><small>W 129–122</small><i>W</i></a><span>5</span><span>6</span><span>7</span><a href="#g0022601230" class="day win"
+                aria-label="December 8 @MEM W 109–91">
+                <span>8</span><b>@MEM</b><small>W 109–91</small><i>W</i></a><span>9</span><span>10</span><a href="#g0062600001" class="day loss"
+                aria-label="December 11 BOS* L 84–94">
+                <span>11</span><b>BOS*</b><small>L 84–94</small><i>L</i></a><span>12</span><a href="#g0022600353" class="day win"
+                aria-label="December 13 LAC W 111–106">
+                <span>13</span><b>LAC</b><small>W 111–106</small><i>W</i></a><span>14</span><a href="#g0022600366" class="day win"
+                aria-label="December 15 @CLE W 117–113">
+                <span>15</span><b>@CLE</b><small>W 117–113</small><i>W</i></a><a href="#g0022600374" class="day win"
+                aria-label="December 16 @TOR W 106–93 · B2B">
+                <span>16</span><b>@TOR</b><small>W 106–93 · B2B</small><i>W</i></a><span>17</span><a href="#g0022600395" class="day loss"
+                aria-label="December 18 CHI L 107–111">
+                <span>18</span><b>CHI</b><small>L 107–111</small><i>L</i></a><span>19</span><a href="#g0022600406" class="day win"
+                aria-label="December 20 @NOP W 109–96">
+                <span>20</span><b>@NOP</b><small>W 109–96</small><i>W</i></a><a href="#g0022600417" class="day win"
+                aria-label="December 21 MIL W 118–103 · B2B">
+                <span>21</span><b>MIL</b><small>W 118–103 · B2B</small><i>W</i></a><span>22</span><a href="#g0022600427" class="day win"
+                aria-label="December 23 @BKN W 94–90">
+                <span>23</span><b>@BKN</b><small>W 94–90</small><i>W</i></a><span>24</span><a href="#g0022600010" class="day upcoming next"
+                aria-label="December 25 @NYK 11:00 AM CT">
+                <span>25</span><b>@NYK</b><small>11:00 AM CT</small><i>11:00am</i></a><span>26</span><a href="#g0022600453" class="day upcoming"
+                aria-label="December 27 ATL 6:00 PM CT">
+                <span>27</span><b>ATL</b><small>6:00 PM CT</small><i>6:00pm</i></a><span>28</span><a href="#g0022600466" class="day upcoming"
+                aria-label="December 29 @MEM 7:00 PM CT">
+                <span>29</span><b>@MEM</b><small>7:00 PM CT</small><i>7:00pm</i></a><span>30</span><a href="#g0022600477" class="day upcoming"
+                aria-label="December 31 @CHA 12:00 PM CT">
+                <span>31</span><b>@CHA</b><small>12:00 PM CT</small><i>12:00pm</i></a><span></span><span></span></div>
+      <p class="aside">@ Road · * Neutral · B2B marks the second night of a back-to-back. All times Central.</p>
+      <div class="fixtures"><article id="g0022600339" data-filter="home  final">
+            <time datetime="2026-12-02T19:00:00-06:00">Wed<br><b>Dec 2</b></time>
+            <div><h3>vs. Toronto Raptors</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio</p></div>
+            <strong class="win">W 120–109</strong><a href="games/2026-12-02-toronto/">Recap →</a></article><article id="g0022601203" data-filter="road  final">
+            <time datetime="2026-12-04T20:30:00-06:00">Fri<br><b>Dec 4</b></time>
+            <div><h3>@ Dallas Mavericks</h3>
+            <p class="aside">Road · American Airlines Center · Dallas · Emirates NBA Cup · West Quarterfinal</p></div>
+            <strong class="win">W 129–122</strong><a href="games/2026-12-04-dallas/">Recap →</a></article><article id="g0022601230" data-filter="road  final">
+            <time datetime="2026-12-08T20:30:00-06:00">Tue<br><b>Dec 8</b></time>
+            <div><h3>@ Memphis Grizzlies</h3>
+            <p class="aside">Road · FedExForum · Memphis · Emirates NBA Cup · West Semifinal</p></div>
+            <strong class="win">W 109–91</strong><a href="games/2026-12-08-memphis/">Recap →</a></article><article id="g0062600001" data-filter="neutral  final">
+            <time datetime="2026-12-11T19:00:00-06:00">Fri<br><b>Dec 11</b></time>
+            <div><h3>vs. Boston Celtics</h3>
+            <p class="aside">Neutral · Hinkle Fieldhouse · Indianapolis · Emirates NBA Cup · Championship</p></div>
+            <strong class="loss">L 84–94</strong><a href="nba_cup.html">Cup final →</a></article><article id="g0022600353" data-filter="home  final">
+            <time datetime="2026-12-13T18:00:00-06:00">Sun<br><b>Dec 13</b></time>
+            <div><h3>vs. LA Clippers</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio</p></div>
+            <strong class="win">W 111–106</strong><a href="games/2026-12-13-la-clippers/">Recap →</a></article><article id="g0022600366" data-filter="road  final">
+            <time datetime="2026-12-15T19:00:00-06:00">Tue<br><b>Dec 15</b></time>
+            <div><h3>@ Cleveland Cavaliers</h3>
+            <p class="aside">Road · Rocket Arena · Cleveland</p></div>
+            <strong class="win">W 117–113</strong><a href="games/2026-12-15-cleveland/">Recap →</a></article><article id="g0022600374" data-filter="road b2b final">
+            <time datetime="2026-12-16T18:30:00-06:00">Wed<br><b>Dec 16</b></time>
+            <div><h3>@ Toronto Raptors</h3>
+            <p class="aside">Road · Scotiabank Arena · Toronto · Second night of a back-to-back</p></div>
+            <strong class="win">W 106–93</strong><a href="games/2026-12-16-toronto/">Recap →</a></article><article id="g0022600395" data-filter="home  final">
+            <time datetime="2026-12-18T19:00:00-06:00">Fri<br><b>Dec 18</b></time>
+            <div><h3>vs. Chicago Bulls</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio</p></div>
+            <strong class="loss">L 107–111</strong><a href="games/2026-12-18-chicago/">Recap →</a></article><article id="g0022600406" data-filter="road  final">
+            <time datetime="2026-12-20T18:00:00-06:00">Sun<br><b>Dec 20</b></time>
+            <div><h3>@ New Orleans Pelicans</h3>
+            <p class="aside">Road · Smoothie King Center · New Orleans</p></div>
+            <strong class="win">W 109–96</strong><a href="games/2026-12-20-new-orleans/">Recap →</a></article><article id="g0022600417" data-filter="home b2b final">
+            <time datetime="2026-12-21T19:00:00-06:00">Mon<br><b>Dec 21</b></time>
+            <div><h3>vs. Milwaukee Bucks</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · Second night of a back-to-back</p></div>
+            <strong class="win">W 118–103</strong><a href="games/2026-12-21-milwaukee/">Recap →</a></article><article id="g0022600427" data-filter="road  final">
+            <time datetime="2026-12-23T18:30:00-06:00">Wed<br><b>Dec 23</b></time>
+            <div><h3>@ Brooklyn Nets</h3>
+            <p class="aside">Road · Barclays Center · Brooklyn</p></div>
+            <strong class="win">W 94–90</strong><a href="games/2026-12-23-brooklyn/">Recap →</a></article><article id="g0022600010" data-filter="road  upcoming">
+            <time datetime="2026-12-25T11:00:00-06:00">Fri<br><b>Dec 25</b></time>
+            <div><h3>@ New York Knicks</h3>
+            <p class="aside">Road · Madison Square Garden · New York · ABC, ESPN, ESPN2, Disney+, Disney Channel</p></div>
+            <strong class="upcoming">11:00 AM CT</strong><a href="matchup.html">Preview →</a></article><article id="g0022600453" data-filter="home  upcoming">
+            <time datetime="2026-12-27T18:00:00-06:00">Sun<br><b>Dec 27</b></time>
+            <div><h3>vs. Atlanta Hawks</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · DAZN-SAS, ANF / Peachtree Sports Net / Prime Video - ATL</p></div>
+            <strong class="upcoming">6:00 PM CT</strong><a href="https://www.nba.com/game/atl-vs-sas-0022600453">NBA ↗ →</a></article><article id="g0022600466" data-filter="road  upcoming">
+            <time datetime="2026-12-29T19:00:00-06:00">Tue<br><b>Dec 29</b></time>
+            <div><h3>@ Memphis Grizzlies</h3>
+            <p class="aside">Road · FedExForum · Memphis · DAZN-MEM, DAZN-SAS</p></div>
+            <strong class="upcoming">7:00 PM CT</strong><a href="https://www.nba.com/game/sas-vs-mem-0022600466">NBA ↗ →</a></article><article id="g0022600477" data-filter="road  upcoming">
+            <time datetime="2026-12-31T12:00:00-06:00">Thu<br><b>Dec 31</b></time>
+            <div><h3>@ Charlotte Hornets</h3>
+            <p class="aside">Road · Spectrum Center · Charlotte · NBA TV</p></div>
+            <strong class="upcoming">12:00 PM CT</strong><a href="https://www.nba.com/game/sas-vs-cha-0022600477">NBA ↗ →</a></article></div><p class="empty" hidden>No games match this filter in December.</p>
+    </section><section class="card month" id="m2027-01">
+      <h2>January 2027 <span class="eyebrow">13 games</span></h2>
+      <div class="days"><span class="weekday">Sun</span><span class="weekday">Mon</span><span class="weekday">Tue</span><span class="weekday">Wed</span><span class="weekday">Thu</span><span class="weekday">Fri</span><span class="weekday">Sat</span><span></span><span></span><span></span><span></span><span></span><a href="#g0022600486" class="day upcoming"
+                aria-label="January 1 @WAS 4:00 PM CT · B2B">
+                <span>1</span><b>@WAS</b><small>4:00 PM CT · B2B</small><i>4:00pm</i></a><span>2</span><a href="#g0022600508" class="day upcoming"
+                aria-label="January 3 @MIN 6:00 PM CT">
+                <span>3</span><b>@MIN</b><small>6:00 PM CT</small><i>6:00pm</i></a><span>4</span><span>5</span><a href="#g0022600528" class="day upcoming"
+                aria-label="January 6 IND 7:00 PM CT">
+                <span>6</span><b>IND</b><small>7:00 PM CT</small><i>7:00pm</i></a><span>7</span><a href="#g0022600546" class="day upcoming"
+                aria-label="January 8 MEM 7:00 PM CT">
+                <span>8</span><b>MEM</b><small>7:00 PM CT</small><i>7:00pm</i></a><span>9</span><a href="#g0022600556" class="day upcoming"
+                aria-label="January 10 @ATL 2:00 PM CT">
+                <span>10</span><b>@ATL</b><small>2:00 PM CT</small><i>2:00pm</i></a><span>11</span><span>12</span><span>13</span><a href="#g0022600075" class="day upcoming"
+                aria-label="January 14 NOP* 1:00 PM CT">
+                <span>14</span><b>NOP*</b><small>1:00 PM CT</small><i>1:00pm</i></a><span>15</span><span>16</span><a href="#g0022600076" class="day upcoming"
+                aria-label="January 17 NOP* 9:30 AM CT">
+                <span>17</span><b>NOP*</b><small>9:30 AM CT</small><i>9:30am</i></a><span>18</span><span>19</span><a href="#g0022600632" class="day upcoming"
+                aria-label="January 20 MIA 8:30 PM CT">
+                <span>20</span><b>MIA</b><small>8:30 PM CT</small><i>8:30pm</i></a><span>21</span><a href="#g0022600645" class="day upcoming"
+                aria-label="January 22 MIN 8:30 PM CT">
+                <span>22</span><b>MIN</b><small>8:30 PM CT</small><i>8:30pm</i></a><span>23</span><a href="#g0022600655" class="day upcoming"
+                aria-label="January 24 POR 2:30 PM CT">
+                <span>24</span><b>POR</b><small>2:30 PM CT</small><i>2:30pm</i></a><span>25</span><a href="#g0022600673" class="day upcoming"
+                aria-label="January 26 HOU 7:00 PM CT">
+                <span>26</span><b>HOU</b><small>7:00 PM CT</small><i>7:00pm</i></a><a href="#g0022600682" class="day upcoming"
+                aria-label="January 27 CHA 7:00 PM CT · B2B">
+                <span>27</span><b>CHA</b><small>7:00 PM CT · B2B</small><i>7:00pm</i></a><span>28</span><span>29</span><a href="#g0022600702" class="day upcoming"
+                aria-label="January 30 @GSW 4:30 PM CT">
+                <span>30</span><b>@GSW</b><small>4:30 PM CT</small><i>4:30pm</i></a><span>31</span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="aside">@ Road · * Neutral · B2B marks the second night of a back-to-back. All times Central.</p>
+      <div class="fixtures"><article id="g0022600486" data-filter="road b2b upcoming">
+            <time datetime="2027-01-01T16:00:00-06:00">Fri<br><b>Jan 1</b></time>
+            <div><h3>@ Washington Wizards</h3>
+            <p class="aside">Road · Capital One Arena · Washington · Second night of a back-to-back · NBA TV</p></div>
+            <strong class="upcoming">4:00 PM CT</strong><a href="https://www.nba.com/game/sas-vs-was-0022600486">NBA ↗ →</a></article><article id="g0022600508" data-filter="road  upcoming">
+            <time datetime="2027-01-03T18:00:00-06:00">Sun<br><b>Jan 3</b></time>
+            <div><h3>@ Minnesota Timberwolves</h3>
+            <p class="aside">Road · Target Center · Minneapolis · NBA TV</p></div>
+            <strong class="upcoming">6:00 PM CT</strong><a href="https://www.nba.com/game/sas-vs-min-0022600508">NBA ↗ →</a></article><article id="g0022600528" data-filter="home  upcoming">
+            <time datetime="2027-01-06T19:00:00-06:00">Wed<br><b>Jan 6</b></time>
+            <div><h3>vs. Indiana Pacers</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · CWSA/DAZN-SAS, DAZN-IND</p></div>
+            <strong class="upcoming">7:00 PM CT</strong><a href="https://www.nba.com/game/ind-vs-sas-0022600528">NBA ↗ →</a></article><article id="g0022600546" data-filter="home  upcoming">
+            <time datetime="2027-01-08T19:00:00-06:00">Fri<br><b>Jan 8</b></time>
+            <div><h3>vs. Memphis Grizzlies</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · DAZN-SAS, DAZN-MEM</p></div>
+            <strong class="upcoming">7:00 PM CT</strong><a href="https://www.nba.com/game/mem-vs-sas-0022600546">NBA ↗ →</a></article><article id="g0022600556" data-filter="road  upcoming">
+            <time datetime="2027-01-10T14:00:00-06:00">Sun<br><b>Jan 10</b></time>
+            <div><h3>@ Atlanta Hawks</h3>
+            <p class="aside">Road · State Farm Arena · Atlanta · ANF / Peachtree Sports Net / Prime Video - ATL, DAZN-SAS</p></div>
+            <strong class="upcoming">2:00 PM CT</strong><a href="https://www.nba.com/game/sas-vs-atl-0022600556">NBA ↗ →</a></article><article id="g0022600075" data-filter="neutral  upcoming">
+            <time datetime="2027-01-14T13:00:00-06:00">Thu<br><b>Jan 14</b></time>
+            <div><h3>vs. New Orleans Pelicans</h3>
+            <p class="aside">Neutral · Accor Arena · Paris · NBA Paris Game · Prime Video</p></div>
+            <strong class="upcoming">1:00 PM CT</strong><a href="https://www.nba.com/game/nop-vs-sas-0022600075">NBA ↗ →</a></article><article id="g0022600076" data-filter="neutral  upcoming">
+            <time datetime="2027-01-17T09:30:00-06:00">Sun<br><b>Jan 17</b></time>
+            <div><h3>vs. New Orleans Pelicans</h3>
+            <p class="aside">Neutral · Co-op Live · Manchester · NBA Manchester Game · Prime Video</p></div>
+            <strong class="upcoming">9:30 AM CT</strong><a href="https://www.nba.com/game/sas-vs-nop-0022600076">NBA ↗ →</a></article><article id="g0022600632" data-filter="home  upcoming">
+            <time datetime="2027-01-20T20:30:00-06:00">Wed<br><b>Jan 20</b></time>
+            <div><h3>vs. Miami Heat</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · ESPN</p></div>
+            <strong class="upcoming">8:30 PM CT</strong><a href="https://www.nba.com/game/mia-vs-sas-0022600632">NBA ↗ →</a></article><article id="g0022600645" data-filter="home  upcoming">
+            <time datetime="2027-01-22T20:30:00-06:00">Fri<br><b>Jan 22</b></time>
+            <div><h3>vs. Minnesota Timberwolves</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · ESPN</p></div>
+            <strong class="upcoming">8:30 PM CT</strong><a href="https://www.nba.com/game/min-vs-sas-0022600645">NBA ↗ →</a></article><article id="g0022600655" data-filter="home  upcoming">
+            <time datetime="2027-01-24T14:30:00-06:00">Sun<br><b>Jan 24</b></time>
+            <div><h3>vs. Portland Trail Blazers</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · DAZN-SAS, KUNP</p></div>
+            <strong class="upcoming">2:30 PM CT</strong><a href="https://www.nba.com/game/por-vs-sas-0022600655">NBA ↗ →</a></article><article id="g0022600673" data-filter="home  upcoming">
+            <time datetime="2027-01-26T19:00:00-06:00">Tue<br><b>Jan 26</b></time>
+            <div><h3>vs. Houston Rockets</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · AWS NBA Rivals Week · NBC, Peacock</p></div>
+            <strong class="upcoming">7:00 PM CT</strong><a href="https://www.nba.com/game/hou-vs-sas-0022600673">NBA ↗ →</a></article><article id="g0022600682" data-filter="home b2b upcoming">
+            <time datetime="2027-01-27T19:00:00-06:00">Wed<br><b>Jan 27</b></time>
+            <div><h3>vs. Charlotte Hornets</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · Second night of a back-to-back · DAZN-SAS, WSOC 9/DAZN-CHA</p></div>
+            <strong class="upcoming">7:00 PM CT</strong><a href="https://www.nba.com/game/cha-vs-sas-0022600682">NBA ↗ →</a></article><article id="g0022600702" data-filter="road  upcoming">
+            <time datetime="2027-01-30T16:30:00-06:00">Sat<br><b>Jan 30</b></time>
+            <div><h3>@ Golden State Warriors</h3>
+            <p class="aside">Road · Chase Center · San Francisco · AWS NBA Rivals Week · ABC</p></div>
+            <strong class="upcoming">4:30 PM CT</strong><a href="https://www.nba.com/game/sas-vs-gsw-0022600702">NBA ↗ →</a></article></div><p class="empty" hidden>No games match this filter in January.</p>
+    </section><section class="card month" id="m2027-02">
+      <h2>February 2027 <span class="eyebrow">12 games</span></h2>
+      <div class="days"><span class="weekday">Sun</span><span class="weekday">Mon</span><span class="weekday">Tue</span><span class="weekday">Wed</span><span class="weekday">Thu</span><span class="weekday">Fri</span><span class="weekday">Sat</span><span></span><a href="#g0022600722" class="day upcoming"
+                aria-label="February 1 @GSW 9:00 PM CT">
+                <span>1</span><b>@GSW</b><small>9:00 PM CT</small><i>9:00pm</i></a><a href="#g0022600729" class="day upcoming"
+                aria-label="February 2 @LAC 9:30 PM CT · B2B">
+                <span>2</span><b>@LAC</b><small>9:30 PM CT · B2B</small><i>9:30pm</i></a><span>3</span><a href="#g0022600743" class="day upcoming"
+                aria-label="February 4 ORL 7:00 PM CT">
+                <span>4</span><b>ORL</b><small>7:00 PM CT</small><i>7:00pm</i></a><span>5</span><a href="#g0022600760" class="day upcoming"
+                aria-label="February 6 LAL 7:30 PM CT">
+                <span>6</span><b>LAL</b><small>7:30 PM CT</small><i>7:30pm</i></a><span>7</span><span>8</span><a href="#g0022600782" class="day upcoming"
+                aria-label="February 9 @DAL 7:00 PM CT">
+                <span>9</span><b>@DAL</b><small>7:00 PM CT</small><i>7:00pm</i></a><span>10</span><a href="#g0022600800" class="day upcoming"
+                aria-label="February 11 @OKC 8:30 PM CT">
+                <span>11</span><b>@OKC</b><small>8:30 PM CT</small><i>8:30pm</i></a><span>12</span><a href="#g0022600813" class="day upcoming"
+                aria-label="February 13 @ORL 6:00 PM CT">
+                <span>13</span><b>@ORL</b><small>6:00 PM CT</small><i>6:00pm</i></a><span>14</span><a href="#g0022600083" class="day upcoming"
+                aria-label="February 15 @MIA 4:00 PM CT">
+                <span>15</span><b>@MIA</b><small>4:00 PM CT</small><i>4:00pm</i></a><span>16</span><a href="#g0022600839" class="day upcoming"
+                aria-label="February 17 @MEM 7:00 PM CT">
+                <span>17</span><b>@MEM</b><small>7:00 PM CT</small><i>7:00pm</i></a><a href="#g0022600845" class="day upcoming"
+                aria-label="February 18 @MIN 6:30 PM CT · B2B">
+                <span>18</span><b>@MIN</b><small>6:30 PM CT · B2B</small><i>6:30pm</i></a><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><a href="#g0022600862" class="day upcoming"
+                aria-label="February 26 MEM 7:00 PM CT">
+                <span>26</span><b>MEM</b><small>7:00 PM CT</small><i>7:00pm</i></a><span>27</span><a href="#g0022600872" class="day upcoming"
+                aria-label="February 28 DEN 12:00 PM CT">
+                <span>28</span><b>DEN</b><small>12:00 PM CT</small><i>12:00pm</i></a><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="aside">@ Road · * Neutral · B2B marks the second night of a back-to-back. All times Central.</p>
+      <div class="fixtures"><article id="g0022600722" data-filter="road  upcoming">
+            <time datetime="2027-02-01T21:00:00-06:00">Mon<br><b>Feb 1</b></time>
+            <div><h3>@ Golden State Warriors</h3>
+            <p class="aside">Road · Chase Center · San Francisco · Peacock, NBC Sports Network</p></div>
+            <strong class="upcoming">9:00 PM CT</strong><a href="https://www.nba.com/game/sas-vs-gsw-0022600722">NBA ↗ →</a></article><article id="g0022600729" data-filter="road b2b upcoming">
+            <time datetime="2027-02-02T21:30:00-06:00">Tue<br><b>Feb 2</b></time>
+            <div><h3>@ LA Clippers</h3>
+            <p class="aside">Road · Intuit Dome · Inglewood · Second night of a back-to-back · ClipperVision, DAZN-SAS</p></div>
+            <strong class="upcoming">9:30 PM CT</strong><a href="https://www.nba.com/game/sas-vs-lac-0022600729">NBA ↗ →</a></article><article id="g0022600743" data-filter="home  upcoming">
+            <time datetime="2027-02-04T19:00:00-06:00">Thu<br><b>Feb 4</b></time>
+            <div><h3>vs. Orlando Magic</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · DAZN-SAS, MagicTV 27/DAZN-ORL</p></div>
+            <strong class="upcoming">7:00 PM CT</strong><a href="https://www.nba.com/game/orl-vs-sas-0022600743">NBA ↗ →</a></article><article id="g0022600760" data-filter="home  upcoming">
+            <time datetime="2027-02-06T19:30:00-06:00">Sat<br><b>Feb 6</b></time>
+            <div><h3>vs. Los Angeles Lakers</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · ABC</p></div>
+            <strong class="upcoming">7:30 PM CT</strong><a href="https://www.nba.com/game/lal-vs-sas-0022600760">NBA ↗ →</a></article><article id="g0022600782" data-filter="road  upcoming">
+            <time datetime="2027-02-09T19:00:00-06:00">Tue<br><b>Feb 9</b></time>
+            <div><h3>@ Dallas Mavericks</h3>
+            <p class="aside">Road · American Airlines Center · Dallas · NBC, Peacock</p></div>
+            <strong class="upcoming">7:00 PM CT</strong><a href="https://www.nba.com/game/sas-vs-dal-0022600782">NBA ↗ →</a></article><article id="g0022600800" data-filter="road  upcoming">
+            <time datetime="2027-02-11T20:30:00-06:00">Thu<br><b>Feb 11</b></time>
+            <div><h3>@ Oklahoma City Thunder</h3>
+            <p class="aside">Road · Paycom Center · Oklahoma City · Prime Video</p></div>
+            <strong class="upcoming">8:30 PM CT</strong><a href="https://www.nba.com/game/sas-vs-okc-0022600800">NBA ↗ →</a></article><article id="g0022600813" data-filter="road  upcoming">
+            <time datetime="2027-02-13T18:00:00-06:00">Sat<br><b>Feb 13</b></time>
+            <div><h3>@ Orlando Magic</h3>
+            <p class="aside">Road · Kia Center · Orlando · MagicTV 27/DAZN-ORL, DAZN-SAS</p></div>
+            <strong class="upcoming">6:00 PM CT</strong><a href="https://www.nba.com/game/sas-vs-orl-0022600813">NBA ↗ →</a></article><article id="g0022600083" data-filter="road  upcoming">
+            <time datetime="2027-02-15T16:00:00-06:00">Mon<br><b>Feb 15</b></time>
+            <div><h3>@ Miami Heat</h3>
+            <p class="aside">Road · Kaseya Center · Miami · NBC, Peacock</p></div>
+            <strong class="upcoming">4:00 PM CT</strong><a href="https://www.nba.com/game/sas-vs-mia-0022600083">NBA ↗ →</a></article><article id="g0022600839" data-filter="road  upcoming">
+            <time datetime="2027-02-17T19:00:00-06:00">Wed<br><b>Feb 17</b></time>
+            <div><h3>@ Memphis Grizzlies</h3>
+            <p class="aside">Road · FedExForum · Memphis · DAZN-MEM, DAZN-SAS</p></div>
+            <strong class="upcoming">7:00 PM CT</strong><a href="https://www.nba.com/game/sas-vs-mem-0022600839">NBA ↗ →</a></article><article id="g0022600845" data-filter="road b2b upcoming">
+            <time datetime="2027-02-18T18:30:00-06:00">Thu<br><b>Feb 18</b></time>
+            <div><h3>@ Minnesota Timberwolves</h3>
+            <p class="aside">Road · Target Center · Minneapolis · Second night of a back-to-back · Prime Video</p></div>
+            <strong class="upcoming">6:30 PM CT</strong><a href="https://www.nba.com/game/sas-vs-min-0022600845">NBA ↗ →</a></article><article id="g0022600862" data-filter="home  upcoming">
+            <time datetime="2027-02-26T19:00:00-06:00">Fri<br><b>Feb 26</b></time>
+            <div><h3>vs. Memphis Grizzlies</h3>
+            <p class="aside">Home · Moody Center · Austin · DAZN-SAS, DAZN-MEM</p></div>
+            <strong class="upcoming">7:00 PM CT</strong><a href="https://www.nba.com/game/mem-vs-sas-0022600862">NBA ↗ →</a></article><article id="g0022600872" data-filter="home  upcoming">
+            <time datetime="2027-02-28T12:00:00-06:00">Sun<br><b>Feb 28</b></time>
+            <div><h3>vs. Denver Nuggets</h3>
+            <p class="aside">Home · Moody Center · Austin · ABC</p></div>
+            <strong class="upcoming">12:00 PM CT</strong><a href="https://www.nba.com/game/den-vs-sas-0022600872">NBA ↗ →</a></article></div><p class="empty" hidden>No games match this filter in February.</p>
+    </section><section class="card month" id="m2027-03">
+      <h2>March 2027 <span class="eyebrow">15 games</span></h2>
+      <div class="days"><span class="weekday">Sun</span><span class="weekday">Mon</span><span class="weekday">Tue</span><span class="weekday">Wed</span><span class="weekday">Thu</span><span class="weekday">Fri</span><span class="weekday">Sat</span><span></span><span>1</span><span>2</span><a href="#g0022600902" class="day upcoming"
+                aria-label="March 3 @DEN 9:00 PM CT">
+                <span>3</span><b>@DEN</b><small>9:00 PM CT</small><i>9:00pm</i></a><span>4</span><a href="#g0022600916" class="day upcoming"
+                aria-label="March 5 @HOU 8:30 PM CT">
+                <span>5</span><b>@HOU</b><small>8:30 PM CT</small><i>8:30pm</i></a><span>6</span><a href="#g0022600927" class="day upcoming"
+                aria-label="March 7 NYK 6:30 PM CT">
+                <span>7</span><b>NYK</b><small>6:30 PM CT</small><i>6:30pm</i></a><span>8</span><a href="#g0022600943" class="day upcoming"
+                aria-label="March 9 WAS 7:00 PM CT">
+                <span>9</span><b>WAS</b><small>7:00 PM CT</small><i>7:00pm</i></a><span>10</span><a href="#g0022600956" class="day upcoming"
+                aria-label="March 11 PHI 6:30 PM CT">
+                <span>11</span><b>PHI</b><small>6:30 PM CT</small><i>6:30pm</i></a><span>12</span><span>13</span><a href="#g0022600977" class="day upcoming"
+                aria-label="March 14 @OKC 1:30 PM CT">
+                <span>14</span><b>@OKC</b><small>1:30 PM CT</small><i>1:30pm</i></a><span>15</span><a href="#g0022600994" class="day upcoming"
+                aria-label="March 16 @HOU 7:30 PM CT">
+                <span>16</span><b>@HOU</b><small>7:30 PM CT</small><i>7:30pm</i></a><span>17</span><a href="#g0022601011" class="day upcoming"
+                aria-label="March 18 BKN 7:00 PM CT">
+                <span>18</span><b>BKN</b><small>7:00 PM CT</small><i>7:00pm</i></a><a href="#g0022601017" class="day upcoming"
+                aria-label="March 19 DAL 7:00 PM CT · B2B">
+                <span>19</span><b>DAL</b><small>7:00 PM CT · B2B</small><i>7:00pm</i></a><span>20</span><a href="#g0022601033" class="day upcoming"
+                aria-label="March 21 @PHI 6:30 PM CT">
+                <span>21</span><b>@PHI</b><small>6:30 PM CT</small><i>6:30pm</i></a><span>22</span><span>23</span><a href="#g0022601052" class="day upcoming"
+                aria-label="March 24 @BOS 6:30 PM CT">
+                <span>24</span><b>@BOS</b><small>6:30 PM CT</small><i>6:30pm</i></a><a href="#g0022601062" class="day upcoming"
+                aria-label="March 25 @IND 6:00 PM CT · B2B">
+                <span>25</span><b>@IND</b><small>6:00 PM CT · B2B</small><i>6:00pm</i></a><span>26</span><a href="#g0022601073" class="day upcoming"
+                aria-label="March 27 @DET 2:00 PM CT">
+                <span>27</span><b>@DET</b><small>2:00 PM CT</small><i>2:00pm</i></a><span>28</span><a href="#g0022601095" class="day upcoming"
+                aria-label="March 29 PHX 8:30 PM CT">
+                <span>29</span><b>PHX</b><small>8:30 PM CT</small><i>8:30pm</i></a><span>30</span><a href="#g0022601110" class="day upcoming"
+                aria-label="March 31 PHX 7:00 PM CT">
+                <span>31</span><b>PHX</b><small>7:00 PM CT</small><i>7:00pm</i></a><span></span><span></span><span></span></div>
+      <p class="aside">@ Road · * Neutral · B2B marks the second night of a back-to-back. All times Central.</p>
+      <div class="fixtures"><article id="g0022600902" data-filter="road  upcoming">
+            <time datetime="2027-03-03T21:00:00-06:00">Wed<br><b>Mar 3</b></time>
+            <div><h3>@ Denver Nuggets</h3>
+            <p class="aside">Road · Ball Arena · Denver · ESPN</p></div>
+            <strong class="upcoming">9:00 PM CT</strong><a href="https://www.nba.com/game/sas-vs-den-0022600902">NBA ↗ →</a></article><article id="g0022600916" data-filter="road  upcoming">
+            <time datetime="2027-03-05T20:30:00-06:00">Fri<br><b>Mar 5</b></time>
+            <div><h3>@ Houston Rockets</h3>
+            <p class="aside">Road · Toyota Center · Houston · ESPN</p></div>
+            <strong class="upcoming">8:30 PM CT</strong><a href="https://www.nba.com/game/sas-vs-hou-0022600916">NBA ↗ →</a></article><article id="g0022600927" data-filter="home  upcoming">
+            <time datetime="2027-03-07T18:30:00-06:00">Sun<br><b>Mar 7</b></time>
+            <div><h3>vs. New York Knicks</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · Telemundo, NBC, Peacock</p></div>
+            <strong class="upcoming">6:30 PM CT</strong><a href="https://www.nba.com/game/nyk-vs-sas-0022600927">NBA ↗ →</a></article><article id="g0022600943" data-filter="home  upcoming">
+            <time datetime="2027-03-09T19:00:00-06:00">Tue<br><b>Mar 9</b></time>
+            <div><h3>vs. Washington Wizards</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · DAZN-SAS, MNMT2/Monumental+</p></div>
+            <strong class="upcoming">7:00 PM CT</strong><a href="https://www.nba.com/game/was-vs-sas-0022600943">NBA ↗ →</a></article><article id="g0022600956" data-filter="home  upcoming">
+            <time datetime="2027-03-11T18:30:00-06:00">Thu<br><b>Mar 11</b></time>
+            <div><h3>vs. Philadelphia 76ers</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · Prime Video</p></div>
+            <strong class="upcoming">6:30 PM CT</strong><a href="https://www.nba.com/game/phi-vs-sas-0022600956">NBA ↗ →</a></article><article id="g0022600977" data-filter="road  upcoming">
+            <time datetime="2027-03-14T13:30:00-05:00">Sun<br><b>Mar 14</b></time>
+            <div><h3>@ Oklahoma City Thunder</h3>
+            <p class="aside">Road · Paycom Center · Oklahoma City · ABC</p></div>
+            <strong class="upcoming">1:30 PM CT</strong><a href="https://www.nba.com/game/sas-vs-okc-0022600977">NBA ↗ →</a></article><article id="g0022600994" data-filter="road  upcoming">
+            <time datetime="2027-03-16T19:30:00-05:00">Tue<br><b>Mar 16</b></time>
+            <div><h3>@ Houston Rockets</h3>
+            <p class="aside">Road · Toyota Center · Houston · SCHN/SCHN+, DAZN-SAS</p></div>
+            <strong class="upcoming">7:30 PM CT</strong><a href="https://www.nba.com/game/sas-vs-hou-0022600994">NBA ↗ →</a></article><article id="g0022601011" data-filter="home  upcoming">
+            <time datetime="2027-03-18T19:00:00-05:00">Thu<br><b>Mar 18</b></time>
+            <div><h3>vs. Brooklyn Nets</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · DAZN-SAS, YES / DAZN</p></div>
+            <strong class="upcoming">7:00 PM CT</strong><a href="https://www.nba.com/game/bkn-vs-sas-0022601011">NBA ↗ →</a></article><article id="g0022601017" data-filter="home b2b upcoming">
+            <time datetime="2027-03-19T19:00:00-05:00">Fri<br><b>Mar 19</b></time>
+            <div><h3>vs. Dallas Mavericks</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · Second night of a back-to-back · NBA TV</p></div>
+            <strong class="upcoming">7:00 PM CT</strong><a href="https://www.nba.com/game/dal-vs-sas-0022601017">NBA ↗ →</a></article><article id="g0022601033" data-filter="road  upcoming">
+            <time datetime="2027-03-21T18:30:00-05:00">Sun<br><b>Mar 21</b></time>
+            <div><h3>@ Philadelphia 76ers</h3>
+            <p class="aside">Road · Xfinity Mobile Arena · Philadelphia · Telemundo, NBC, Peacock</p></div>
+            <strong class="upcoming">6:30 PM CT</strong><a href="https://www.nba.com/game/sas-vs-phi-0022601033">NBA ↗ →</a></article><article id="g0022601052" data-filter="road  upcoming">
+            <time datetime="2027-03-24T18:30:00-05:00">Wed<br><b>Mar 24</b></time>
+            <div><h3>@ Boston Celtics</h3>
+            <p class="aside">Road · TD Garden · Boston · ESPN</p></div>
+            <strong class="upcoming">6:30 PM CT</strong><a href="https://www.nba.com/game/sas-vs-bos-0022601052">NBA ↗ →</a></article><article id="g0022601062" data-filter="road b2b upcoming">
+            <time datetime="2027-03-25T18:00:00-05:00">Thu<br><b>Mar 25</b></time>
+            <div><h3>@ Indiana Pacers</h3>
+            <p class="aside">Road · Gainbridge Fieldhouse · Indianapolis · Second night of a back-to-back · DAZN-IND, DAZN-SAS</p></div>
+            <strong class="upcoming">6:00 PM CT</strong><a href="https://www.nba.com/game/sas-vs-ind-0022601062">NBA ↗ →</a></article><article id="g0022601073" data-filter="road  upcoming">
+            <time datetime="2027-03-27T14:00:00-05:00">Sat<br><b>Mar 27</b></time>
+            <div><h3>@ Detroit Pistons</h3>
+            <p class="aside">Road · Little Caesars Arena · Detroit · Prime Video</p></div>
+            <strong class="upcoming">2:00 PM CT</strong><a href="https://www.nba.com/game/sas-vs-det-0022601073">NBA ↗ →</a></article><article id="g0022601095" data-filter="home  upcoming">
+            <time datetime="2027-03-29T20:30:00-05:00">Mon<br><b>Mar 29</b></time>
+            <div><h3>vs. Phoenix Suns</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · Peacock, NBC Sports Network</p></div>
+            <strong class="upcoming">8:30 PM CT</strong><a href="https://www.nba.com/game/phx-vs-sas-0022601095">NBA ↗ →</a></article><article id="g0022601110" data-filter="home  upcoming">
+            <time datetime="2027-03-31T19:00:00-05:00">Wed<br><b>Mar 31</b></time>
+            <div><h3>vs. Phoenix Suns</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · DAZN-SAS, 3TV / AZFS</p></div>
+            <strong class="upcoming">7:00 PM CT</strong><a href="https://www.nba.com/game/phx-vs-sas-0022601110">NBA ↗ →</a></article></div><p class="empty" hidden>No games match this filter in March.</p>
+    </section><section class="card month" id="m2027-04">
+      <h2>April 2027 <span class="eyebrow">6 games</span></h2>
+      <div class="days"><span class="weekday">Sun</span><span class="weekday">Mon</span><span class="weekday">Tue</span><span class="weekday">Wed</span><span class="weekday">Thu</span><span class="weekday">Fri</span><span class="weekday">Sat</span><span></span><span></span><span></span><span></span><span>1</span><a href="#g0022601128" class="day upcoming"
+                aria-label="April 2 @LAC 9:30 PM CT">
+                <span>2</span><b>@LAC</b><small>9:30 PM CT</small><i>9:30pm</i></a><span>3</span><a href="#g0022601143" class="day upcoming"
+                aria-label="April 4 @LAL 9:00 PM CT">
+                <span>4</span><b>@LAL</b><small>9:00 PM CT</small><i>9:00pm</i></a><span>5</span><a href="#g0022601152" class="day upcoming"
+                aria-label="April 6 SAC 7:00 PM CT">
+                <span>6</span><b>SAC</b><small>7:00 PM CT</small><i>7:00pm</i></a><a href="#g0022601161" class="day upcoming"
+                aria-label="April 7 CLE 6:30 PM CT · B2B">
+                <span>7</span><b>CLE</b><small>6:30 PM CT · B2B</small><i>6:30pm</i></a><span>8</span><a href="#g0022601181" class="day upcoming"
+                aria-label="April 9 DEN 8:30 PM CT">
+                <span>9</span><b>DEN</b><small>8:30 PM CT</small><i>8:30pm</i></a><span>10</span><a href="#g0022601196" class="day upcoming"
+                aria-label="April 11 POR 7:30 PM CT">
+                <span>11</span><b>POR</b><small>7:30 PM CT</small><i>7:30pm</i></a><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span></span></div>
+      <p class="aside">@ Road · * Neutral · B2B marks the second night of a back-to-back. All times Central.</p>
+      <div class="fixtures"><article id="g0022601128" data-filter="road  upcoming">
+            <time datetime="2027-04-02T21:30:00-05:00">Fri<br><b>Apr 2</b></time>
+            <div><h3>@ LA Clippers</h3>
+            <p class="aside">Road · Intuit Dome · Inglewood · KTLA, DAZN-SAS</p></div>
+            <strong class="upcoming">9:30 PM CT</strong><a href="https://www.nba.com/game/sas-vs-lac-0022601128">NBA ↗ →</a></article><article id="g0022601143" data-filter="road  upcoming">
+            <time datetime="2027-04-04T21:00:00-05:00">Sun<br><b>Apr 4</b></time>
+            <div><h3>@ Los Angeles Lakers</h3>
+            <p class="aside">Road · Crypto.com Arena · Los Angeles · Telemundo, NBC, Peacock</p></div>
+            <strong class="upcoming">9:00 PM CT</strong><a href="https://www.nba.com/game/sas-vs-lal-0022601143">NBA ↗ →</a></article><article id="g0022601152" data-filter="home  upcoming">
+            <time datetime="2027-04-06T19:00:00-05:00">Tue<br><b>Apr 6</b></time>
+            <div><h3>vs. Sacramento Kings</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · DAZN-SAS, NBCSCA/PCK-SAC</p></div>
+            <strong class="upcoming">7:00 PM CT</strong><a href="https://www.nba.com/game/sac-vs-sas-0022601152">NBA ↗ →</a></article><article id="g0022601161" data-filter="home b2b upcoming">
+            <time datetime="2027-04-07T18:30:00-05:00">Wed<br><b>Apr 7</b></time>
+            <div><h3>vs. Cleveland Cavaliers</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · Second night of a back-to-back · ESPN</p></div>
+            <strong class="upcoming">6:30 PM CT</strong><a href="https://www.nba.com/game/cle-vs-sas-0022601161">NBA ↗ →</a></article><article id="g0022601181" data-filter="home  upcoming">
+            <time datetime="2027-04-09T20:30:00-05:00">Fri<br><b>Apr 9</b></time>
+            <div><h3>vs. Denver Nuggets</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · Prime Video</p></div>
+            <strong class="upcoming">8:30 PM CT</strong><a href="https://www.nba.com/game/den-vs-sas-0022601181">NBA ↗ →</a></article><article id="g0022601196" data-filter="home  upcoming">
+            <time datetime="2027-04-11T19:30:00-05:00">Sun<br><b>Apr 11</b></time>
+            <div><h3>vs. Portland Trail Blazers</h3>
+            <p class="aside">Home · Frost Bank Center · San Antonio · DAZN-SAS, KUNP</p></div>
+            <strong class="upcoming">7:30 PM CT</strong><a href="https://www.nba.com/game/por-vs-sas-0022601196">NBA ↗ →</a></article></div><p class="empty" hidden>No games match this filter in April.</p>
+    </section>
+    <p class="aside">The <a href="nba_cup.html">NBA Cup championship</a> is a separate game outside the regular-season record.</p>
+    <script>
+const months = [...document.querySelectorAll('.month')];
+const month = document.querySelector('#month'), filter = document.querySelector('#filter');
+function showMonth() {
+  for (const panel of months) {
+    panel.hidden = panel.id !== month.value;
+    if (panel.hidden) continue;
+    let matches = 0;
+    for (const row of panel.querySelectorAll('article')) {
+      row.hidden = !!filter.value && !row.dataset.filter.split(' ').includes(filter.value);
+      panel.querySelector('a[href="#'+row.id+'"]').classList.toggle('dim',row.hidden);
+      if (!row.hidden) matches++;
+    }
+    panel.querySelector('.empty').hidden = matches > 0;
+  }
+}
+function fromHash() {
+  const target = document.getElementById(location.hash.slice(1));
+  const panel = target?.closest('.month');
+  if (panel) {
+    month.value = panel.id;
+    filter.value = '';
+  }
+  showMonth();
+  if (target?.matches('article')) target.scrollIntoView({block:'center'});
+}
+month.onchange = () => {history.replaceState(null,'','#'+month.value); showMonth()};
+filter.onchange = showMonth;
+window.addEventListener('hashchange', fromHash);
+document.querySelector('main').addEventListener('click', event => {
+  if (event.target.closest('.day.dim')) {filter.value=''; showMonth()}
+});
+fromHash();
+</script>
+  </main>
+
+    <footer>
+      <div class="alamo-footer-seal" aria-hidden="true">
+        <svg class="alamo-icon-svg" viewBox="0 0 100 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="The Alamo Mission Icon"><path d="M 6 46 L 94 46 L 94 34 L 84 34 L 84 26 C 81 26 78 24 76 21 C 72 21 69 16 63 16 C 60 10 53 8 50 8 C 47 8 40 10 37 16 C 31 16 28 21 24 21 C 22 24 19 26 16 26 L 16 34 L 6 34 Z" fill="currentColor"/><path d="M 46 20 C 46 17 54 17 54 20 L 54 27 L 46 27 Z" fill="#0B0E11"/><path d="M 43 46 L 43 36 C 43 32 57 32 57 36 L 57 46 Z" fill="#0B0E11"/></svg>
+      </div>
+      <p class="credit">Created and Maintained by <a href="https://www.corygarms.com" target="_blank" rel="noopener">Cory Garms</a></p>
+      <p class="links">
+        <a href="https://x.com/cory_garms" target="_blank" rel="noopener">X / Twitter @cory_garms</a>
+        <span aria-hidden="true">&bull;</span>
+        <a href="https://github.com/cory-garms" target="_blank" rel="noopener">GitHub cory-garms</a>
+      </p>
+    </footer>
+
+  </div>
+  <script>
+  window.addEventListener("load", function () {
+    if (!window.Plotly) return;
+    document.querySelectorAll(".plotly-graph-div").forEach(function (el) { window.Plotly.Plots.resize(el); });
+  });
+</script>
+</body>
+</html>

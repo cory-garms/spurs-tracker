@@ -1,60 +1,102 @@
-name: Spurs Tracker Master Pipeline
+name: Spurs postgame and Pages
 
 on:
+  push:
+    branches: [master]
   schedule:
-    # Run daily at 05:00 UTC (12:00 AM Central / post-game wrap)
-    - cron: "0 5 * * *"
+    - cron: "3,13,23,33,43,53 * * * *"
+    - cron: "17 9,14 * * *"
   workflow_dispatch:
     inputs:
       refresh_remote:
-        description: "Force pull live data from stats.nba.com"
-        required: false
+        description: Refresh NBA data before publishing
         type: boolean
-        default: false
+        default: true
+
+permissions:
+  contents: read
 
 jobs:
-  build-and-deploy:
-    name: Run Analytical Pipeline & Update Portals
+  window:
+    if: github.event.schedule == '3,13,23,33,43,53 * * * *'
     runs-on: ubuntu-latest
+    outputs:
+      due: ${{ steps.check.outputs.due }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /config.py
+            /postgame.py
+            /data/cache/tips_*.json
+          persist-credentials: false
+      - id: check
+        run: python3 postgame.py check
+
+  build:
+    needs: window
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/master' &&
+      (needs.window.result == 'skipped' || needs.window.outputs.due == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency: spurs-site-build
     permissions:
       contents: write
-
+    outputs:
+      publish: ${{ steps.publish.outputs.publish }}
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: master
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-          cache: "pip"
-
-      - name: Install Dependencies
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Check official finals and reconcile corrections
+        id: refresh
+        if: github.event_name == 'schedule' || inputs.refresh_remote
+        run: python postgame.py ${{ needs.window.outputs.due == 'true' && 'poll' || 'refresh' }}
+      - name: Build and verify the site
+        if: steps.refresh.outputs.build != 'false'
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install -r requirements-dev.txt
-
-      - name: Execute Master Pipeline
+          python pipeline.py --skip-fetch
+          python postgame.py verify
+          python -m pytest -q
+      - name: Save verified data and pages
+        id: publish
+        if: steps.refresh.outputs.build != 'false'
         run: |
-          if [ "${{ github.event.inputs.refresh_remote }}" = "true" ]; then
-            python pipeline.py --refresh --verbose
-          else
-            python pipeline.py --skip-fetch --verbose
+          if [[ "${{ steps.refresh.outputs.build }}" == "true" ]]; then
+            git add docs/ data/cache/
+            if ! git diff --cached --quiet; then
+              git config user.name 'github-actions[bot]'
+              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+              git commit -m "Refresh verified Spurs results and pages"
+              git push origin HEAD:master
+            fi
           fi
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/master | cut -f1)"
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.publish.outputs.publish == 'true'
+        with:
+          path: docs
 
-      - name: Run Analytical Test Suite
-        run: |
-          pytest -v
-
-      - name: Commit and Push Updated Dashboards & Cache
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/ data/cache/
-          if git diff --staged --quiet; then
-            echo "No analytical changes to commit."
-          else
-            git commit -m "chore(pipeline): automated analytics, static APIs & dashboard refresh [skip ci]"
-            git push
-          fi
+  deploy:
+    needs: build
+    if: >-
+      !cancelled() && needs.build.result == 'success' && needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    concurrency: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

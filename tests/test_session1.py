@@ -29,11 +29,18 @@ def test_fetcher_season_type_cache_isolation():
 
 
 def test_league_standings_schema_and_count(tmp_path, monkeypatch):
-    import config
-    monkeypatch.setattr(config, "CACHE_DIR", tmp_path)
-
-    # Ingest baseline
-    df = fetch_league_standings(season=2025, force_refresh=True)
+    from data import league
+    from unittest.mock import Mock
+    # Exercise all three measures without changing the real cache or contacting NBA Stats.
+    frame = load_league_standings(2025).rename(columns={
+        "wins": "w", "losses": "l", "win_pct": "w_pct", "pts_pg": "pts", "margin": "plus_minus",
+        "ortg": "off_rating", "drtg": "def_rating", "nrtg": "net_rating", "tov_pct": "tm_tov_pct",
+    })
+    frame["gp"] = frame.w + frame.l
+    client = Mock()
+    client.get_league_team_stats.return_value = frame
+    monkeypatch.setattr(league, "CACHE_DIR", tmp_path)
+    df = fetch_league_standings(season=2025, client=client, force_refresh=True)
     assert not df.empty
     assert len(df) == 30  # All 30 NBA teams
 

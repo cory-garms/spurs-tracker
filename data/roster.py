@@ -73,6 +73,8 @@ def fetch_roster(
 
     df = pd.DataFrame(rows)
     df = enforce_schema(df, ROSTER_SCHEMA)
+    if df.empty or df.player_id.isna().any() or df.player_id.duplicated().any():
+        raise ValueError("Missing or duplicate NBA roster entries")
     df.to_parquet(cache, index=False)
     log.info("Cached roster (%d players) → %s", len(df), cache)
     return df

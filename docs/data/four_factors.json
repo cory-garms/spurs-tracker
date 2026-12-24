@@ -2,19 +2,19 @@
   "season": "2026-27",
   "summary": {
     "games_analyzed": 32,
-    "efg_pct": 0.532,
+    "efg_pct": 0.533,
     "ts_pct": 0.574,
     "tov_pct": 0.109,
     "oreb_pct": 0.269,
     "ftr": 0.286,
-    "efg_delta_vs_league": -1.3,
+    "efg_delta_vs_league": -1.2,
     "tov_delta_vs_league": -2.1,
     "oreb_delta_vs_league": 2.4,
     "ftr_delta_vs_league": 4.1,
-    "l10_efg_pct": 0.522,
+    "l10_efg_pct": 0.523,
     "l10_tov_pct": 0.111,
-    "l10_oreb_pct": 0.25,
-    "l10_ftr": 0.33,
+    "l10_oreb_pct": 0.248,
+    "l10_ftr": 0.331,
     "home_efg_pct": 0.536,
     "road_efg_pct": 0.53
   },
@@ -22,9 +22,9 @@
     {
       "factor": "Effective FG% (eFG%)",
       "weight": "40%",
-      "spurs_stat": "53.2%",
+      "spurs_stat": "53.3%",
       "league_avg": "54.5%",
-      "delta": "-1.3%",
+      "delta": "-1.2%",
       "grade": "C"
     },
     {

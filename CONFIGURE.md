@@ -18,6 +18,7 @@ Activate `.spursEnv` and install dependencies as described in [README.md](README
 
 ```bash
 python pipeline.py --team SAS --season 2026 --refresh
+python postgame.py verify
 python -m pytest
 ```
 
@@ -70,11 +71,12 @@ The marketing calendar is a manual work plan, not a scheduled publishing job.
 No new tracking integration, signup service, or sponsor placement has been added
 by documenting this initiative. Keep service credentials and raw exports private.
 
-`.github/workflows/pipeline.yml` runs at 05:00 UTC using `config.py` defaults. Scheduled runs rebuild caches; its manual `refresh_remote` input enables remote ingestion. It runs tests and commits pages plus cache snapshots.
+## GitHub Pages
 
-The older `.github/workflows/refresh.yml` runs at 12:00 UTC. Repository variables `TEAM_ABBR` and `SEASON` affect only its fetch step, with fallbacks SAS/2025. Its build step is hardcoded to SAS/2025 and it commits only `docs/`. Repository variables do not change the master workflow's defaults.
+Choose **GitHub Actions** under **Settings → Pages → Build and deployment**.
+The [site workflow](.github/workflows/pipeline.yml) needs permission to push verified cache and site updates to `master` and deploy to the `github-pages` environment. Keep `SITE_URL` aligned with the custom domain. The workflow uses the built-in GitHub token.
 
-Both schedules stay fixed in UTC through daylight-saving changes. Local builds update files only; publishing uses the repository's static-hosting deployment process. Keep `SITE_URL` consistent with the public hosting address.
+Pushes rebuild from cache. For a manual NBA refresh, select **Run workflow** on `master` with `refresh_remote` enabled. Automatic checks use the UTC tip times in `data/cache/tips_SAS_2026.json`. Run `python postgame.py verify` after a local build to update that file. See [the publishing guide](README.md#automation-and-publishing) for timing and recovery. The current-season job expects the regular-season schedule and seeded caches for the configured season.
 
 ## Branding and social previews
 

@@ -402,6 +402,7 @@ def _season_honors_html(games: pd.DataFrame, player_logs: pd.DataFrame) -> str:
     from analysis.performers import season_game_honors
     from viz.avatars import avatar_html, player_link
 
+    from viz.season_ui import recap_link
     history = season_game_honors(games, player_logs)
 
     def honoree(honor: dict | None, missing: str) -> str:
@@ -417,9 +418,10 @@ def _season_honors_html(games: pd.DataFrame, player_logs: pd.DataFrame) -> str:
     for game in history:
         date = pd.to_datetime(game["game_date"])
         result = escape(game["result"])
+        date_link = recap_link(game, f'<time datetime="{date:%Y-%m-%d}">{date:%b} {date.day}</time>')
         rows.append(
             f'<tr data-game-id="{escape(str(game["game_id"]), quote=True)}">'
-            f'<th scope="row"><time datetime="{date:%Y-%m-%d}">{date:%b} {date.day}</time></th>'
+            f'<th scope="row">{date_link}</th>'
             f'<td>{"vs." if game["home_away"] == "H" else "@"} {escape(game["opponent_abbr"])}'
             f'<div class="honor-note {result}">{result} {int(game["pts"])}-{int(game["opp_pts"])}</div></td>'
             f'<td class="honoree valiente"><div class="honor-label" aria-hidden="true">El Valiente</div>'
@@ -468,8 +470,8 @@ def _season_honors_html(games: pd.DataFrame, player_logs: pd.DataFrame) -> str:
     <section class="card" id="honor-roll">
       <h2>El Valiente &amp; El Compinche &middot; Season Honors</h2>
       <p class="honor-note" style="margin-bottom: 16px;">
-        Every completed game, newest first. The two highest Game Scores earn the honors;
-        ties go to minutes played, then name. Players must have played to qualify.
+        Select a date for the recap and both box scores. The two highest Game Scores earn the honors.
+        Minutes played break ties, followed by player name.
       </p>
       {table}
     </section>

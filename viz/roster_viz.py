@@ -13,6 +13,7 @@ from html import escape
 from pathlib import Path
 
 import pandas as pd
+from viz.season_ui import recap_link
 import plotly.graph_objects as go
 
 import config
@@ -192,7 +193,7 @@ def build_player_page(name: str, player_logs: pd.DataFrame, games: pd.DataFrame,
         g = logs.merge(games[["game_id", "result", "opponent_abbr", "home_away", "pts", "opp_pts"]]
                        .rename(columns={"pts": "team_pts"}), on="game_id", how="left").sort_values("game_date", ascending=False)
         rows = "".join(
-            f'<tr><td class="first">{pd.to_datetime(r["game_date"]):%b} {pd.to_datetime(r["game_date"]).day}</td>'
+            f'<tr><td class="first">{recap_link(r, pd.Timestamp(r["game_date"]).strftime("%b %-d"))}</td>'
             f'<td>{"vs." if r["home_away"] == "H" else "@"} {r["opponent_abbr"]}</td>'
             f'<td class="{r["result"]}">{r["result"]} {int(r["team_pts"])}-{int(r["opp_pts"])}</td>'
             f'<td>{r["min"]:.0f}</td><td>{int(r["pts"])}</td><td>{int(r["reb"])}</td><td>{int(r["ast"])}</td>'

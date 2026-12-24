@@ -84,19 +84,26 @@ def run_pipeline(
     if not skip_fetch and refresh:
         console.print("[cyan]Stage 1: Fetching data from stats.nba.com…[/cyan]")
         try:
-            from data.league import fetch_league_standings, fetch_team_players
-            from data.schedule import fetch_schedule, next_game, now_utc
-            fetcher.fetch_all(incremental=True)
-            fetch_league_standings(season=season, force_refresh=True)
-            # Schedule drives the Next Game preview; the opponent's player stats feed "players to watch"
-            schedule = fetch_schedule(season=season, force_refresh=True)
-            from data.nba_cup import refresh_final_boxscore
-            refresh_final_boxscore(schedule, team_abbr.upper(), season, fetcher.client)
-            nxt = next_game(schedule, team_abbr.upper(), now_utc())
-            if nxt:
-                fetch_team_players(TEAMS[nxt["opponent"]]["id"], season=season, force_refresh=True)
+            if team_abbr.upper() == config.TEAM_ABBR and season == config.SEASON:
+                from postgame import refresh as refresh_site
+                refresh_site()
+            else:
+                from data.league import fetch_league_standings, fetch_team_players
+                from data.schedule import fetch_schedule, next_game, now_utc
+                fetcher.fetch_all(incremental=True)
+                fetch_league_standings(season=season, force_refresh=True)
+                # Schedule drives the Next Game preview; the opponent's player stats feed "players to watch"
+                schedule = fetch_schedule(season=season, force_refresh=True)
+                from data.nba_cup import refresh_final_boxscore
+                refresh_final_boxscore(schedule, team_abbr.upper(), season, fetcher.client)
+                nxt = next_game(schedule, team_abbr.upper(), now_utc())
+                if nxt:
+                    fetch_team_players(TEAMS[nxt["opponent"]]["id"], season=season, force_refresh=True)
             pipeline_results.append(("Stage 1: Ingestion", "PASS", "Cache refreshed from stats.nba.com"))
         except Exception as e:
+            if team_abbr.upper() == config.TEAM_ABBR and season == config.SEASON:
+                console.print(f"[red]Postgame verification failed: {e}[/red]")
+                return False
             console.print(f"[yellow]Warning: Fetch encountered an error: {e}. Falling back to cached parquets.[/yellow]")
             pipeline_results.append(("Stage 1: Ingestion", "WARN", f"Fallback to cache: {e}"))
     else:
@@ -184,9 +191,19 @@ def run_pipeline(
             matchup_path = build_matchup_page(games, player_logs, season, team_abbr)
             build_cup_page(cup_data, season, team_abbr)
             if team_abbr.upper() == config.TEAM_ABBR and season == config.SEASON:
+                from viz.recaps import build_recaps
+                from viz.calendario import build_calendar
+                from viz.los_tres import build_los_tres
+                from viz.carrera import build_race
+
+                schedule = load_schedule(season)
+                build_recaps(games, player_logs, season)
+                build_calendar(schedule)
+                build_los_tres(games, player_logs)
+                build_race(league_rows, schedule)
                 build_index_page(games, player_logs, season, team_abbr, cup_data=cup_data, standing=standing)
 
-            pipeline_results.append(("Stage 4: Visual Compilation", "PASS", "7 HTML portals + landing page generated"))
+            pipeline_results.append(("Stage 4: Visual Compilation", "PASS", "Season pages and player reports generated"))
         except Exception as e:
             console.print(f"[red]Visual compilation failed: {e}[/red]")
             pipeline_results.append(("Stage 4: Visual Compilation", "FAIL", str(e)))

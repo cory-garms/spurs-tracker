@@ -41,6 +41,8 @@
     .page { padding: clamp(12px, 3vw, 28px); max-width: 1440px; margin: 0 auto; }
 
     /* ---- Navigation ---- */
+    a.recap-link {color:#F2C14E;text-underline-offset:.2em}
+    a.recap-link:hover {color:#F6F8FA}
     .nav-bar { margin-bottom: 28px; }
     .nav-pages { display: flex; flex-wrap: wrap; gap: 10px; }
     @media (max-width: 640px) {
@@ -243,7 +245,7 @@
 <body>
   <div class="sarape-band" aria-hidden="true"></div>
   <div class="page">
-  <nav class="nav-bar"><div class="nav-pages"><a href="index.html" class="nav-page index-link">← La Tabla Spurs</a> <a href="dashboard.html" class="nav-page">Dashboard</a> <a href="roster.html" class="nav-page">Roster</a> <a href="wemby_lab.html" class="nav-page">Wemby Lab</a> <a href="matchup.html" class="nav-page">Next Game</a> <a href="props_board.html" class="nav-page">Props</a></div></nav>
+  <nav class="nav-bar"><div class="nav-pages"><a href="index.html" class="nav-page index-link">← La Tabla Spurs</a> <a href="dashboard.html" class="nav-page">Dashboard</a> <a href="calendario.html" class="nav-page">El Calendario</a> <a href="los_tres.html" class="nav-page">Los Tres</a> <a href="carrera.html" class="nav-page">La Carrera</a> <a href="roster.html" class="nav-page">Roster</a> <a href="wemby_lab.html" class="nav-page">Wemby Lab</a> <a href="matchup.html" class="nav-page">Next Game</a> <a href="props_board.html" class="nav-page">Props</a></div></nav>
   <div class="alamo-header-wrap">
     <div class="alamo-roofline-crown">
       <svg class="alamo-roofline-svg" viewBox="0 0 120 18" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M 0 18 L 14 18 L 14 12 L 30 12 L 30 8 C 36 8 40 6 44 4 C 50 4 54 0 60 0 C 66 0 70 4 76 4 C 80 6 84 8 90 8 L 90 12 L 106 12 L 106 18 L 120 18 Z" fill="#161A1F"/><path d="M 0 18 L 14 18 L 14 12 L 30 12 L 30 8 C 36 8 40 6 44 4 C 50 4 54 0 60 0 C 66 0 70 4 76 4 C 80 6 84 8 90 8 L 90 12 L 106 12 L 106 18 L 120 18" stroke="#28313A" stroke-width="1" fill="none"/></svg>
@@ -320,7 +322,7 @@
       <div style="overflow-x: auto;"><table class="log">
         <thead><tr><th class="first">Date</th><th>Opp</th><th>Result</th><th>MIN</th><th>PTS</th><th>REB</th>
           <th>AST</th><th>STL</th><th>BLK</th><th>FG</th><th>3PT</th><th>+/-</th><th>GmSc</th></tr></thead>
-        <tbody><tr><td class="first">Dec 23</td><td>@ BKN</td><td class="W">W 94-90</td><td>23</td><td>5</td><td>8</td><td>4</td><td>0</td><td>0</td><td>2-8</td><td>0-2</td><td>+0</td><td>4.6</td></tr><tr><td class="first">Dec 21</td><td>vs. MIL</td><td class="W">W 118-103</td><td>26</td><td>16</td><td>3</td><td>2</td><td>2</td><td>0</td><td>6-10</td><td>3-4</td><td>+15</td><td>13.7</td></tr><tr><td class="first">Dec 18</td><td>vs. CHI</td><td class="L">L 107-111</td><td>23</td><td>10</td><td>12</td><td>1</td><td>2</td><td>0</td><td>5-10</td><td>0-2</td><td>-1</td><td>7.9</td></tr><tr><td class="first">Dec 15</td><td>@ CLE</td><td class="W">W 117-113</td><td>22</td><td>11</td><td>6</td><td>2</td><td>2</td><td>0</td><td>4-9</td><td>1-3</td><td>+7</td><td>10.9</td></tr><tr><td class="first">Dec 13</td><td>vs. LAC</td><td class="W">W 111-106</td><td>15</td><td>6</td><td>4</td><td>1</td><td>1</td><td>1</td><td>2-5</td><td>1-1</td><td>-2</td><td>4.5</td></tr></tbody></table></div>
+        <tbody><tr><td class="first"><a class="recap-link" href="games/2026-12-23-brooklyn/" title="Read El Resumen">Dec 23</a></td><td>@ BKN</td><td class="W">W 94-90</td><td>23</td><td>5</td><td>8</td><td>4</td><td>0</td><td>0</td><td>2-8</td><td>0-2</td><td>+0</td><td>4.6</td></tr><tr><td class="first"><a class="recap-link" href="games/2026-12-21-milwaukee/" title="Read El Resumen">Dec 21</a></td><td>vs. MIL</td><td class="W">W 118-103</td><td>26</td><td>16</td><td>3</td><td>2</td><td>2</td><td>0</td><td>6-10</td><td>3-4</td><td>+15</td><td>13.7</td></tr><tr><td class="first"><a class="recap-link" href="games/2026-12-18-chicago/" title="Read El Resumen">Dec 18</a></td><td>vs. CHI</td><td class="L">L 107-111</td><td>23</td><td>10</td><td>12</td><td>1</td><td>2</td><td>0</td><td>5-10</td><td>0-2</td><td>-1</td><td>7.9</td></tr><tr><td class="first"><a class="recap-link" href="games/2026-12-15-cleveland/" title="Read El Resumen">Dec 15</a></td><td>@ CLE</td><td class="W">W 117-113</td><td>22</td><td>11</td><td>6</td><td>2</td><td>2</td><td>0</td><td>4-9</td><td>1-3</td><td>+7</td><td>10.9</td></tr><tr><td class="first"><a class="recap-link" href="games/2026-12-13-la-clippers/" title="Read El Resumen">Dec 13</a></td><td>vs. LAC</td><td class="W">W 111-106</td><td>15</td><td>6</td><td>4</td><td>1</td><td>1</td><td>1</td><td>2-5</td><td>1-1</td><td>-2</td><td>4.5</td></tr></tbody></table></div>
     </section>
   </main>
   

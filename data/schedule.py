@@ -44,7 +44,7 @@ def _tv(broadcasters: dict) -> str:
     return ", ".join(dict.fromkeys(local))
 
 
-def fetch_schedule(season: int = config.SEASON, force_refresh: bool = False) -> pd.DataFrame:
+def fetch_schedule(season: int = config.SEASON, force_refresh: bool = False, *, strict=False) -> pd.DataFrame:
     """Cache the season schedule, including the Cup final; keep the last cache on failure."""
     path = _cache_path(season)
     if not force_refresh and path.exists():
@@ -54,7 +54,7 @@ def fetch_schedule(season: int = config.SEASON, force_refresh: bool = False) -> 
         resp.raise_for_status()
         sched = resp.json()["leagueSchedule"]
     except Exception as e:
-        if path.exists():
+        if path.exists() and not strict:
             log.warning("Schedule fetch failed (%s); keeping last cache", e)
             return pd.read_parquet(path)
         raise
@@ -82,6 +82,13 @@ def fetch_schedule(season: int = config.SEASON, force_refresh: bool = False) -> 
                 "game_subtype": g.get("gameSubtype", ""),
             })
     df = pd.DataFrame(rows).sort_values("tipoff_utc").reset_index(drop=True)
+    if strict:
+        regular = df[df.game_id.str.startswith(f"002{season % 100:02}")]
+        previous = pd.read_parquet(path) if path.exists() else df
+        prior_finals = set(previous.loc[previous.status == STATUS_FINAL, "game_id"])
+        if (len(regular) != 1230 or df.game_id.duplicated().any()
+                or not prior_finals.issubset(df.loc[df.status == STATUS_FINAL, "game_id"])):
+            raise ValueError("Wrong season, incomplete schedule or a final reverted")
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(path, index=False)
     (path.parent / f"league_schedule_{season}_meta.json").write_text(json.dumps({

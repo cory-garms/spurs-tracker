@@ -2,16 +2,17 @@
 
 La Tabla Spurs is a San Antonio Spurs analytics site at [porvida.corygarms.com](https://porvida.corygarms.com). Python fetches NBA statistics, caches Parquet snapshots, computes analytics, and generates HTML, JSON, and social preview images without an application server.
 
+## Follow the season
+
+- [El Calendario](https://porvida.corygarms.com/calendario.html) includes all regular-season dates, Central tip times, TV, travel and the separate Cup championship.
+- **El Resumen** gives each final a permanent link, such as [Spurs at Brooklyn](https://porvida.corygarms.com/games/2026-12-23-brooklyn/). Open one from the home score, calendar, dashboard honors or a player game log. Game summaries use period scores and player totals. For an optional paragraph, add a plain-text string keyed by the NBA game ID in `data/recap_notes_2026.json`.
+- [Los Tres](https://porvida.corygarms.com/los_tres.html) compares exact combinations of Harper, Castle and Fox who logged minutes in a game. Shooting percentages use pooled attempts. All stats cover the entire game, including separate shifts.
+- [La Carrera](https://porvida.corygarms.com/carrera.html) ranks teams by winning percentage before tiebreakers and averages opponents’ current winning percentages across all remaining games.
+
 ## NBA Cup — La Copa
 
-The December 15 refresh includes the **84–94 championship loss to Boston** and
-the **111–106 overtime win over the Clippers**. The Spurs are **21–5**, with the
-NBA's best record; their finished Cup run is **5–2**. The homepage standing label
-uses a complete league snapshot whose Spurs record matches the season cache,
-and explicitly labels tied records instead of assuming a tiebreaker result.
-The next-game schedule includes the Cup final; regular-season records and player
-averages still come from regular-season boxscores. Neutral previews apply no
-home-court adjustment or home/road prop split.
+San Antonio finished the tournament 5–2, including an 84–94 championship loss to Boston.
+The championship is excluded from regular-season records and player averages.
 
 [La Copa](https://porvida.corygarms.com/nba_cup.html) follows the Spurs' tournament
 path, full knockout bracket and Cup-only player leaders, with the supplied trophy
@@ -27,7 +28,7 @@ page can show a verified team result before player stats are ready, with a
 missing-boxscore notice. Regular-season caches never ingest `006` championship
 games. The page, `docs/data/nba_cup.json` and its share image rebuild from caches
 with `--skip-fetch`; the displayed schedule-check timestamp reflects the last
-successful remote fetch, not the build time. No new update schedule is installed.
+successful remote fetch.
 
 ## Current initiative: audience growth and sponsorship
 
@@ -69,11 +70,12 @@ python pipeline.py --team SAS --season 2026 --refresh
 # Rebuild existing caches.
 python pipeline.py --team SAS --season 2026 --skip-fetch
 
-# Verify.
+# Verify the season, refresh the list of upcoming tips and test the result.
+python postgame.py verify
 python -m pytest
 ```
 
-The pipeline defaults to cached data. Its `--refresh` enables incremental ingestion; it does not replace all historical boxscores. Remote failures may fall back to existing caches: inspect warnings and verify the latest game date before publishing. Missing league caches may cause build-time analysis to request data even when ingestion is skipped.
+The pipeline defaults to cached data. For the configured Spurs season, `--refresh` collects missing finals, rechecks the two most recent games and fills delayed ratings. It stops on incomplete scores. Opponent, roster and rating requests can fall back to the last valid data.
 
 Individual entry points:
 
@@ -158,14 +160,11 @@ typography, and rebuild guidance are in [the brand reference](marketing/brand.md
 Game-specific previews remain available, but page metadata defaults to the site
 banner. Edit source templates before rebuilding generated output.
 
-A local build updates `docs/`; publishing depends on committing/pushing output and the repository's static-hosting configuration.
+[Spurs postgame and Pages](.github/workflows/pipeline.yml) publishes the verified `docs/` artifact directly through GitHub Actions. Keep the Pages source set to **GitHub Actions**. Pushes to `master` rebuild from versioned data. Use **Actions → Spurs postgame and Pages → Run workflow** on `master` with `refresh_remote` selected to check NBA data on demand.
 
-Two GitHub Actions workflows currently coexist:
+The schedule checks a small list of UTC tip times every ten minutes. From 100 minutes to six hours after a scheduled tip, it requests NBA data while a final or advanced box score is pending. GitHub may delay scheduled runs. Two daily runs at 09:17 and 14:17 UTC catch late results, schedule changes, standings and corrections. The regular season uses NBA IDs beginning with `002`. The Cup final has a separate cache.
 
-- `pipeline.yml`: daily at **05:00 UTC**, builds the complete site and runs tests, then commits `docs/` and `data/cache/`. Scheduled runs use cached data; manual `refresh_remote` enables remote ingestion. Defaults come from `config.py`.
-- `refresh.yml`: daily at **12:00 UTC**, fetches using repository variables `TEAM_ABBR` and `SEASON` (fallback SAS/2025), then builds explicitly for SAS/2025 and commits only `docs/`.
-
-The older workflow therefore does not refresh the configured 2026–27 landing page. UTC schedules shift relative to local time during daylight-saving changes.
+The live box score and schedule must agree on a final. Period scores, minutes, player scoring and plus/minus must reconcile. Verified finals can appear while advanced stats are still pending. The workflow tests the build and links before saving updated pages and data to `master`. The same run deploys to Pages. If a check fails, the previous site remains available. Review the failed Actions step and rerun after the feed settles. The workflow does not post to social channels.
 
 See [handoff.md](handoff.md) for the latest session checkpoint and next-session
 instructions. Its original blueprint and `SPURS_BLUEPRINT.md` retain historical

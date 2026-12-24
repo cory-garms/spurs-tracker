@@ -160,6 +160,10 @@ def build_matchup_page(
 
     # ---- Matchup header + projection ----
     proj = projection(standings, team, opp, nxt["is_home"], is_neutral=neutral)
+    if "ratings_gp" in standings:
+        sides = standings[standings.team_abbr.isin([team, opp])]
+        if (sides.ratings_gp != sides.wins + sides.losses).any():
+            briefing_html += '<p class="how">Records include final scores. The matchup uses the latest available NBA ratings while updates are pending.</p>'
     if proj:
         fav, pts = (us, proj["margin"]) if proj["margin"] >= 0 else (them, -proj["margin"])
         win = proj["win_prob"] if proj["margin"] >= 0 else 1 - proj["win_prob"]

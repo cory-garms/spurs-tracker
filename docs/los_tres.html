@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Los Tres — San Antonio Spurs Analytics</title>
+  <link rel="icon" type="image/png" href="favicon.png?v=gsg2">
+  <meta name="description" content="The Slash Bros · Dylan Harper, Stephon Castle and De’Aaron Fox. Compare the games each combination played.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="La Tabla Spurs">
+  <meta property="og:title" content="Los Tres · La Tabla Spurs">
+  <meta property="og:description" content="The Slash Bros · Dylan Harper, Stephon Castle and De’Aaron Fox. Compare the games each combination played.">
+  <meta name="twitter:title" content="Los Tres · La Tabla Spurs">
+  <meta name="twitter:description" content="The Slash Bros · Dylan Harper, Stephon Castle and De’Aaron Fox. Compare the games each combination played.">
+  <meta property="og:image" content="https://porvida.corygarms.com/img/la_tabla_gsg_logo_with_banner.png?v=c6112c38">
+  <meta property="og:image:width" content="669">
+  <meta property="og:image:height" content="373">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://porvida.corygarms.com/img/la_tabla_gsg_logo_with_banner.png?v=c6112c38">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@400;600;700;800&family=Bowlby+One&family=Courier+Prime:wght@400;700&family=Rye&family=Share+Tech+Mono&family=Teko:wght@500;600;700&family=VT323&display=swap" rel="stylesheet">
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background:
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.012) 0 2px, transparent 2px 12px),
+        #0B0E11;
+      color: #F6F8FA;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    .sarape-band {
+      height: 18px; background: linear-gradient(#00B2A9 0 33.3%, #EF426F 33.3% 66.6%, #FF8200 66.6%);
+      transform: skewY(-0.8deg); margin: 10px -20px 0;
+    }
+    .page { padding: clamp(12px, 3vw, 28px); max-width: 1440px; margin: 0 auto; }
+
+    /* ---- Navigation ---- */
+    a.recap-link {color:#F2C14E;text-underline-offset:.2em}
+    a.recap-link:hover {color:#F6F8FA}
+    .nav-bar { margin-bottom: 28px; }
+    .nav-pages { display: flex; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 640px) {
+      /* One swipeable row on phones instead of three wrapped rows */
+      .nav-pages {
+        flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+        padding: 2px 8px 8px 2px; margin: 0 -12px 0 0;
+      }
+      .nav-pages::-webkit-scrollbar { display: none; }
+      .nav-page { flex: 0 0 auto; }
+    }
+    .nav-page {
+      color: #F6F8FA; text-decoration: none;
+      font-family: 'Teko', sans-serif; font-size: 1.1rem; line-height: 1;
+      font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 9px 14px 7px;
+      background: #161A1F;
+      border: 2px solid #28313A;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    a.nav-page:hover {
+      border-color: #F6F8FA; transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 #00B2A9;
+    }
+    .nav-page.current {
+      background: #F6F8FA; border-color: #F6F8FA; color: #0B0E11;
+      box-shadow: 4px 4px 0 #EF426F;
+      cursor: default;
+    }
+    .nav-page.index-link { color: #F2C14E; background: transparent; border-color: transparent; }
+    .nav-page.index-link:hover { box-shadow: none; transform: none; color: #F6F8FA; }
+
+    /* ---- Alamo Heritage & Architecture ---- */
+    .alamo-header-wrap { margin-bottom: 36px; position: relative; }
+    .alamo-roofline-crown {
+      width: clamp(140px, 30vw, 240px); height: 18px;
+      margin: 0 auto -2px; display: block; position: relative; z-index: 2;
+    }
+    .alamo-roofline-crown svg { width: 100%; height: 100%; display: block; }
+    .alamo-meta-banner {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Teko', sans-serif; font-size: 1.05rem; font-weight: 600; line-height: 1;
+      letter-spacing: 0.22em; text-transform: uppercase; color: #FF8200;
+      margin-bottom: 12px;
+    }
+    .alamo-icon-svg {
+      width: 22px; height: 12px; display: inline-block; vertical-align: middle;
+      color: #FF8200; flex-shrink: 0;
+    }
+    .alamo-footer-seal {
+      display: flex; justify-content: center; align-items: center; margin-bottom: 14px;
+    }
+    .alamo-footer-seal .alamo-icon-svg { width: 44px; height: 22px; color: #C4CED4; }
+
+    /* ---- Header ---- */
+    header {
+      background: #161A1F;
+      border: 2px solid #F6F8FA;
+      box-shadow: 8px 8px 0 #EF426F, 16px 16px 0 #00B2A9;
+      padding: clamp(18px, 3.5vw, 30px);
+      position: relative;
+      margin-right: 16px;
+    }
+    header h1 {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px;
+      line-height: 1;
+    }
+    header h1 .title-text {
+      font-family: 'Bowlby One', sans-serif;
+      font-size: clamp(1.7rem, 5vw, 3.2rem);
+      font-weight: 400;
+      text-transform: uppercase;
+      color: #F6F8FA;
+      transform: skewX(-9deg);
+      text-shadow: 3px 3px 0 #EF426F, 6px 6px 0 #00B2A9;
+    }
+    header h1 .badge {
+      font-family: 'VT323', monospace; font-size: 1.35rem; line-height: 1;
+      color: #FF8200; border: 2px solid #FF8200; background: transparent;
+      padding: 3px 10px 1px; text-shadow: 0 0 10px rgba(255, 130, 0, 0.5);
+    }
+    header p {
+      color: #C4CED4; margin-top: 14px;
+      font-size: clamp(0.9rem, 2vw, 1.05rem); line-height: 1.5;
+    }
+
+    /* ---- Cards ---- */
+    .chart-section, .card {
+      --accent: #00B2A9;
+      background: #161A1F;
+      border: 2px solid rgba(246, 248, 250, 0.85);
+      padding: clamp(14px, 3vw, 22px);
+      margin: 0 8px 32px 0;
+      box-shadow: 8px 8px 0 var(--accent);
+    }
+    .chart-section:nth-of-type(3n+2), .card:nth-of-type(3n+2) { --accent: #EF426F; }
+    .chart-section:nth-of-type(3n), .card:nth-of-type(3n) { --accent: #FF8200; }
+    .chart-title, .card h2 {
+      font-family: 'Teko', sans-serif;
+      font-size: clamp(1.35rem, 3vw, 1.7rem);
+      font-weight: 600; line-height: 1;
+      color: #F6F8FA;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed #28313A;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .chart-title::before, .card h2::before {
+      content: ""; flex: 0 0 auto; width: 14px; height: 14px; margin-right: -2px;
+      background: linear-gradient(#00B2A9 0 33.3%, #EF426F 33.3% 66.6%, #FF8200 66.6%); order: -1;
+    }
+    .chart-title > :not(:first-child):last-child, .card h2 > :not(:first-child):last-child { margin-left: auto; }
+
+    /* ---- Badges ---- */
+    .badge {
+      display: inline-block;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      background: #1D232A;
+      border: 1px solid #8A9399;
+      color: #F6F8FA;
+      text-transform: uppercase;
+    }
+    .badge.teal { background: rgba(0, 178, 169, 0.15); border-color: #00B2A9; color: #00B2A9; }
+    .badge.fuschia { background: rgba(239, 66, 111, 0.15); border-color: #EF426F; color: #EF426F; }
+    .badge.small-sample {
+      font-family: 'Courier Prime', monospace; font-size: 0.72rem; text-transform: none; letter-spacing: 0;
+      color: #F2C14E; border: 1px dashed #F2C14E; background: rgba(242, 193, 78, 0.08);
+      white-space: normal; line-height: 1.35;
+    }
+    .early-season {
+      border: 2px dashed #F2C14E; background: rgba(242, 193, 78, 0.07); color: #F6F8FA;
+      padding: 12px 16px; margin: 0 8px 28px 0; font-size: 0.92rem; line-height: 1.5;
+    }
+    .early-season strong { color: #F2C14E; font-family: 'Teko', sans-serif; font-size: 1.15rem;
+      font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 4px; }
+    .badge.orange { background: rgba(255, 130, 0, 0.15); border-color: #FF8200; color: #FF8200; }
+    .availability-teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+    .availability-teams h3 { font-family: 'Teko', sans-serif; color: #C4CED4; font-size: 1.3rem; margin: 14px 0 8px; }
+    .availability-teams ul { list-style: none; padding: 0; }
+    .availability-teams li { padding: 10px 0; border-bottom: 1px solid #28313A; }
+    .availability-teams small { display: block; color: #9DA7B0; margin-top: 4px; }
+    .availability-source { color: #9DA7B0; font-size: 0.85rem; margin-top: 12px; line-height: 1.5; }
+    .availability-source a { color: #F2C14E; text-underline-offset: 3px; }
+
+    /* ---- Footer ---- */
+    footer {
+      text-align: center; color: #9DA7B0;
+      font-size: 0.85rem; margin-top: 56px; padding-top: 28px;
+      position: relative;
+    }
+    footer::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px;
+      background: repeating-linear-gradient(90deg, #00B2A9 0 60px, #EF426F 60px 120px, #FF8200 120px 180px);
+    }
+    footer .credit {
+      font-family: 'Teko', sans-serif; font-size: 1.35rem; font-weight: 600; line-height: 1.1;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #F6F8FA;
+    }
+    footer .links { margin-top: 8px; font-family: 'Courier Prime', monospace; font-size: 0.85rem; }
+    footer .links span { margin: 0 8px; color: #9DA7B0; }
+    footer a { color: #F2C14E; text-decoration: none; }
+    footer a:hover, footer a:focus-visible { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      header { box-shadow: 6px 6px 0 #EF426F, 12px 12px 0 #00B2A9; margin-right: 12px; }
+      .chart-section, .card { box-shadow: 6px 6px 0 var(--accent); margin-right: 6px; }
+    }
+
+    .avatar {
+      display: inline-block; flex: 0 0 auto; border-radius: 50%; object-fit: cover; vertical-align: middle;
+      border: 2px solid #F4EAD5; outline: 2px solid #1B1712;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45); background: #1D232A;
+    }
+    .avatar-sm { width: 30px; height: 30px; border-width: 1.5px; outline-width: 1.5px; box-shadow: 2px 2px 0 rgba(0,0,0,0.45); }
+    .avatar-md { width: 48px; height: 48px; }
+    .avatar-lg { width: 76px; height: 76px; border-width: 3px; }
+    .avatar-xl { width: 160px; height: 160px; border-width: 4px; outline-width: 3px; box-shadow: 8px 8px 0 rgba(0,0,0,0.5); }
+    .avatar-xl.avatar-initials { font-size: 3.4rem; }
+    a.player-link { color: inherit; text-decoration: none; border-bottom: 1px dashed currentColor; }
+    a.player-link:hover, a.player-link:focus-visible { color: #F2C14E; border-bottom-style: solid; }
+    .avatar-initials {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #1B1712; color: var(--av); font-family: 'Alfa Slab One', serif; line-height: 1;
+    }
+    .avatar-sm.avatar-initials { font-size: 0.72rem; }
+    .avatar-md.avatar-initials { font-size: 1.05rem; }
+    .avatar-lg.avatar-initials { font-size: 1.6rem; }
+    .with-avatar { display: flex; align-items: center; gap: 10px; }
+    .duo { display: inline-flex; flex: 0 0 auto; }
+    .duo .avatar + .avatar { margin-left: -8px; }
+
+
+  </style>
+</head>
+<body>
+  <div class="sarape-band" aria-hidden="true"></div>
+  <div class="page">
+  <nav class="nav-bar"><div class="nav-pages"><a href="index.html" class="nav-page index-link">← La Tabla Spurs</a> <a href="dashboard.html" class="nav-page">Dashboard</a> <a href="calendario.html" class="nav-page">El Calendario</a> <span class="nav-page current" aria-current="page">Los Tres</span> <a href="carrera.html" class="nav-page">La Carrera</a> <a href="roster.html" class="nav-page">Roster</a> <a href="wemby_lab.html" class="nav-page">Wemby Lab</a> <a href="matchup.html" class="nav-page">Next Game</a> <a href="props_board.html" class="nav-page">Props</a></div></nav>
+  <div class="alamo-header-wrap">
+    <div class="alamo-roofline-crown">
+      <svg class="alamo-roofline-svg" viewBox="0 0 120 18" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M 0 18 L 14 18 L 14 12 L 30 12 L 30 8 C 36 8 40 6 44 4 C 50 4 54 0 60 0 C 66 0 70 4 76 4 C 80 6 84 8 90 8 L 90 12 L 106 12 L 106 18 L 120 18 Z" fill="#161A1F"/><path d="M 0 18 L 14 18 L 14 12 L 30 12 L 30 8 C 36 8 40 6 44 4 C 50 4 54 0 60 0 C 66 0 70 4 76 4 C 80 6 84 8 90 8 L 90 12 L 106 12 L 106 18 L 120 18" stroke="#28313A" stroke-width="1" fill="none"/></svg>
+    </div>
+    <header>
+      <div class="alamo-meta-banner">
+        <svg class="alamo-icon-svg" viewBox="0 0 100 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="The Alamo Mission Icon"><path d="M 6 46 L 94 46 L 94 34 L 84 34 L 84 26 C 81 26 78 24 76 21 C 72 21 69 16 63 16 C 60 10 53 8 50 8 C 47 8 40 10 37 16 C 31 16 28 21 24 21 C 22 24 19 26 16 26 L 16 34 L 6 34 Z" fill="currentColor"/><path d="M 46 20 C 46 17 54 17 54 20 L 54 27 L 46 27 Z" fill="#0B0E11"/><path d="M 43 46 L 43 36 C 43 32 57 32 57 36 L 57 46 Z" fill="#0B0E11"/></svg>
+        <span>The Alamo City &bull; Mission San Antonio</span>
+      </div>
+      <h1><span class="title-text">Los Tres</span> <span class="badge">2026-27 Season</span></h1>
+      <p>The Slash Bros · Dylan Harper, Stephon Castle and De’Aaron Fox. Compare the games each combination played.</p>
+    </header>
+  </div>
+  <main>
+
+    <style>
+    .page {max-width:1160px}
+    main a {color:#F2C14E; text-underline-offset:.2em}
+    main a:hover {color:#F6F8FA}
+    main p {line-height:1.6;max-width:78ch;text-wrap:pretty}
+    .eyebrow, .numbers span {font:600 1rem/1.2 'Barlow Condensed', sans-serif;color:#C4CED4;text-transform:uppercase;letter-spacing:.06em}
+    .aside {color:#C4CED4;font-size:.9rem;margin-top:12px}
+    .controls {display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:0 0 16px}
+    main button,main select,.controls a {cursor:pointer;max-width:100%;padding:9px 14px;min-height:44px;
+      font:600 1.08rem/1.2 'Barlow Condensed', sans-serif;color:#F6F8FA;background:#1D232A;border:2px solid #28313A;text-decoration:none}
+    main button:hover,main select:hover,.controls a:hover {border-color:#F2C14E}
+    main :focus-visible {outline:3px solid #F2C14E;outline-offset:2px}
+    .numbers {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 0;margin:12px 0 18px;
+      background:#0B0E11;text-align:center}
+    .numbers strong {display:block;color:#00B2A9;font:clamp(1.65rem,4vw,2.8rem)/1.1 'VT323', monospace}
+    .numbers>div+div {border-left:2px dashed #28313A}
+    .scroll {max-width:100%;overflow:auto}
+    main table {border-collapse:collapse;font:1rem/1.3 'Share Tech Mono', monospace;text-align:right;width:100%;white-space:nowrap}
+    main th,main td {padding:10px 8px;border-bottom:1px solid #28313A}
+    main th {font:600 1rem/1.2 'Barlow Condensed', sans-serif;color:#C4CED4}
+    main thead {text-transform:uppercase;background:#0B0E11}
+    main th:first-child,main td:first-child {text-align:left}
+    main tbody tr:hover {background:#1D232A}
+    .win {color:#00B2A9} .loss {color:#EF426F}
+    @media(max-width:560px){
+      .numbers span {font-size:.82rem;letter-spacing:0}
+      .numbers strong {font-size:clamp(1.15rem,5.6vw,1.7rem)}
+      main th,main td {padding:9px 6px}
+      .controls a,main button,main select {padding:9px}
+    }
+    </style><style>
+      .guards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,1.5vw,18px)}
+      .guard {border:1px solid #28313A;border-top:5px solid var(--stripe);background:#1D232A;
+        padding:14px 7%;text-align:center}
+      .guard .avatar {width:78%;max-width:145px;height:auto;aspect-ratio:1;margin:0 auto 10px;border:3px solid var(--stripe)}
+      .guard h3 {font:700 clamp(1.05rem,4vw,2rem)/1.1 'Barlow Condensed', sans-serif;text-transform:uppercase}
+      .guard a {color:#F6F8FA}
+      .guard span {display:block;color:var(--stripe);font:clamp(.72rem,2.3vw,1.1rem) 'Rye', serif;margin:6px 0 14px}
+      .guard>div {display:flex;justify-content:space-between;align-items:center;border-top:1px solid #28313A;
+        padding:6px 0;font:clamp(.85rem,2.4vw,1.26rem) 'Share Tech Mono', monospace;gap:3px}
+      .guard small {color:#C4CED4;font:600 .9em 'Barlow Condensed', sans-serif}
+      .guard.out img {filter:grayscale(1);opacity:.6} .guard.out p {color:#C4CED4;border-top:1px dashed #28313A;padding:12px 0}
+      .peak {display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:20px;font:600 1.18rem 'Barlow Condensed', sans-serif}
+      .bars {display:flex;min-width:130px;height:15px;background:#28313A}
+      main td:nth-child(3) {width:36%} main td:nth-child(4) {color:#F2C14E}
+      @media(max-width:520px){.guard {padding:10px 4%}.guard h3 {font-size:clamp(.8rem,4vw,1.2rem)}
+        .guard span {font:600 .86rem 'Barlow Condensed', sans-serif} .guard b {font-weight:400}
+        .guard>div {font-size:clamp(.72rem,3.3vw,1rem)} .controls select {width:100%}
+        main th:nth-child(3),main td:nth-child(3) {display:none}}
+    </style><div class="controls"><label class="eyebrow" for="split">Who played?</label>
+      <select id="split"><option value="HCF">All three played</option><option value="HC">Harper + Castle, no Fox</option><option value="CF">Castle + Fox, no Harper</option><option value="HF">Harper + Fox, no Castle</option><option value="C">Castle only</option></select></div>
+      <div aria-live="polite"><div class="split" id="HCF" >
+      <section class="card">
+        <h2>Combined averages · 18 games</h2>
+        <div class="numbers"><div><strong>15–3</strong><span>Spurs W–L</span></div><div><strong>46.2</strong><span>Points</span></div><div><strong>15.4</strong><span>Assists</span></div><div><strong>9.8</strong><span>FT att.</span></div></div><div class="guards"><article class="guard " style="--stripe:#00B2A9">
+      <img class="avatar avatar-lg" src="img/players/harper.webp" alt="El Arpa emblem for Dylan Harper" title="El Arpa" loading="lazy" decoding="async"><h3><a class="player-link" href="player_harper.html">Harper</a></h3>
+      <span>El Arpa</span><div><small>PTS</small><b>17.6</b></div><div><small>AST</small><b>4.3</b></div><div><small>REB</small><b>4.7</b></div><div><small>TOV</small><b>1.4</b></div><div><small>FTA</small><b>2.9</b></div><div><small>2P%</small><b>58.0%</b></div><div><small>TS%</small><b>60.0%</b></div></article><article class="guard " style="--stripe:#EF426F">
+      <img class="avatar avatar-lg" src="img/players/castle.webp" alt="El Castillo emblem for Stephon Castle" title="El Castillo" loading="lazy" decoding="async"><h3><a class="player-link" href="player_castle.html">Castle</a></h3>
+      <span>El Castillo</span><div><small>PTS</small><b>15.9</b></div><div><small>AST</small><b>5.5</b></div><div><small>REB</small><b>5.3</b></div><div><small>TOV</small><b>2.1</b></div><div><small>FTA</small><b>2.8</b></div><div><small>2P%</small><b>46.6%</b></div><div><small>TS%</small><b>54.4%</b></div></article><article class="guard " style="--stripe:#FF8200">
+      <img class="avatar avatar-lg" src="img/players/fox.webp" alt="El Zorro emblem for De&#x27;Aaron Fox" title="El Zorro" loading="lazy" decoding="async"><h3><a class="player-link" href="player_fox.html">Fox</a></h3>
+      <span>El Zorro</span><div><small>PTS</small><b>12.7</b></div><div><small>AST</small><b>5.7</b></div><div><small>REB</small><b>4.3</b></div><div><small>TOV</small><b>2.3</b></div><div><small>FTA</small><b>4.1</b></div><div><small>2P%</small><b>58.1%</b></div><div><small>TS%</small><b>59.6%</b></div></article></div>
+        <div class="peak"><span>Most points · <a class="recap-link" href="games/2026-12-04-dallas/" title="Read El Resumen">Dec 4 @ DAL</a></span>
+          <b>64 PTS · 21 AST · 4 TO</b></div>
+        <p class="aside">Each player’s full game counts when he logs minutes, including time apart.
+        2P% covers every two-point attempt. TS% includes threes and free throws.</p>
+      </section><section class="card">
+        <h2>Scoring by game</h2>
+        <div class="scroll" role="region" aria-label="Guard stats by game" tabindex="0"><table>
+        <thead><tr><th>Recap</th><th>Spurs</th><th>Points by player</th><th>PTS</th><th style="color:#00B2A9">Harper</th><th style="color:#EF426F">Castle</th><th style="color:#FF8200">Fox</th>
+        <th>AST</th><th>TO</th><th>FTA</th></tr></thead><tbody><tr><th scope="row"><a class="recap-link" href="games/2026-12-08-memphis/" title="Read El Resumen">Dec 8 @ MEM</a></th>
+          <td class="win">W 109–91</td><td><div class="bars"><span style="background:#00B2A9;width:7.81%" title="Harper · 5 PTS"></span><span style="background:#EF426F;width:31.25%" title="Castle · 20 PTS"></span><span style="background:#FF8200;width:20.31%" title="Fox · 13 PTS"></span></div></td>
+          <td><b>38</b></td><td>5</td><td>20</td><td>13</td><td>11</td><td>2</td><td>16</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-12-04-dallas/" title="Read El Resumen">Dec 4 @ DAL</a></th>
+          <td class="win">W 129–122</td><td><div class="bars"><span style="background:#00B2A9;width:48.44%" title="Harper · 31 PTS"></span><span style="background:#EF426F;width:21.88%" title="Castle · 14 PTS"></span><span style="background:#FF8200;width:29.69%" title="Fox · 19 PTS"></span></div></td>
+          <td><b>64</b></td><td>31</td><td>14</td><td>19</td><td>21</td><td>4</td><td>17</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-11-29-boston/" title="Read El Resumen">Nov 29 vs. BOS</a></th>
+          <td class="win">W 126–105</td><td><div class="bars"><span style="background:#00B2A9;width:32.81%" title="Harper · 21 PTS"></span><span style="background:#EF426F;width:26.56%" title="Castle · 17 PTS"></span><span style="background:#FF8200;width:3.12%" title="Fox · 2 PTS"></span></div></td>
+          <td><b>40</b></td><td>21</td><td>17</td><td>2</td><td>18</td><td>4</td><td>2</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-11-27-la-lakers/" title="Read El Resumen">Nov 27 vs. LAL</a></th>
+          <td class="win">W 99–96</td><td><div class="bars"><span style="background:#00B2A9;width:21.88%" title="Harper · 14 PTS"></span><span style="background:#EF426F;width:40.62%" title="Castle · 26 PTS"></span><span style="background:#FF8200;width:18.75%" title="Fox · 12 PTS"></span></div></td>
+          <td><b>52</b></td><td>14</td><td>26</td><td>12</td><td>14</td><td>13</td><td>8</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-11-17-detroit/" title="Read El Resumen">Nov 17 vs. DET</a></th>
+          <td class="loss">L 93–105</td><td><div class="bars"><span style="background:#00B2A9;width:31.25%" title="Harper · 20 PTS"></span><span style="background:#EF426F;width:15.62%" title="Castle · 10 PTS"></span><span style="background:#FF8200;width:9.38%" title="Fox · 6 PTS"></span></div></td>
+          <td><b>36</b></td><td>20</td><td>10</td><td>6</td><td>11</td><td>8</td><td>9</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-11-13-golden-state/" title="Read El Resumen">Nov 13 vs. GSW</a></th>
+          <td class="win">W 123–85</td><td><div class="bars"><span style="background:#00B2A9;width:14.06%" title="Harper · 9 PTS"></span><span style="background:#EF426F;width:50.00%" title="Castle · 32 PTS"></span><span style="background:#FF8200;width:10.94%" title="Fox · 7 PTS"></span></div></td>
+          <td><b>48</b></td><td>9</td><td>32</td><td>7</td><td>11</td><td>3</td><td>8</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-11-11-chicago/" title="Read El Resumen">Nov 11 @ CHI</a></th>
+          <td class="win">W 124–119</td><td><div class="bars"><span style="background:#00B2A9;width:28.12%" title="Harper · 18 PTS"></span><span style="background:#EF426F;width:17.19%" title="Castle · 11 PTS"></span><span style="background:#FF8200;width:26.56%" title="Fox · 17 PTS"></span></div></td>
+          <td><b>46</b></td><td>18</td><td>11</td><td>17</td><td>22</td><td>3</td><td>4</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-11-09-phoenix/" title="Read El Resumen">Nov 9 @ PHX</a></th>
+          <td class="win">W 122–96</td><td><div class="bars"><span style="background:#00B2A9;width:26.56%" title="Harper · 17 PTS"></span><span style="background:#EF426F;width:6.25%" title="Castle · 4 PTS"></span><span style="background:#FF8200;width:23.44%" title="Fox · 15 PTS"></span></div></td>
+          <td><b>36</b></td><td>17</td><td>4</td><td>15</td><td>17</td><td>3</td><td>10</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-11-07-portland/" title="Read El Resumen">Nov 7 @ POR</a></th>
+          <td class="win">W 125–103</td><td><div class="bars"><span style="background:#00B2A9;width:20.31%" title="Harper · 13 PTS"></span><span style="background:#EF426F;width:21.88%" title="Castle · 14 PTS"></span><span style="background:#FF8200;width:12.50%" title="Fox · 8 PTS"></span></div></td>
+          <td><b>35</b></td><td>13</td><td>14</td><td>8</td><td>15</td><td>4</td><td>8</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-11-06-sacramento/" title="Read El Resumen">Nov 6 @ SAC</a></th>
+          <td class="win">W 124–109</td><td><div class="bars"><span style="background:#00B2A9;width:29.69%" title="Harper · 19 PTS"></span><span style="background:#EF426F;width:29.69%" title="Castle · 19 PTS"></span><span style="background:#FF8200;width:14.06%" title="Fox · 9 PTS"></span></div></td>
+          <td><b>47</b></td><td>19</td><td>19</td><td>9</td><td>14</td><td>4</td><td>20</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-11-04-dallas/" title="Read El Resumen">Nov 4 vs. DAL</a></th>
+          <td class="win">W 112–111</td><td><div class="bars"><span style="background:#00B2A9;width:32.81%" title="Harper · 21 PTS"></span><span style="background:#EF426F;width:26.56%" title="Castle · 17 PTS"></span><span style="background:#FF8200;width:15.62%" title="Fox · 10 PTS"></span></div></td>
+          <td><b>48</b></td><td>21</td><td>17</td><td>10</td><td>7</td><td>7</td><td>10</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-11-02-utah/" title="Read El Resumen">Nov 2 vs. UTA</a></th>
+          <td class="win">W 119–97</td><td><div class="bars"><span style="background:#00B2A9;width:26.56%" title="Harper · 17 PTS"></span><span style="background:#EF426F;width:25.00%" title="Castle · 16 PTS"></span><span style="background:#FF8200;width:18.75%" title="Fox · 12 PTS"></span></div></td>
+          <td><b>45</b></td><td>17</td><td>16</td><td>12</td><td>15</td><td>3</td><td>7</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-10-31-minnesota/" title="Read El Resumen">Oct 31 vs. MIN</a></th>
+          <td class="win">W 121–111</td><td><div class="bars"><span style="background:#00B2A9;width:39.06%" title="Harper · 25 PTS"></span><span style="background:#EF426F;width:0.00%" title="Castle · 0 PTS"></span><span style="background:#FF8200;width:34.38%" title="Fox · 22 PTS"></span></div></td>
+          <td><b>47</b></td><td>25</td><td>0</td><td>22</td><td>17</td><td>9</td><td>13</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-10-28-utah/" title="Read El Resumen">Oct 28 @ UTA</a></th>
+          <td class="win">W 117–111</td><td><div class="bars"><span style="background:#00B2A9;width:20.31%" title="Harper · 13 PTS"></span><span style="background:#EF426F;width:21.88%" title="Castle · 14 PTS"></span><span style="background:#FF8200;width:21.88%" title="Fox · 14 PTS"></span></div></td>
+          <td><b>41</b></td><td>13</td><td>14</td><td>14</td><td>20</td><td>9</td><td>9</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-10-27-sacramento/" title="Read El Resumen">Oct 27 vs. SAC</a></th>
+          <td class="win">W 130–103</td><td><div class="bars"><span style="background:#00B2A9;width:20.31%" title="Harper · 13 PTS"></span><span style="background:#EF426F;width:23.44%" title="Castle · 15 PTS"></span><span style="background:#FF8200;width:17.19%" title="Fox · 11 PTS"></span></div></td>
+          <td><b>39</b></td><td>13</td><td>15</td><td>11</td><td>17</td><td>7</td><td>9</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-10-24-dallas/" title="Read El Resumen">Oct 24 @ DAL</a></th>
+          <td class="win">W 122–106</td><td><div class="bars"><span style="background:#00B2A9;width:34.38%" title="Harper · 22 PTS"></span><span style="background:#EF426F;width:29.69%" title="Castle · 19 PTS"></span><span style="background:#FF8200;width:29.69%" title="Fox · 19 PTS"></span></div></td>
+          <td><b>60</b></td><td>22</td><td>19</td><td>19</td><td>19</td><td>7</td><td>8</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-10-23-houston/" title="Read El Resumen">Oct 23 vs. HOU</a></th>
+          <td class="loss">L 110–114</td><td><div class="bars"><span style="background:#00B2A9;width:31.25%" title="Harper · 20 PTS"></span><span style="background:#EF426F;width:23.44%" title="Castle · 15 PTS"></span><span style="background:#FF8200;width:29.69%" title="Fox · 19 PTS"></span></div></td>
+          <td><b>54</b></td><td>20</td><td>15</td><td>19</td><td>16</td><td>6</td><td>10</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-10-20-oklahoma-city/" title="Read El Resumen">Oct 20 vs. OKC</a></th>
+          <td class="loss">L 104–116</td><td><div class="bars"><span style="background:#00B2A9;width:28.12%" title="Harper · 18 PTS"></span><span style="background:#EF426F;width:37.50%" title="Castle · 24 PTS"></span><span style="background:#FF8200;width:21.88%" title="Fox · 14 PTS"></span></div></td>
+          <td><b>56</b></td><td>18</td><td>24</td><td>14</td><td>13</td><td>7</td><td>8</td></tr></tbody></table></div>
+      </section></div><div class="split" id="HC" hidden>
+      <section class="card">
+        <h2>Combined averages · 6 games</h2>
+        <div class="numbers"><div><strong>5–1</strong><span>Spurs W–L</span></div><div><strong>41.3</strong><span>Points</span></div><div><strong>13.3</strong><span>Assists</span></div><div><strong>10.5</strong><span>FT att.</span></div></div><div class="guards"><article class="guard " style="--stripe:#00B2A9">
+      <img class="avatar avatar-lg" src="img/players/harper.webp" alt="El Arpa emblem for Dylan Harper" title="El Arpa" loading="lazy" decoding="async"><h3><a class="player-link" href="player_harper.html">Harper</a></h3>
+      <span>El Arpa</span><div><small>PTS</small><b>22.8</b></div><div><small>AST</small><b>5.2</b></div><div><small>REB</small><b>6.0</b></div><div><small>TOV</small><b>2.3</b></div><div><small>FTA</small><b>4.8</b></div><div><small>2P%</small><b>56.8%</b></div><div><small>TS%</small><b>55.3%</b></div></article><article class="guard " style="--stripe:#EF426F">
+      <img class="avatar avatar-lg" src="img/players/castle.webp" alt="El Castillo emblem for Stephon Castle" title="El Castillo" loading="lazy" decoding="async"><h3><a class="player-link" href="player_castle.html">Castle</a></h3>
+      <span>El Castillo</span><div><small>PTS</small><b>18.5</b></div><div><small>AST</small><b>8.2</b></div><div><small>REB</small><b>3.0</b></div><div><small>TOV</small><b>3.0</b></div><div><small>FTA</small><b>5.7</b></div><div><small>2P%</small><b>49.1%</b></div><div><small>TS%</small><b>56.1%</b></div></article><article class="guard out" style="--stripe:#FF8200">
+      <img class="avatar avatar-lg" src="img/players/fox.webp" alt="El Zorro emblem for De&#x27;Aaron Fox" title="El Zorro" loading="lazy" decoding="async"><h3><a class="player-link" href="player_fox.html">Fox</a></h3>
+      <span>El Zorro</span><p>Did not play</p></article></div>
+        <div class="peak"><span>Most points · <a class="recap-link" href="games/2026-12-21-milwaukee/" title="Read El Resumen">Dec 21 vs. MIL</a></span>
+          <b>55 PTS · 13 AST · 6 TO</b></div>
+        <p class="aside">Each player’s full game counts when he logs minutes, including time apart.
+        2P% covers every two-point attempt. TS% includes threes and free throws.</p>
+      </section><section class="card">
+        <h2>Scoring by game</h2>
+        <div class="scroll" role="region" aria-label="Guard stats by game" tabindex="0"><table>
+        <thead><tr><th>Recap</th><th>Spurs</th><th>Points by player</th><th>PTS</th><th style="color:#00B2A9">Harper</th><th style="color:#EF426F">Castle</th>
+        <th>AST</th><th>TO</th><th>FTA</th></tr></thead><tbody><tr><th scope="row"><a class="recap-link" href="games/2026-12-23-brooklyn/" title="Read El Resumen">Dec 23 @ BKN</a></th>
+          <td class="win">W 94–90</td><td><div class="bars"><span style="background:#00B2A9;width:38.18%" title="Harper · 21 PTS"></span><span style="background:#EF426F;width:25.45%" title="Castle · 14 PTS"></span></div></td>
+          <td><b>35</b></td><td>21</td><td>14</td><td>9</td><td>4</td><td>16</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-12-21-milwaukee/" title="Read El Resumen">Dec 21 vs. MIL</a></th>
+          <td class="win">W 118–103</td><td><div class="bars"><span style="background:#00B2A9;width:54.55%" title="Harper · 30 PTS"></span><span style="background:#EF426F;width:45.45%" title="Castle · 25 PTS"></span></div></td>
+          <td><b>55</b></td><td>30</td><td>25</td><td>13</td><td>6</td><td>11</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-12-20-new-orleans/" title="Read El Resumen">Dec 20 @ NOP</a></th>
+          <td class="win">W 109–96</td><td><div class="bars"><span style="background:#00B2A9;width:23.64%" title="Harper · 13 PTS"></span><span style="background:#EF426F;width:29.09%" title="Castle · 16 PTS"></span></div></td>
+          <td><b>29</b></td><td>13</td><td>16</td><td>16</td><td>6</td><td>4</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-12-18-chicago/" title="Read El Resumen">Dec 18 vs. CHI</a></th>
+          <td class="loss">L 107–111</td><td><div class="bars"><span style="background:#00B2A9;width:45.45%" title="Harper · 25 PTS"></span><span style="background:#EF426F;width:27.27%" title="Castle · 15 PTS"></span></div></td>
+          <td><b>40</b></td><td>25</td><td>15</td><td>14</td><td>6</td><td>12</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-12-16-toronto/" title="Read El Resumen">Dec 16 @ TOR</a></th>
+          <td class="win">W 106–93</td><td><div class="bars"><span style="background:#00B2A9;width:30.91%" title="Harper · 17 PTS"></span><span style="background:#EF426F;width:38.18%" title="Castle · 21 PTS"></span></div></td>
+          <td><b>38</b></td><td>17</td><td>21</td><td>15</td><td>5</td><td>6</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-11-15-utah/" title="Read El Resumen">Nov 15 @ UTA</a></th>
+          <td class="win">W 110–102</td><td><div class="bars"><span style="background:#00B2A9;width:56.36%" title="Harper · 31 PTS"></span><span style="background:#EF426F;width:36.36%" title="Castle · 20 PTS"></span></div></td>
+          <td><b>51</b></td><td>31</td><td>20</td><td>13</td><td>5</td><td>14</td></tr></tbody></table></div>
+      </section></div><div class="split" id="CF" hidden>
+      <section class="card">
+        <h2>Combined averages · 3 games · Small sample</h2>
+        <div class="numbers"><div><strong>2–1</strong><span>Spurs W–L</span></div><div><strong>33.0</strong><span>Points</span></div><div><strong>15.3</strong><span>Assists</span></div><div><strong>6.3</strong><span>FT att.</span></div></div><div class="guards"><article class="guard out" style="--stripe:#00B2A9">
+      <img class="avatar avatar-lg" src="img/players/harper.webp" alt="El Arpa emblem for Dylan Harper" title="El Arpa" loading="lazy" decoding="async"><h3><a class="player-link" href="player_harper.html">Harper</a></h3>
+      <span>El Arpa</span><p>Did not play</p></article><article class="guard " style="--stripe:#EF426F">
+      <img class="avatar avatar-lg" src="img/players/castle.webp" alt="El Castillo emblem for Stephon Castle" title="El Castillo" loading="lazy" decoding="async"><h3><a class="player-link" href="player_castle.html">Castle</a></h3>
+      <span>El Castillo</span><div><small>PTS</small><b>22.3</b></div><div><small>AST</small><b>8.7</b></div><div><small>REB</small><b>6.7</b></div><div><small>TOV</small><b>4.7</b></div><div><small>FTA</small><b>2.7</b></div><div><small>2P%</small><b>54.5%</b></div><div><small>TS%</small><b>67.6%</b></div></article><article class="guard " style="--stripe:#FF8200">
+      <img class="avatar avatar-lg" src="img/players/fox.webp" alt="El Zorro emblem for De&#x27;Aaron Fox" title="El Zorro" loading="lazy" decoding="async"><h3><a class="player-link" href="player_fox.html">Fox</a></h3>
+      <span>El Zorro</span><div><small>PTS</small><b>10.7</b></div><div><small>AST</small><b>6.7</b></div><div><small>REB</small><b>2.7</b></div><div><small>TOV</small><b>3.0</b></div><div><small>FTA</small><b>3.7</b></div><div><small>2P%</small><b>52.9%</b></div><div><small>TS%</small><b>45.9%</b></div></article></div>
+        <div class="peak"><span>Most points · <a class="recap-link" href="games/2026-11-30-milwaukee/" title="Read El Resumen">Nov 30 @ MIL</a></span>
+          <b>44 PTS · 13 AST · 6 TO</b></div>
+        <p class="aside">Each player’s full game counts when he logs minutes, including time apart.
+        2P% covers every two-point attempt. TS% includes threes and free throws.</p>
+      </section><section class="card">
+        <h2>Scoring by game</h2>
+        <div class="scroll" role="region" aria-label="Guard stats by game" tabindex="0"><table>
+        <thead><tr><th>Recap</th><th>Spurs</th><th>Points by player</th><th>PTS</th><th style="color:#EF426F">Castle</th><th style="color:#FF8200">Fox</th>
+        <th>AST</th><th>TO</th><th>FTA</th></tr></thead><tbody><tr><th scope="row"><a class="recap-link" href="games/2026-11-30-milwaukee/" title="Read El Resumen">Nov 30 @ MIL</a></th>
+          <td class="loss">L 125–132</td><td><div class="bars"><span style="background:#EF426F;width:61.36%" title="Castle · 27 PTS"></span><span style="background:#FF8200;width:38.64%" title="Fox · 17 PTS"></span></div></td>
+          <td><b>44</b></td><td>27</td><td>17</td><td>13</td><td>6</td><td>5</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-11-21-new-orleans/" title="Read El Resumen">Nov 21 vs. NOP</a></th>
+          <td class="win">W 114–91</td><td><div class="bars"><span style="background:#EF426F;width:43.18%" title="Castle · 19 PTS"></span><span style="background:#FF8200;width:11.36%" title="Fox · 5 PTS"></span></div></td>
+          <td><b>24</b></td><td>19</td><td>5</td><td>16</td><td>5</td><td>3</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-11-19-la-clippers/" title="Read El Resumen">Nov 19 vs. LAC</a></th>
+          <td class="win">W 124–112</td><td><div class="bars"><span style="background:#EF426F;width:47.73%" title="Castle · 21 PTS"></span><span style="background:#FF8200;width:22.73%" title="Fox · 10 PTS"></span></div></td>
+          <td><b>31</b></td><td>21</td><td>10</td><td>17</td><td>12</td><td>11</td></tr></tbody></table></div>
+      </section></div><div class="split" id="HF" hidden>
+      <section class="card">
+        <h2>Combined averages · 1 game · Small sample</h2>
+        <div class="numbers"><div><strong>1–0</strong><span>Spurs W–L</span></div><div><strong>50.0</strong><span>Points</span></div><div><strong>9.0</strong><span>Assists</span></div><div><strong>11.0</strong><span>FT att.</span></div></div><div class="guards"><article class="guard " style="--stripe:#00B2A9">
+      <img class="avatar avatar-lg" src="img/players/harper.webp" alt="El Arpa emblem for Dylan Harper" title="El Arpa" loading="lazy" decoding="async"><h3><a class="player-link" href="player_harper.html">Harper</a></h3>
+      <span>El Arpa</span><div><small>PTS</small><b>31.0</b></div><div><small>AST</small><b>4.0</b></div><div><small>REB</small><b>4.0</b></div><div><small>TOV</small><b>4.0</b></div><div><small>FTA</small><b>7.0</b></div><div><small>2P%</small><b>86.7%</b></div><div><small>TS%</small><b>70.2%</b></div></article><article class="guard out" style="--stripe:#EF426F">
+      <img class="avatar avatar-lg" src="img/players/castle.webp" alt="El Castillo emblem for Stephon Castle" title="El Castillo" loading="lazy" decoding="async"><h3><a class="player-link" href="player_castle.html">Castle</a></h3>
+      <span>El Castillo</span><p>Did not play</p></article><article class="guard " style="--stripe:#FF8200">
+      <img class="avatar avatar-lg" src="img/players/fox.webp" alt="El Zorro emblem for De&#x27;Aaron Fox" title="El Zorro" loading="lazy" decoding="async"><h3><a class="player-link" href="player_fox.html">Fox</a></h3>
+      <span>El Zorro</span><div><small>PTS</small><b>19.0</b></div><div><small>AST</small><b>5.0</b></div><div><small>REB</small><b>3.0</b></div><div><small>TOV</small><b>4.0</b></div><div><small>FTA</small><b>4.0</b></div><div><small>2P%</small><b>71.4%</b></div><div><small>TS%</small><b>74.5%</b></div></article></div>
+        <div class="peak"><span>Most points · <a class="recap-link" href="games/2026-12-02-toronto/" title="Read El Resumen">Dec 2 vs. TOR</a></span>
+          <b>50 PTS · 9 AST · 8 TO</b></div>
+        <p class="aside">Each player’s full game counts when he logs minutes, including time apart.
+        2P% covers every two-point attempt. TS% includes threes and free throws.</p>
+      </section><section class="card">
+        <h2>Scoring by game</h2>
+        <div class="scroll" role="region" aria-label="Guard stats by game" tabindex="0"><table>
+        <thead><tr><th>Recap</th><th>Spurs</th><th>Points by player</th><th>PTS</th><th style="color:#00B2A9">Harper</th><th style="color:#FF8200">Fox</th>
+        <th>AST</th><th>TO</th><th>FTA</th></tr></thead><tbody><tr><th scope="row"><a class="recap-link" href="games/2026-12-02-toronto/" title="Read El Resumen">Dec 2 vs. TOR</a></th>
+          <td class="win">W 120–109</td><td><div class="bars"><span style="background:#00B2A9;width:62.00%" title="Harper · 31 PTS"></span><span style="background:#FF8200;width:38.00%" title="Fox · 19 PTS"></span></div></td>
+          <td><b>50</b></td><td>31</td><td>19</td><td>9</td><td>8</td><td>11</td></tr></tbody></table></div>
+      </section></div><div class="split" id="C" hidden>
+      <section class="card">
+        <h2>Combined averages · 4 games · Small sample</h2>
+        <div class="numbers"><div><strong>3–1</strong><span>Spurs W–L</span></div><div><strong>22.0</strong><span>Points</span></div><div><strong>10.0</strong><span>Assists</span></div><div><strong>7.0</strong><span>FT att.</span></div></div><div class="guards"><article class="guard out" style="--stripe:#00B2A9">
+      <img class="avatar avatar-lg" src="img/players/harper.webp" alt="El Arpa emblem for Dylan Harper" title="El Arpa" loading="lazy" decoding="async"><h3><a class="player-link" href="player_harper.html">Harper</a></h3>
+      <span>El Arpa</span><p>Did not play</p></article><article class="guard " style="--stripe:#EF426F">
+      <img class="avatar avatar-lg" src="img/players/castle.webp" alt="El Castillo emblem for Stephon Castle" title="El Castillo" loading="lazy" decoding="async"><h3><a class="player-link" href="player_castle.html">Castle</a></h3>
+      <span>El Castillo</span><div><small>PTS</small><b>22.0</b></div><div><small>AST</small><b>10.0</b></div><div><small>REB</small><b>6.5</b></div><div><small>TOV</small><b>3.5</b></div><div><small>FTA</small><b>7.0</b></div><div><small>2P%</small><b>41.3%</b></div><div><small>TS%</small><b>51.0%</b></div></article><article class="guard out" style="--stripe:#FF8200">
+      <img class="avatar avatar-lg" src="img/players/fox.webp" alt="El Zorro emblem for De&#x27;Aaron Fox" title="El Zorro" loading="lazy" decoding="async"><h3><a class="player-link" href="player_fox.html">Fox</a></h3>
+      <span>El Zorro</span><p>Did not play</p></article></div>
+        <div class="peak"><span>Most points · <a class="recap-link" href="games/2026-11-23-sacramento/" title="Read El Resumen">Nov 23 @ SAC</a></span>
+          <b>28 PTS · 11 AST · 2 TO</b></div>
+        <p class="aside">Each player’s full game counts when he logs minutes, including time apart.
+        2P% covers every two-point attempt. TS% includes threes and free throws.</p>
+      </section><section class="card">
+        <h2>Scoring by game</h2>
+        <div class="scroll" role="region" aria-label="Guard stats by game" tabindex="0"><table>
+        <thead><tr><th>Recap</th><th>Spurs</th><th>Points by player</th><th>PTS</th><th style="color:#EF426F">Castle</th>
+        <th>AST</th><th>TO</th><th>FTA</th></tr></thead><tbody><tr><th scope="row"><a class="recap-link" href="games/2026-12-15-cleveland/" title="Read El Resumen">Dec 15 @ CLE</a></th>
+          <td class="win">W 117–113</td><td><div class="bars"><span style="background:#EF426F;width:82.14%" title="Castle · 23 PTS"></span></div></td>
+          <td><b>23</b></td><td>23</td><td>14</td><td>5</td><td>8</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-12-13-la-clippers/" title="Read El Resumen">Dec 13 vs. LAC</a></th>
+          <td class="win">W 111–106</td><td><div class="bars"><span style="background:#EF426F;width:60.71%" title="Castle · 17 PTS"></span></div></td>
+          <td><b>17</b></td><td>17</td><td>6</td><td>4</td><td>8</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-11-25-portland/" title="Read El Resumen">Nov 25 @ POR</a></th>
+          <td class="loss">L 111–116</td><td><div class="bars"><span style="background:#EF426F;width:71.43%" title="Castle · 20 PTS"></span></div></td>
+          <td><b>20</b></td><td>20</td><td>9</td><td>3</td><td>6</td></tr><tr><th scope="row"><a class="recap-link" href="games/2026-11-23-sacramento/" title="Read El Resumen">Nov 23 @ SAC</a></th>
+          <td class="win">W 123–107</td><td><div class="bars"><span style="background:#EF426F;width:100.00%" title="Castle · 28 PTS"></span></div></td>
+          <td><b>28</b></td><td>28</td><td>11</td><td>2</td><td>6</td></tr></tbody></table></div>
+      </section></div></div>
+      <script>
+      const split = document.querySelector('#split');
+      function selectGroup() {
+        const key = location.hash.slice(1);
+        if ([...split.options].some(o=>o.value===key)) split.value = key;
+        for (const panel of document.querySelectorAll('.split')) panel.hidden = panel.id !== split.value;
+      }
+      split.onchange = () => { history.replaceState(null,'','#'+split.value); selectGroup() };
+      window.addEventListener('hashchange', selectGroup);
+      selectGroup();
+      </script>
+  </main>
+
+    <footer>
+      <div class="alamo-footer-seal" aria-hidden="true">
+        <svg class="alamo-icon-svg" viewBox="0 0 100 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="The Alamo Mission Icon"><path d="M 6 46 L 94 46 L 94 34 L 84 34 L 84 26 C 81 26 78 24 76 21 C 72 21 69 16 63 16 C 60 10 53 8 50 8 C 47 8 40 10 37 16 C 31 16 28 21 24 21 C 22 24 19 26 16 26 L 16 34 L 6 34 Z" fill="currentColor"/><path d="M 46 20 C 46 17 54 17 54 20 L 54 27 L 46 27 Z" fill="#0B0E11"/><path d="M 43 46 L 43 36 C 43 32 57 32 57 36 L 57 46 Z" fill="#0B0E11"/></svg>
+      </div>
+      <p class="credit">Created and Maintained by <a href="https://www.corygarms.com" target="_blank" rel="noopener">Cory Garms</a></p>
+      <p class="links">
+        <a href="https://x.com/cory_garms" target="_blank" rel="noopener">X / Twitter @cory_garms</a>
+        <span aria-hidden="true">&bull;</span>
+        <a href="https://github.com/cory-garms" target="_blank" rel="noopener">GitHub cory-garms</a>
+      </p>
+    </footer>
+
+  </div>
+  <script>
+  window.addEventListener("load", function () {
+    if (!window.Plotly) return;
+    document.querySelectorAll(".plotly-graph-div").forEach(function (el) { window.Plotly.Plots.resize(el); });
+  });
+</script>
+</body>
+</html>

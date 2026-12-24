@@ -26,7 +26,8 @@ log = logging.getLogger(__name__)
 class NBAClient:
     """Thin, stateful wrapper around the NBA Stats API."""
 
-    def __init__(self) -> None:
+    def __init__(self, timeout: float = REQUEST_TIMEOUT) -> None:
+        self.timeout = timeout
         self._session = requests.Session()
         self._session.headers.update(NBA_API_HEADERS)
         self._last_call: float = 0.0
@@ -48,9 +49,10 @@ class NBAClient:
     )
     def _get(self, endpoint: str, params: dict | None = None) -> Any:
         self._throttle()
-        url = f"{NBA_STATS_BASE}/{endpoint}"
+        url = (f"https://cdn.nba.com/static/json/liveData/{endpoint}"
+               if endpoint.startswith("boxscore/") else f"{NBA_STATS_BASE}/{endpoint}")
         log.debug("GET %s %s", url, params)
-        resp = self._session.get(url, params=params, timeout=REQUEST_TIMEOUT)
+        resp = self._session.get(url, params=params, timeout=self.timeout)
         resp.raise_for_status()
         self._last_call = time.monotonic()
         return resp.json()
@@ -89,6 +91,12 @@ class NBAClient:
     # Boxscores
     # ------------------------------------------------------------------
 
+    def get_live_boxscore(self, game_id: str) -> dict:
+        """Official game feed, including final status, individual periods and both rosters."""
+        if len(game_id) != 10 or not game_id.isdigit():
+            raise ValueError("Invalid NBA game ID")
+        return self._get(f"boxscore/boxscore_{game_id}.json")["game"]
+
     def get_boxscore_traditional(self, game_id: str) -> tuple[pd.DataFrame, pd.DataFrame]:
         """
         Returns (player_df, team_df) from boxscoretraditionalv3.
@@ -108,7 +116,11 @@ class NBAClient:
             "rangeType":   0,
         })
 
-        bst = data.get("boxScoreTraditional", {})
+        bst = data.get("boxScoreTraditional") or {}
+        if bst.get("gameId", game_id) != game_id or not all(
+            (bst.get(side) or {}).get("statistics") for side in ("homeTeam", "awayTeam")
+        ):
+            raise ValueError(f"Traditional box score pending for {game_id}")
         team_rows:   list[dict] = []
         player_rows: list[dict] = []
 
@@ -151,7 +163,7 @@ class NBAClient:
 
         return pd.DataFrame(player_rows), pd.DataFrame(team_rows)
 
-    def get_boxscore_advanced(self, game_id: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    def get_boxscore_advanced(self, game_id: str, *, periods: int | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
         """
         Returns (player_df, team_df) parsed from boxscoreadvancedv3.
 
@@ -159,7 +171,7 @@ class NBAClient:
           def_rating, net_rating, pace
         team_df columns: team_id, off_rating, def_rating, net_rating, pace
         """
-        data = self._get("boxscoreadvancedv3", {
+        params = {
             "GameID":      game_id,
             "LeagueID":    "00",
             "startPeriod": 0,
@@ -167,9 +179,15 @@ class NBAClient:
             "startRange":  0,
             "endRange":    28800,
             "rangeType":   0,
-        })
-
-        bsa = data.get("boxScoreAdvanced", {})
+        }
+        if periods is not None:
+            params = dict(EndPeriod=periods, EndRange=28800 + max(0, periods - 4) * 3000,
+                          GameID=game_id, LeagueID="00", RangeType=0, StartPeriod=1, StartRange=0)
+        bsa = self._get("boxscoreadvancedv3", params).get("boxScoreAdvanced") or {}
+        if bsa.get("gameId", game_id) != game_id or not all(
+            (bsa.get(side) or {}).get("statistics") for side in ("homeTeam", "awayTeam")
+        ):
+            raise ValueError(f"Advanced box score pending for {game_id}")
         team_rows:   list[dict] = []
         player_rows: list[dict] = []
 
@@ -189,7 +207,7 @@ class NBAClient:
                 player_rows.append({
                     "team_id":    tid,
                     "player_id":  player.get("personId"),
-                    "usg_pct":    ps.get("usagePercentage", 0.0),
+                    "usg_pct":    ps.get("usagePercentage"),
                     "ts_pct":     ps.get("trueShootingPercentage", 0.0),
                     "off_rating": ps.get("offensiveRating", 0.0),
                     "def_rating": ps.get("defensiveRating", 0.0),

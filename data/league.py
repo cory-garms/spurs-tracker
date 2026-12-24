@@ -58,6 +58,7 @@ def fetch_league_standings(
     season: int = config.SEASON,
     client: NBAClient | None = None,
     force_refresh: bool = False,
+    *, save: bool = True,
 ) -> pd.DataFrame:
     """
     Fetch and cache league-wide records, ratings and Four Factors for all 30 teams.
@@ -123,10 +124,41 @@ def fetch_league_standings(
     for col, dtype in LEAGUE_STANDINGS_SCHEMA.items():
         out[col] = out[col].astype(dtype)
 
+    if not save:
+        return out.reset_index(drop=True)
     cache_file.parent.mkdir(parents=True, exist_ok=True)
     out.to_parquet(cache_file, index=False)
     log.info("Cached %d teams in league standings → %s", len(out), cache_file)
     return out.reset_index(drop=True)
+
+
+def refresh_records(schedule, season, client):
+    """Use final scores for records even while NBA Stats ratings lag the live feed."""
+    path = _cache_path(season)
+    old = pd.read_parquet(path).set_index("team_abbr")
+    try:
+        fresh = fetch_league_standings(season, client, force_refresh=True, save=False).set_index("team_abbr")
+        if set(fresh.index) != set(TEAMS) or not fresh.index.is_unique or fresh.isna().any().any():
+            raise ValueError("Incomplete NBA league snapshot")
+    except (KeyError, ValueError, OSError) as exc:
+        log.warning("Keeping existing ratings: %s", exc)
+        fresh = old
+    from data.finals import team_finals
+    rows = []
+    for team in TEAMS:
+        done = team_finals(schedule, team, season)
+        if (done.home_score == done.away_score).any() or (done[["home_score", "away_score"]] <= 0).any().any():
+            raise ValueError("League final score is incomplete")
+        wins = int(((done.home_abbr == team) == (done.home_score > done.away_score)).sum())
+        losses = len(done) - wins
+        data = fresh.loc[team]
+        if (data.wins, data.losses) != (wins, losses):
+            data = old.loc[team]
+        row = data.to_dict()
+        row.update(team_abbr=team, wins=wins, losses=losses, win_pct=wins / max(len(done), 1),
+                   ratings_gp=int(data.get("ratings_gp", data.wins + data.losses)))
+        rows.append(row)
+    pd.DataFrame(rows).astype(LEAGUE_STANDINGS_SCHEMA).to_parquet(path, index=False)
 
 
 def load_league_standings(season: int = config.SEASON) -> pd.DataFrame:
@@ -161,6 +193,8 @@ def fetch_team_players(team_id: int, season: int = config.SEASON,
         raise
     keep = ["player_id", "player_name", "gp", "min", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk",
             "tov", "pf", "fgm", "fga", "fg3m", "ftm", "fta", "plus_minus"]
+    if df.empty or "player_id" not in df:
+        raise ValueError("Opponent stats unavailable")
     df = df[[c for c in keep if c in df.columns]]
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(path, index=False)

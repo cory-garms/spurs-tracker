@@ -22,6 +22,8 @@ from analysis.rodeo import segment_rodeo_games, rodeo_split_metrics
 from analysis.performers import season_game_honors
 from data.schedule import LOCAL_TZ, load_schedule, next_game, now_utc
 from viz.avatars import avatar_html, avatar_src, player_link
+from analysis.guards import splits as guard_splits
+from viz.season_ui import recap_link
 
 
 def _last_game(games: pd.DataFrame) -> dict:
@@ -32,6 +34,7 @@ def _last_game(games: pd.DataFrame) -> dict:
     venue = "vs." if g["home_away"] == "H" else "@"
     date = pd.to_datetime(g["game_date"])
     return {
+        "game": g,
         "result": g["result"],
         "score": f"{int(g['pts'])}-{int(g['opp_pts'])}",
         "matchup": f"{venue} {g['opponent_abbr']}",
@@ -77,6 +80,54 @@ def _size(stat: str) -> str:
     return " xlong" if n > 7 else (" long" if n > 4 else "")
 
 
+def _season_art(slug, stat):
+    """Three more lotería cards using the deck's ink, paper and existing player art."""
+    t = theme
+    ink, paper, gold = t.LOTERIA_INK, t.LOTERIA_CREAM, t.MARIGOLD
+    if slug == "tres":
+        emblems = "".join(
+            f'<image x="{x}" y="{y}" width="94" height="94" href="img/players/{who}_round.png"/>'
+            for x, y, who in [(8, 34, "harper"), (98, 34, "fox"), (53, 86, "castle")])
+        drawing = f"""
+          <path d="M14 148L66 16H94L42 148ZM63 148L115 16H143L91 148ZM112 148L164 16H192L140 148Z"
+                fill="{gold}" stroke="{ink}" stroke-width="3"/>
+          {emblems}"""
+        caption = "ALL THREE"
+    elif slug == "calendario":
+        checks = "".join(f'<rect x="{34+28*i}" y="{86+26*j}" width="19" height="17" fill="{color}"/>'
+                         for i in range(5) for j in range(3)
+                         for color in [t.FIESTA_FUSCHIA if (i+j)%3==1 else t.FIESTA_TEAL])
+        drawing = f"""
+          <g transform="rotate(-9 100 100)" stroke="{ink}" stroke-width="5">
+            <rect x="28" y="49" width="156" height="128" fill="{ink}"/>
+            <rect x="21" y="41" width="156" height="128" fill="{paper}"/>
+            <path d="M21 41H177V75H21Z" fill="{t.FIESTA_FUSCHIA}"/>
+            <path d="M51 28V53M99 28V53M147 28V53" stroke-linecap="round" stroke-width="11"/>
+            <g stroke="none">{checks}</g>
+            <circle cx="126" cy="118" r="20" fill="{gold}"/>
+            <path d="M126 104L129 114L140 114L131 121L135 132L126 125L117 132L120 121L112 114L123 114Z" fill="{ink}" stroke="none"/>
+          </g>"""
+        caption = "GAMES PLAYED"
+    else:
+        drawing = f"""
+          <g stroke="{ink}" stroke-width="5" stroke-linejoin="round" fill="{paper}">
+            <path d="M19 53L87 75V128L19 102Z M181 53L113 75V128L181 102Z"/>
+            <path d="M20 70L65 86M20 87L65 103M180 70L135 86M180 87L135 103"/>
+            <path d="M72 103L47 176L70 167L84 184L100 111L116 184L130 167L153 176L128 103Z" fill="{t.FIESTA_FUSCHIA}"/>
+            <circle cx="100" cy="83" r="51" fill="{gold}"/>
+            <circle cx="100" cy="83" r="40" stroke-dasharray="4 3" stroke-width="3" fill="none"/>
+            <path d="M100 50L108 73L134 73L113 89L121 114L100 99L79 114L87 89L66 73L92 73Z" fill="{t.FIESTA_TEAL}"/>
+          </g>"""
+        caption = "WEST RANK"
+    return f"""<div class="art season-art"><svg viewBox="0 0 200 250" aria-hidden="true">
+      {drawing.strip()}
+      <path d="M18 185H182V237H18Z" fill="{ink}" stroke="{paper}" stroke-width="2"/>
+      <g fill="{paper}" text-anchor="middle">
+        <text x="100" y="215" font-family="Teko,sans-serif" font-size="32" font-weight="600">{stat}</text>
+        <text x="100" y="231" font-family="Share Tech Mono,monospace" font-size="12" letter-spacing="1">{caption}</text>
+      </g></svg></div>"""
+
+
 def _card(num: int, slug: str, name: str, href: str, color: str, ink: str,
           stat: str, caption: str, tag: str, tip: str, badges: list[tuple[str, str]] | None = None,
           medallion_img: str | None = None) -> str:
@@ -88,7 +139,9 @@ def _card(num: int, slug: str, name: str, href: str, color: str, ink: str,
     """
     src = _art_src(slug)
     size = _size(stat)
-    if src and slug == "copa":
+    if slug in ("calendario", "carrera", "tres"):
+        art = _season_art(slug, stat)
+    elif src and slug == "copa":
         art = (f'<div class="art cup-card-art"><figure><img src="{src}" width="960" height="960" '
                f'alt="" decoding="async"><figcaption>{stat} CUP</figcaption></figure></div>')
     elif src:
@@ -171,6 +224,9 @@ def _index_css() -> str:
       font-family: {t.FONT_LED}; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.05;
       color: {t.FIESTA_ORANGE}; text-shadow: 0 0 14px rgba(255, 130, 0, 0.5);
     }}
+    .scoreboard a.recap-link {{display:block;text-decoration:none}}
+    .scoreboard a.recap-link:hover .v {{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.08em}}
+    .scoreboard .d strong {{color:{t.MARIGOLD};font-weight:400}}
     .scoreboard .v.W {{ color: {t.FIESTA_TEAL}; text-shadow: 0 0 14px rgba(0, 178, 169, 0.5); }}
     .scoreboard .v.L {{ color: {t.FIESTA_FUSCHIA}; text-shadow: 0 0 14px rgba(239, 66, 111, 0.5); }}
     .scoreboard .v.top {{
@@ -222,6 +278,8 @@ def _index_css() -> str:
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
       color: var(--ink);
     }}
+    .loteria .art.season-art {{position:relative}}
+    .season-art svg {{position:absolute;inset:0;width:100%;height:100%}}
     .loteria .art.has-img {{
       position: relative; overflow: hidden; display: block; background: var(--c);
     }}
@@ -371,10 +429,12 @@ def build_index_page(
                       (nxt["opponent"], team_abbr.upper()))
         game_label = ("In progress" if nxt["status"] == 2 else
                       "Tonight" if nxt["tipoff_local"].date() == current_time.astimezone(LOCAL_TZ).date() else "Next game")
+        if game_label == "Tonight" and nxt["tipoff_local"].hour < 17:
+            game_label = "Today"
         if nxt.get("is_cup_final"):
             game_label = "NBA Cup Final" + (" · In progress" if nxt["status"] == 2 else "")
         game_details = f'{nxt["tipoff_local"]:%-I:%M %p} CT'
-        if game_label not in ("Tonight", "In progress"):
+        if game_label not in ("Tonight", "Today", "In progress"):
             game_details = f'{nxt["tipoff_local"]:%a, %b} {nxt["tipoff_local"].day} · {game_details}'
         matchup_text = f'{away} vs. {home}' if neutral else f'{away} at {home}'
         if neutral:
@@ -407,7 +467,9 @@ def build_index_page(
     standing_detail = f'<div class="d">{escape(standing["label"])}</div>' if standing else ""
     last_v = f'{last["result"]} {last["score"]}' if last else "—"
     last_d = f'{last["matchup"]} &middot; {last["date"]}' if last else "No games yet"
-
+    last_score = f'<div class="v {last.get("result", "")}">{last_v}</div><div class="d">{last_d}</div>'
+    if last:
+        last_score = recap_link(last["game"], last_score + '<div class="d"><strong>Recap →</strong></div>')
     pages = theme.PAGES
     cup_record = cup_data["record"]["record"] if cup_data and cup_data["route"] else "—"
     championship = cup_data.get("championship") if cup_data else None
@@ -416,6 +478,11 @@ def build_index_page(
             and team_abbr.upper() in (championship["away"], championship["home"])
             and championship.get("winner") != team_abbr.upper()):
         cup_tag = "NBA Cup runners-up"
+    trio = guard_splits(games, player_logs).get("HCF", [])
+    trio_wins = sum(g["game"]["result"] == "W" for g in trio)
+    rank = "—"
+    if standing and "conference_rank_by_win_pct" in standing:
+        rank = ("T" if standing.get("conference_tied") else "#") + str(standing["conference_rank_by_win_pct"])
     deck = [
         ("dashboard", _card(1, "tablero", "El Tablero", pages["dashboard"][0], theme.FIESTA_TEAL, theme.LOTERIA_CREAM,
               record, "Record", "The season so far", "Results, four factors, best duos and close games")),
@@ -428,6 +495,12 @@ def build_index_page(
               f"Last game's top Game Score: {potg['player_name']} ({potg['game_score']})"
               if potg else "Player of the Game appears after a completed box score",
               medallion_img=avatar_src(potg["player_name"]) if potg else None)),
+        ("calendar", _card(9, "calendario", "El Calendario", pages["calendar"][0], theme.FIESTA_TEAL, theme.LOTERIA_INK,
+              f"{rec.get('games_played',0)} / 82", "Games played", "Schedule &amp; recaps", "Dates, times, TV and El Resumen for every final")),
+        ("trio", _card(10, "tres", "Los Tres", pages["trio"][0], theme.ADOBE_TERRACOTTA, theme.LOTERIA_CREAM,
+              f"{trio_wins}–{len(trio)-trio_wins}", "All three", "The Slash Bros", "Harper, Castle and Fox by game and combination")),
+        ("race", _card(11, "carrera", "La Carrera", pages["race"][0], theme.FIESTA_ORANGE, theme.LOTERIA_INK,
+              rank, "West rank", "Race for the West", "Standings, play-in line and remaining schedules")),
         ("rodeo", _card(3, "rodeo", "El Rodeo", pages["rodeo"][0], theme.FIESTA_ORANGE, theme.LOTERIA_CREAM,
               rodeo_stat, rodeo_caption, "The road trip", "The February Rodeo Road Trip vs. the title-era trips")),
         ("roster", _card(4, "baraja", "La Baraja", pages["roster"][0], theme.LOTERIA_INK, theme.LOTERIA_CREAM,
@@ -441,8 +514,7 @@ def build_index_page(
     ]
     featured = [card for slug, card in deck if slug not in theme.PAGES or theme.is_featured(slug)]
     cards = "".join(featured)
-    # Up to five cards fit one row; larger decks split across two rows.
-    per_row = len(featured) if len(featured) <= 5 else -(-len(featured) // 2)
+    per_row = 3 if len(featured) == 9 else min(len(featured), 5)
 
     description = (
         f"{team_name} {season_s}: {record}. Who's playing well, the rotation "
@@ -475,7 +547,7 @@ def build_index_page(
 
     <section class="scoreboard" aria-label="Season at a glance">
       <div><div class="k">Record</div><div class="v">{record}</div>{standing_detail}<div class="d">{splits}</div></div>
-      <div><div class="k">Last game</div><div class="v {last.get('result', '')}">{last_v}</div><div class="d">{last_d}</div></div>
+      <div><div class="k">Last game</div>{last_score}</div>
       <div><div class="k">Streak</div><div class="v {streak[:1]}">{streak}</div><div class="d">current run</div></div>
       <div><div class="k">El Valiente</div><div class="v top">{(avatar_html(potg["player_name"], "md") + player_link(potg["player_name"], potg["last_name"])) if potg else "—"}</div><div class="d">{player_line}</div></div>
     </section>
