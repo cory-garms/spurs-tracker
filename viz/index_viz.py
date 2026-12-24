@@ -81,51 +81,8 @@ def _size(stat: str) -> str:
 
 
 def _season_art(slug, stat):
-    """Three more lotería cards using the deck's ink, paper and existing player art."""
-    t = theme
-    ink, paper, gold = t.LOTERIA_INK, t.LOTERIA_CREAM, t.MARIGOLD
-    if slug == "tres":
-        emblems = "".join(
-            f'<image x="{x}" y="{y}" width="94" height="94" href="img/players/{who}_round.png"/>'
-            for x, y, who in [(8, 34, "harper"), (98, 34, "fox"), (53, 86, "castle")])
-        drawing = f"""
-          <path d="M14 148L66 16H94L42 148ZM63 148L115 16H143L91 148ZM112 148L164 16H192L140 148Z"
-                fill="{gold}" stroke="{ink}" stroke-width="3"/>
-          {emblems}"""
-        caption = "ALL THREE"
-    elif slug == "calendario":
-        checks = "".join(f'<rect x="{34+28*i}" y="{86+26*j}" width="19" height="17" fill="{color}"/>'
-                         for i in range(5) for j in range(3)
-                         for color in [t.FIESTA_FUSCHIA if (i+j)%3==1 else t.FIESTA_TEAL])
-        drawing = f"""
-          <g transform="rotate(-9 100 100)" stroke="{ink}" stroke-width="5">
-            <rect x="28" y="49" width="156" height="128" fill="{ink}"/>
-            <rect x="21" y="41" width="156" height="128" fill="{paper}"/>
-            <path d="M21 41H177V75H21Z" fill="{t.FIESTA_FUSCHIA}"/>
-            <path d="M51 28V53M99 28V53M147 28V53" stroke-linecap="round" stroke-width="11"/>
-            <g stroke="none">{checks}</g>
-            <circle cx="126" cy="118" r="20" fill="{gold}"/>
-            <path d="M126 104L129 114L140 114L131 121L135 132L126 125L117 132L120 121L112 114L123 114Z" fill="{ink}" stroke="none"/>
-          </g>"""
-        caption = "GAMES PLAYED"
-    else:
-        drawing = f"""
-          <g stroke="{ink}" stroke-width="5" stroke-linejoin="round" fill="{paper}">
-            <path d="M19 53L87 75V128L19 102Z M181 53L113 75V128L181 102Z"/>
-            <path d="M20 70L65 86M20 87L65 103M180 70L135 86M180 87L135 103"/>
-            <path d="M72 103L47 176L70 167L84 184L100 111L116 184L130 167L153 176L128 103Z" fill="{t.FIESTA_FUSCHIA}"/>
-            <circle cx="100" cy="83" r="51" fill="{gold}"/>
-            <circle cx="100" cy="83" r="40" stroke-dasharray="4 3" stroke-width="3" fill="none"/>
-            <path d="M100 50L108 73L134 73L113 89L121 114L100 99L79 114L87 89L66 73L92 73Z" fill="{t.FIESTA_TEAL}"/>
-          </g>"""
-        caption = "WEST RANK"
-    return f"""<div class="art season-art"><svg viewBox="0 0 200 250" aria-hidden="true">
-      {drawing.strip()}
-      <path d="M18 185H182V237H18Z" fill="{ink}" stroke="{paper}" stroke-width="2"/>
-      <g fill="{paper}" text-anchor="middle">
-        <text x="100" y="215" font-family="Teko,sans-serif" font-size="32" font-weight="600">{stat}</text>
-        <text x="100" y="231" font-family="Share Tech Mono,monospace" font-size="12" letter-spacing="1">{caption}</text>
-      </g></svg></div>"""
+    """Illustrations supplied for this season's three feature cards."""
+    return f'<div class="art has-img"><img src="img/loteria/{slug}.webp" alt="" loading="lazy" decoding="async"></div>'
 
 
 def _card(num: int, slug: str, name: str, href: str, color: str, ink: str,
