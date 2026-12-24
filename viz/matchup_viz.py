@@ -177,8 +177,7 @@ def build_matchup_page(
           <div class="big">Season baseline: {fav} by {pts:.1f} &middot; {win:.0%} win chance</div>
           <p class="how">Season ratings without injury or lineup adjustments. Each team's net rating is weighted
             by games played / (games played + {SHRINK_GAMES}), converted to points at the two teams' pace,
-            {court_note}</p>
-          {coverage}{early}
+            {court_note}</p>{coverage}{early}
         </div>"""
     else:
         proj_html = '<p class="ng-empty">Team ratings aren\'t available yet.</p>'

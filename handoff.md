@@ -13,17 +13,20 @@ first in the West and first in the league by winning percentage.
 - Victor Wembanyama earned El Valiente with 25 points, 16 rebounds, two steals
   and two blocks (18.7 Game Score). Dylan Harper earned El Compinche with
   21 points, eight rebounds and two assists (14.8).
-- The standard NBA Stats box score query returned empty team statistics.
+- The first NBA Stats query returned empty team statistics.
   The official traditional box score for periods 1–4 matched the
   [NBA live final](https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600427.json)
-  across all 12 Spurs who played. Brooklyn's pace, team ratings and player
-  usage remain null. The league dashboard still covered 31 Spurs games, so
-  newer records and scoring averages came from NBA `leaguestandingsv3`.
-  **Run the next live refresh** to reconcile the advanced box and league
-  ratings. The incremental loader retries games with missing net ratings.
+  across all 12 Spurs who played. A second pass retrieved the NBA advanced
+  box score for the full four quarters. Spurs pace was **94.0**, offensive
+  rating **98.9**, defensive rating **96.8** and net rating **+2.2**.
+  All 12 usage rates are in the cache. **All 32 games now have advanced
+  stats.** The NBA season feed through December 23 shows a **+10.1** Spurs
+  net rating. Kept the more recent Houston and Philadelphia records from
+  NBA `leaguestandingsv3` while their league dashboard rows were behind.
 - The Christmas preview covers the Knicks at Madison Square Garden, December 25
-  at 11 a.m. CT (`0022600010`). It shows the current advanced box score coverage
-  until all games are available. No new injury or lineup information was added.
+  at 11 a.m. CT (`0022600010`). The refreshed season baseline favors the
+  Spurs by **4.1 points (63%)**. The coverage notice cleared automatically.
+  No new injury or lineup information was added.
   The homepage now keeps each record and stat together on narrow screens.
 
 All 23 caches passed validation and all 141 tests passed. Verified game scores,
