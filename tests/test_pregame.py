@@ -72,7 +72,9 @@ def test_editorial_briefing_cannot_carry_to_a_different_game_or_team(tmp_path, m
     assert matchup_viz._briefing_html(load_pregame_briefing("tonight", 2025), "SAS") == ""
 
 
-def test_preview_excludes_absences_but_labels_uncertain_players(tmp_path, monkeypatch, snapshot, schedule, logs):
+@pytest.mark.parametrize("rating, pending", [(None, True), (4.0, False)])
+def test_preview_shows_availability_and_rating_coverage(tmp_path, monkeypatch, snapshot, schedule, logs,
+                                                       rating, pending):
     now = datetime(2026, 11, 13, 23, tzinfo=timezone.utc)
     monkeypatch.setattr(matchup_viz, "now_utc", lambda: now)
     monkeypatch.setattr(matchup_viz, "load_schedule", lambda season: schedule)
@@ -83,8 +85,12 @@ def test_preview_excludes_absences_but_labels_uncertain_players(tmp_path, monkey
         {"team_abbr": team, "wins": wins, "losses": losses, "nrtg": net, "pace": 100.}
         for team, wins, losses, net in [("GSW", 8, 4, 7.5), ("SAS", 10, 2, 11.)]
     ]))
-    html = matchup_viz.build_matchup_page(pd.DataFrame({"status": ["Final"]}), logs,
-                                        output_path=tmp_path / "preview.html").read_text()
+    games = pd.DataFrame({"status": ["Final", "Final", "Scheduled"], "nrtg": [8.0, rating, None]})
+    html = matchup_viz.build_matchup_page(games, logs, output_path=tmp_path / "preview.html").read_text()
+    if pending:
+        assert "NBA advanced box scores cover 1 of 2 Spurs games." in html
+    else:
+        assert "NBA advanced box scores cover" not in html
     watch = html.split("<h2>Players to Watch</h2>", 1)[1].split("</section>", 1)[0]
     warriors = watch.split("<h3>Warriors</h3>", 1)[1]
     assert "Out Player" not in warriors and all(name in warriors for name in ("Guard", "Wing", "Big"))

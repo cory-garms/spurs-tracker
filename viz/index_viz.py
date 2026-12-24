@@ -179,7 +179,8 @@ def _index_css() -> str:
     }}
     .scoreboard .v.top a.player-link {{ border-bottom: none; }}
     .scoreboard .sep {{ color: {t.COURT_LINE}; margin: 0 0.25em; text-shadow: none; }}
-    .scoreboard .d {{ font-family: {t.FONT_MONO}; font-size: 0.78rem; color: {t.TEXT_MUTED}; }}
+    .scoreboard .d {{ font-family: {t.FONT_MONO}; font-size: 0.78rem; color: {t.TEXT_MUTED}; text-wrap: balance; }}
+    .scoreboard .d span {{ white-space: nowrap; }}
 
     .game-strip {{
       display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px;
@@ -398,8 +399,11 @@ def build_index_page(
         (active_rrt["record"], "Rodeo record") if active_rrt.get("games") else ("FEB", "Hits the road")
     )
 
-    splits = (f"Home {rec.get('home_w', 0)}-{rec.get('home_l', 0)} &middot; Road {rec.get('away_w', 0)}-{rec.get('away_l', 0)}"
+    splits = (f"<span>Home {rec.get('home_w', 0)}-{rec.get('home_l', 0)}</span> &middot; "
+              f"<span>Road {rec.get('away_w', 0)}-{rec.get('away_l', 0)}</span>"
               if rec else "No games yet")
+    player_line = (" &middot; ".join(f"<span>{escape(stat)}</span>" for stat in potg["line"].split(" · "))
+                   if potg else "last game")
     standing_detail = f'<div class="d">{escape(standing["label"])}</div>' if standing else ""
     last_v = f'{last["result"]} {last["score"]}' if last else "—"
     last_d = f'{last["matchup"]} &middot; {last["date"]}' if last else "No games yet"
@@ -473,7 +477,7 @@ def build_index_page(
       <div><div class="k">Record</div><div class="v">{record}</div>{standing_detail}<div class="d">{splits}</div></div>
       <div><div class="k">Last game</div><div class="v {last.get('result', '')}">{last_v}</div><div class="d">{last_d}</div></div>
       <div><div class="k">Streak</div><div class="v {streak[:1]}">{streak}</div><div class="d">current run</div></div>
-      <div><div class="k">El Valiente</div><div class="v top">{(avatar_html(potg["player_name"], "md") + player_link(potg["player_name"], potg["last_name"])) if potg else "—"}</div><div class="d">{potg["line"].replace(" · ", " &middot; ") if potg else "last game"}</div></div>
+      <div><div class="k">El Valiente</div><div class="v top">{(avatar_html(potg["player_name"], "md") + player_link(potg["player_name"], potg["last_name"])) if potg else "—"}</div><div class="d">{player_line}</div></div>
     </section>
 
     {game_strip}

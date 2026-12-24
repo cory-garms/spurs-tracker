@@ -1,7 +1,36 @@
 # La Tabla Spurs — Current Handoff
 
-Updated December 15, 2026. Read the active initiative and checkpoint before the
+Updated December 23, 2026. Read the active initiative and checkpoint before the
 historical material below.
+
+## Brooklyn win and Christmas at the Garden — December 23
+
+Pulled through `2bb20a4` and added six regular-season games, from Cleveland
+through the **94–90 win at Brooklyn** (`0022600427`). San Antonio is **26–6,
+W3**, 12–4 at home and 14–2 on the road. The NBA standings show the Spurs
+first in the West and first in the league by winning percentage.
+
+- Victor Wembanyama earned El Valiente with 25 points, 16 rebounds, two steals
+  and two blocks (18.7 Game Score). Dylan Harper earned El Compinche with
+  21 points, eight rebounds and two assists (14.8).
+- The standard NBA Stats box score query returned empty team statistics.
+  The official traditional box score for periods 1–4 matched the
+  [NBA live final](https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600427.json)
+  across all 12 Spurs who played. Brooklyn's pace, team ratings and player
+  usage remain null. The league dashboard still covered 31 Spurs games, so
+  newer records and scoring averages came from NBA `leaguestandingsv3`.
+  **Run the next live refresh** to reconcile the advanced box and league
+  ratings. The incremental loader retries games with missing net ratings.
+- The Christmas preview covers the Knicks at Madison Square Garden, December 25
+  at 11 a.m. CT (`0022600010`). It shows the current advanced box score coverage
+  until all games are available. No new injury or lineup information was added.
+  The homepage now keeps each record and stat together on narrow screens.
+
+All 23 caches passed validation and all 141 tests passed. Verified game scores,
+player totals, minutes, plus/minus and honors for all 32 games, the separate
+Cup final, six JSON datasets, both game share cards and 472 local links and
+assets across 25 pages. Reviewed the homepage and preview in Chromium at
+desktop and phone sizes. Publish through GitHub Pages from `master`.
 
 ## Cup final wrap, Clippers win and first place — December 15
 

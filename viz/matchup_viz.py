@@ -167,13 +167,18 @@ def build_matchup_page(
                  if proj["games"] < theme.SMALL_SAMPLE_GAMES else "")
         court_note = ("with no home-court adjustment at this neutral site." if neutral else
                       f"plus {HOME_COURT_PTS:.0f} points for home court.")
+        coverage = ""
+        if "nrtg" in games and games_played:
+            rated = games.loc[games["status"] == "Final", "nrtg"].count()
+            if rated < games_played:
+                coverage = f'<p class="how">NBA advanced box scores cover {rated} of {games_played} {us} games.</p>'
         proj_html = f"""
         <div class="ng-proj">
           <div class="big">Season baseline: {fav} by {pts:.1f} &middot; {win:.0%} win chance</div>
           <p class="how">Season ratings without injury or lineup adjustments. Each team's net rating is weighted
             by games played / (games played + {SHRINK_GAMES}), converted to points at the two teams' pace,
             {court_note}</p>
-          {early}
+          {coverage}{early}
         </div>"""
     else:
         proj_html = '<p class="ng-empty">Team ratings aren\'t available yet.</p>'
